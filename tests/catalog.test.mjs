@@ -21,9 +21,20 @@ test('The catalogue has 36 buttons, six selectors and unique stable identifiers'
 
 test('Published code and downloaded examples use identical markup, styles and behaviour', async () => {
   assert.equal(await build(), components.length);
-  const { collection, scriptFor } = await import('../dist/collection.mjs');
+  const { collection, scriptFor, parts, fileFor, license } = await import('../dist/collection.mjs');
+  const notice = (await readFile(new URL('../LICENSE', import.meta.url), 'utf8')).trim();
+  assert.equal(license, notice);
+  assert.match(notice, /^MIT License\n\nCopyright \(c\) 2026 Tommaso Marrocco\n/);
   for (const item of collection) {
     const text = await readFile(new URL('../dist/' + item.id + '.html', import.meta.url), 'utf8');
+    assert.equal(text, fileFor(item), item.id);
+    const { Tutto, HTML, CSS, JS } = parts(item);
+    assert.ok(HTML.startsWith(item.html) && CSS.startsWith(item.css) && JS.startsWith(scriptFor(item)));
+    for (const fragment of [Tutto, HTML, CSS, JS, text]) {
+      assert.equal(fragment.split(notice).length, 2, item.id + ' must contain one complete MIT notice');
+    }
+    for (const fragment of [HTML, Tutto]) assert.ok(fragment.endsWith('<!--\n' + notice + '\n-->'));
+    for (const fragment of [CSS, JS]) assert.ok(fragment.endsWith('/*!\n' + notice + '\n*/'));
     assert.ok(text.includes(item.html));
     assert.ok(text.includes(item.css));
     assert.ok(text.includes(scriptFor(item)), item.id);

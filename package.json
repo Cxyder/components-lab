@@ -3,8 +3,13 @@
   "description": "Copyable interaction studies in HTML, CSS and JavaScript",
   "version": "0.1.0",
   "type": "module",
+  "homepage": "https://numenatelier.it/ui-lab",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cxyder/numen-ui.git"
+  },
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",

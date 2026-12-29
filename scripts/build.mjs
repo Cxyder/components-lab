@@ -1,8 +1,9 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { format } from 'prettier';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { components } from '../src/index.mjs';
+import { createExports } from '../src/export.mjs';
 
 const output = fileURLToPath(new URL('../dist/', import.meta.url));
 const options = {
@@ -14,12 +15,14 @@ const options = {
 };
 const clean = async (text, parser) => (await format(text, { ...options, parser })).trim();
 
-// The lab imports the same source used in standalone files. No HTML parser,
-// template compiler, dynamic evaluation or dependency is needed at runtime.
-function scriptFor(item) {
-  return "document.querySelectorAll('" + item.scope + "').forEach(" + item.mount + ');';
-}
 export async function build() {
+  const license = (await readFile(new URL('../LICENSE', import.meta.url), 'utf8'))
+    .replaceAll('\r\n', '\n')
+    .trim();
+  if (!license.startsWith('MIT License\n') || /--|\*\//.test(license)) {
+    throw new Error('Review the license before embedding it in HTML, CSS and JavaScript comments.');
+  }
+  const { fileFor } = createExports(license);
   const titles = new Set();
   const specs = [];
   await mkdir(output, { recursive: true });
@@ -31,27 +34,21 @@ export async function build() {
     item.html = await clean(item.html, 'html');
     item.css = await clean(item.css, 'css');
     item.mount = await clean(mount, 'babel');
-    const script = scriptFor(item);
-    const block =
-      '<style>\n' + item.css + '\n</style>\n\n' + item.html + '\n\n<script>\n' + script + '\n</script>';
-    const page =
-      '<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Numen UI · ' +
-      entry.name.replaceAll('&', '&amp;') +
-      '</title>\n<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>\n<body>\n' +
-      block +
-      '\n</body>\n</html>\n';
-    await writeFile(join(output, id + '.html'), page);
+    await writeFile(join(output, id + '.html'), fileFor(item));
     const { mount: fn, ...fields } = item;
     specs.push('  { ...' + JSON.stringify(fields, null, 2) + ', mount: ' + fn + ' }');
   }
-  const header = '// Generated from numen-ui. Rebuild with npm run build.\n';
-  const module =
-    header +
-    'export const collection = [\n' +
-    specs.join(',\n') +
-    '\n];\n\nexport ' +
-    scriptFor.toString().replaceAll('\r\n', '\n') +
-    '\n';
+  // Embed one copy of the license for the catalogue. Each exported file
+  // or clipboard fragment is also self-contained when used on its own.
+  const module = [
+    '// Generated from numen-ui. Rebuild with npm run build.',
+    'export const license = ' + JSON.stringify(license) + ';',
+    'export const collection = [\n' + specs.join(',\n') + '\n];',
+    'export const { scriptFor, parts, fileFor } = (' +
+      createExports.toString().replaceAll('\r\n', '\n') +
+      ')(license);',
+    ''
+  ].join('\n');
   await writeFile(join(output, 'collection.mjs'), module);
   return specs.length;
 }

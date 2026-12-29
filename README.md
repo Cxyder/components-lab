@@ -1,8 +1,8 @@
 # Numen UI
 
-[Open UI Lab](https://numenatelier.it/ui-lab) · [Try the quantity dial](https://numenatelier.it/ui-lab#scroll-picker) · [Try the peel effect](https://numenatelier.it/ui-lab#peel)
+[Open UI Lab](https://numenatelier.it/ui-lab) · [Try the quantity dial](https://numenatelier.it/ui-lab#scroll-picker) · [Try the peel effect](https://numenatelier.it/ui-lab#peel) · [MIT license](LICENSE)
 
-36 buttons and six quantity controls. Each example is plain HTML, scoped CSS and JavaScript. It runs in its own document, with no framework, asset server, icon font or build step for the person using the example.
+A collection of 36 buttons and six quantity controls by [Tommaso Marrocco](https://github.com/Cxyder). Each example runs in a single HTML file with scoped CSS and JavaScript. No framework, external assets or runtime dependencies are required.
 
 ## Try a control
 
@@ -59,8 +59,14 @@ npm run test:browser
 4. Include keyboard, touch and reduced-motion behaviour. Add a test for the new interaction and update the catalogue counts.
 5. Run both test commands. Copy the generated `dist/collection.mjs` into the website's `public/ui-lab/` directory. The website imports this exact module for the live examples, source viewer and HTML downloads. Its layout, routes and branding stay in the website repository.
 
-## Visual references and status
+## Visual references
 
 Interaction studies based on _6 Creative Quantity Selectors_ by Faros Agency and _36 Ways to Press a Button_ by @awe0_io. Implementation by Numen Atelier. The reference videos are excluded.
 
-This repository is private. No open-source license has been selected. Numen branding and website code are outside this collection.
+## License
+
+Copyright (c) 2026 Tommaso Marrocco. The component collection, build scripts, tests and documentation are available under the [MIT License](LICENSE).
+
+You can use the examples in commercial and personal projects. Keep the copyright and license notice with copies or substantial portions of the software. UI Lab includes the notice once at the end of each copied block and in every HTML download.
+
+The Numen name, logos, website and reference videos are outside this repository's license. The `private` flag in `package.json` prevents accidental publication to npm. Use the examples directly or build them locally.
