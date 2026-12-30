@@ -8,6 +8,10 @@
 <style>
 [data-numen='jelly'] {
   --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='jelly'] {
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -54,7 +58,7 @@
   cursor: default;
 }
 [data-numen='jelly'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='jelly'] [hidden] {
@@ -127,6 +131,7 @@ document.querySelectorAll('[data-numen="jelly"]').forEach(function attach(root) 
           offset,
           easing: 'cubic-bezier(.38,0,.32,1)',
           transform: reduced.matches ? 'none' : 'scale(' + x + ',' + 1 / x + ')',
+          color: offset === 0 || offset >= 0.85 ? 'var(--nu-dark)' : 'var(--nu-ink)',
           backgroundColor:
             offset === 0 || offset >= 0.85 ? 'var(--nu-light)' : 'var(--nu-accent)'
         })),

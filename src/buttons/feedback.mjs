@@ -12,13 +12,13 @@ export default [
       '& .nu-key{width:126px;padding:0;background:transparent;}',
       '& .nu-key:before{content:"";z-index:-1;position:absolute;inset:0;background:var(--nu-light);clip-path:inset(0 0 round 24px);transition:clip-path .4s cubic-bezier(.27,.75,.22,1),background-color .24s;}',
       '& span{transition:opacity .16s .09s,transform .33s .08s var(--nu-ease);}',
-      '& i{position:absolute;width:34px;height:34px;opacity:0;border-radius:50%;border:3px solid #0002;border-top-color:var(--nu-accent);border-right-color:var(--nu-accent);transition:opacity .19s;}',
+      '& i{position:absolute;width:34px;height:34px;opacity:0;border-radius:50%;border:3px solid #0002;border-top-color:var(--nu-on-light);border-right-color:var(--nu-on-light);transition:opacity .19s;}',
       '& .nu-check{position:absolute;scale:0;width:27px;height:27px;stroke-width:2.6;transition:scale .34s cubic-bezier(.15,1.66,.35,1);}',
       '&[data-status] .nu-key:before{clip-path:inset(0 39px round 24px);}',
       '&[data-status] span{opacity:0;transform:scale(.76);transition-delay:0s;}',
       '&[data-status="busy"] i{opacity:1;transition-delay:.09s;animation:NU_turn .72s linear infinite;}',
       '&[data-status="done"] .nu-key:before{background:var(--nu-accent);}',
-      '&[data-status="done"] .nu-check{scale:1;transition-delay:35ms;}',
+      '&[data-status="done"] .nu-check{color:var(--nu-ink);scale:1;transition-delay:35ms;}',
       '&[data-status="done"] .nu-check path{stroke-dasharray:30;animation:NU_draw .36s .08s var(--nu-ease) backwards;}',
       '@keyframes NU_draw{from{stroke-dashoffset:30;}}',
       '@keyframes NU_turn{to{transform:rotate(1turn);}}'
@@ -56,10 +56,10 @@ export default [
       '&[data-busy]:not([data-done]) .nu-key span{background:#17171a;color:var(--nu-light);}',
       '& .nu-check,&[data-done] .nu-download{display:none;}',
       '&[data-done] .nu-check{display:block;animation:NU_appear .43s cubic-bezier(.22,1.56,.36,1);}',
-      '&[data-busy]:not([data-done]) .nu-download{animation:NU_sink .63s ease-in-out alternate infinite; color:var(--nu-light);} &[data-filled] .nu-download{color:var(--nu-dark);}',
+      '&[data-busy]:not([data-done]) .nu-download{animation:NU_sink .63s ease-in-out alternate infinite; color:var(--nu-light);} &[data-busy][data-filled]:not([data-done]) .nu-download{color:var(--nu-ink);}',
       '@keyframes NU_appear{from{transform:translateY(4px) scale(.5);opacity:0;}}',
       '@keyframes NU_sink{to{transform:translateY(2px);}}',
-      '&[data-done] .nu-key{color:var(--nu-dark);}',
+      '&[data-done] .nu-key{color:var(--nu-ink);}',
       '&:not([data-busy]) .nu-key:before{transition:transform .32s var(--nu-ease);transform-origin:right;}',
       '& .nu-live{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;}'
     ].join('\n'),
@@ -123,7 +123,7 @@ export default [
       '& span{transition:transform .22s,opacity .14s;}',
       '&[data-hold="active"] span{transform:scale(1.055);}',
       '&[data-hold="confirmed"] span{opacity:0;transform:scale(.77);}',
-      '&[data-hold="confirmed"] .nu-key{background:var(--nu-accent);}',
+      '&[data-hold="confirmed"] .nu-key{background:var(--nu-accent);color:var(--nu-ink);}',
       '&[data-hold="confirmed"] .nu-check{scale:1;}',
       '@media(prefers-reduced-motion:reduce){&[data-hold="active"] .nu-ring{animation:none;stroke-dashoffset:98;}}'
     ].join('\n'),
@@ -204,12 +204,12 @@ export default [
       '</i><input aria-label="Slide to unlock" type="range" min="0" max="100" step="1" value="0" aria-valuetext="Locked"></label>',
     css: [
       '& label{display:block;width:151px;height:52px;border-radius:99px;background:#1a1a1b;box-shadow:inset 0 0 0 1px #5e5e5f;overflow:hidden;position:relative;}',
-      '& label:focus-within{outline:2px solid var(--nu-accent);outline-offset:5px;}',
+      '& label:focus-within{outline:2px solid var(--nu-on-dark);outline-offset:5px;}',
       '& label:before{content:"";position:absolute;left:0;top:0;height:100%;border-radius:26px;background:var(--nu-accent);width:100%;transform:translateX(calc(99px * (var(--p,0) - 1)));opacity:clamp(0, var(--p,0)*5,1);}',
       '& i {position:absolute;left:5px;top:5px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--nu-light);color:var(--nu-dark);transform:translateX(calc(99px * var(--p,0)));}',
       '& span,& b{position:absolute;inset:0;display:grid;place-items:center;}',
       '& span{padding-left:36px;opacity:calc(1 - var(--p,0) * 2.4);}',
-      '& b{padding-right:36px;color:var(--nu-dark);opacity:calc(var(--p,0)*2.5 - 1.5);}',
+      '& b{padding-right:36px;color:var(--nu-ink);opacity:calc(var(--p,0)*2.5 - 1.5);}',
       '& input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:grab;touch-action:pan-y;}',
       '& input::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:48px;}',
       '& input::-moz-range-thumb{width:48px;height:48px;}',
@@ -280,7 +280,7 @@ export default [
     ),
     css: [
       '& .nu-key{width:136px;transition:box-shadow .3s;}',
-      '& .nu-check{display:none;color:var(--nu-accent);}',
+      '& .nu-check{display:none;color:var(--nu-on-dark);}',
       '&[data-copied] .nu-key{box-shadow:inset 0 0 0 1px var(--nu-accent);}',
       '&[data-copied] .nu-copy{display:none;}',
       '&[data-copied] .nu-check{display:block;animation:NU_check .47s var(--nu-ease);} &[data-copied] .nu-check path{stroke-dasharray:30;animation:NU_pen .34s var(--nu-ease);} @keyframes NU_pen{from{stroke-dashoffset:30;}}',
@@ -318,7 +318,7 @@ export default [
     markup: button('<span aria-live="polite">Log in</span>'),
     css: [
       '& .nu-key{transition:background .22s;}',
-      '&[data-error] .nu-key{background:var(--nu-accent);}'
+      '&[data-error] .nu-key{background:var(--nu-accent);color:var(--nu-ink);}'
     ].join('\n'),
     init: function shake(root) {
       const label = root.querySelector('span');

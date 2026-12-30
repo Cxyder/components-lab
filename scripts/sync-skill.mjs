@@ -39,12 +39,12 @@ const purpose = {
   'share-split': 'Reveal a choice of share channels',
   'search-expand': 'Expand a search field from a compact lens',
   reactions: 'Choose a reaction from a small icon tray',
-  'tactile-stepper': 'Increment and decrement with a rolling numeric display',
-  'scroll-picker': 'Select an integer by wheel, swipe or keyboard',
-  'quick-presets': 'Choose one of four fixed pack sizes',
-  'direct-entry': 'Enter an exact quantity with keyboard or keypad',
-  'stock-selector': 'Choose a quantity capped by available stock',
-  'case-unit': 'Display the same total as pieces or cases'
+  'tactile-stepper': 'Tap to step once or hold to accelerate through digits',
+  'scroll-picker': 'Select an integer by wheel, swipe, tap or keyboard',
+  'quick-presets': 'Tap, drag or use arrow keys to select a pack size',
+  'direct-entry': 'Edit a selection, confirm a valid number or restore it',
+  'stock-selector': 'Preview available units and commit the quantity on release',
+  'case-unit': 'Slide between pieces and cases without changing the order'
 };
 const groups = {
   Movimento: 'Motion',
@@ -103,9 +103,9 @@ export function indexFor(items) {
     '',
     'Choose by task, then read the linked HTML file. All paths are relative to this document. The file stem is the UI Lab fragment ID. Each file is complete and works locally.',
     '',
-    'For link parameters, omit `--nu-` or `data-` from the property name. Use bare integers in the URL. In the source, retain units on CSS lengths and times. Parenthesized units describe numeric values and are never appended in the code.',
+    'All 42 controls support an optional `accent` in the link. Use six RGB hex digits without a leading hash. See [palette notes](integration.md) for contrast tokens. The table covers motion settings. Omit `--nu-` or `data-` from each property name in the URL and use bare integers. In the source, retain units on CSS lengths and times. Parenthesized units describe numeric values and are never appended in the code.',
     '',
-    'Example: `#press-down?depth=9&bounce=65` maps to `--nu-depth: 9px;` and `--nu-bounce: 65;`.',
+    'For example, `#press-down?depth=9&bounce=65&accent=9478ff` sets `--nu-depth: 9px;`, `--nu-bounce: 65;` and `--nu-accent: #9478ff;`.',
     ''
   ];
   for (const [heading, rows] of sections)

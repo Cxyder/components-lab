@@ -8,6 +8,9 @@
 <style>
 [data-numen='copied'] {
   --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='copied'] {
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -54,7 +57,7 @@
   cursor: default;
 }
 [data-numen='copied'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='copied'] [hidden] {
@@ -96,7 +99,7 @@
 }
 [data-numen='copied'] .nu-check {
   display: none;
-  color: var(--nu-accent);
+  color: var(--nu-on-dark);
 }
 [data-numen='copied'][data-copied] .nu-key {
   box-shadow: inset 0 0 0 1px var(--nu-accent);

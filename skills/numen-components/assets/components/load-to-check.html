@@ -8,6 +8,11 @@
 <style>
 [data-numen='load-to-check'] {
   --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
+  --nu-on-light: #b84528;
+}
+[data-numen='load-to-check'] {
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -54,7 +59,7 @@
   cursor: default;
 }
 [data-numen='load-to-check'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='load-to-check'] [hidden] {
@@ -113,8 +118,8 @@
   opacity: 0;
   border-radius: 50%;
   border: 3px solid #0002;
-  border-top-color: var(--nu-accent);
-  border-right-color: var(--nu-accent);
+  border-top-color: var(--nu-on-light);
+  border-right-color: var(--nu-on-light);
   transition: opacity 0.19s;
 }
 [data-numen='load-to-check'] .nu-check {
@@ -142,6 +147,7 @@
   background: var(--nu-accent);
 }
 [data-numen='load-to-check'][data-status='done'] .nu-check {
+  color: var(--nu-ink);
   scale: 1;
   transition-delay: 35ms;
 }

@@ -266,6 +266,8 @@ async function run(engine, items) {
       assert.deepEqual(errors, []);
       assert.deepEqual(requests, []);
     }
+    id = 'input gestures';
+    await require('./input-gestures.cjs')(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const name of ['confetti', 'like-burst', 'tilt', 'magnetic', 'spotlight', 'tactile-stepper']) {
       id = name;
@@ -309,6 +311,31 @@ async function run(engine, items) {
       await tap('input');
       for (const digit of ['4', '8', 'erase', '2', 'check']) await tap('[data-key="' + digit + '"]');
       assert.equal(await mobile.locator('input').inputValue(), '42');
+      await open('tactile-stepper');
+      await tap('[aria-label="Increase"]');
+      assert.equal(await mobile.locator('output').textContent(), '2');
+      await open('quick-presets');
+      await tap('.nu-track button:last-child');
+      assert.equal(await mobile.locator('small').textContent(), '12 units selected');
+      await open('case-unit');
+      await tap('.nu-track button:last-child');
+      assert.equal(await mobile.locator('output').textContent(), '2');
+      await open('scroll-picker');
+      await mobile.getByRole('spinbutton').tap({ position: { x: 82, y: 85 } });
+      await mobile.waitForSelector('[aria-valuenow="3"]', { timeout: 3000 });
+      await open('stock-selector');
+      await mobile.evaluate(() => {
+        window.quantities = [];
+        document.addEventListener('numen:change', (e) => window.quantities.push(e.detail.value));
+      });
+      const range = mobile.getByRole('slider');
+      for (const x of [11, 11, 211]) await range.tap({ position: { x, y: 22 } });
+      assert.equal(await mobile.locator('output').textContent(), '8');
+      assert.deepEqual(
+        await mobile.evaluate(() => window.quantities),
+        [1, 8],
+        'one commit per changed tap'
+      );
       await open('share-split');
       await tap('button');
       await tap('[aria-label=Link]');

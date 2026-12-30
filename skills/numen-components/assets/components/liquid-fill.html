@@ -9,9 +9,11 @@
 [data-numen='liquid-fill'] {
   --nu-rise: 850ms;
   --nu-wave: 940ms;
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
 }
 [data-numen='liquid-fill'] {
-  --nu-accent: #ff6037;
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -58,7 +60,7 @@
   cursor: default;
 }
 [data-numen='liquid-fill'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='liquid-fill'] [hidden] {
@@ -135,7 +137,7 @@
   transform: translateX(-66.6667%);
 }
 [data-numen='liquid-fill'][data-hot] .nu-key {
-  color: var(--nu-dark);
+  color: var(--nu-ink);
 }
 @media (prefers-reduced-motion: reduce) {
   [data-numen='liquid-fill'],

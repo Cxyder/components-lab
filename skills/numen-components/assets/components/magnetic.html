@@ -9,9 +9,10 @@
 [data-numen='magnetic'] {
   --nu-pull: 24px;
   --nu-return: 540ms;
+  --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
 }
 [data-numen='magnetic'] {
-  --nu-accent: #ff6037;
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -58,7 +59,7 @@
   cursor: default;
 }
 [data-numen='magnetic'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='magnetic'] [hidden] {
@@ -113,7 +114,7 @@
   transition: transform 0.17s var(--nu-ease);
 }
 [data-numen='magnetic'] .nu-key:focus-visible {
-  box-shadow: 0 0 0 4px #ff60372b;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--nu-accent) 18%, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
   [data-numen='magnetic'],

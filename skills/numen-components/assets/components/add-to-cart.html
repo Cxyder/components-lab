@@ -8,6 +8,9 @@
 <style>
 [data-numen='add-to-cart'] {
   --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='add-to-cart'] {
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -54,7 +57,7 @@
   cursor: default;
 }
 [data-numen='add-to-cart'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='add-to-cart'] [hidden] {
@@ -109,7 +112,7 @@
   background: linear-gradient(
     90deg,
     var(--nu-accent) 42%,
-    #ffd1bf 42% 57%,
+    color-mix(in srgb, var(--nu-accent) 30%, white) 42% 57%,
     var(--nu-accent) 57%
   );
   border-radius: 1px;
@@ -178,7 +181,7 @@
   100% {
     opacity: 1;
     transform: none;
-    color: var(--nu-accent);
+    color: var(--nu-on-dark);
   }
 }
 @media (prefers-reduced-motion: reduce) {

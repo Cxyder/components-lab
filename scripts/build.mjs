@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { components } from '../src/index.mjs';
 import { createExports } from '../src/export.mjs';
+import { paletteFor } from '../src/palette.mjs';
 
 const output = fileURLToPath(new URL('../dist/', import.meta.url));
 const options = {
@@ -42,6 +43,7 @@ export async function build() {
   // or clipboard fragment is also self-contained when used on its own.
   const module = [
     '// Generated from components-lab. Rebuild with npm run build.',
+    'export ' + paletteFor.toString().replaceAll('\r\n', '\n'),
     'export const license = ' + JSON.stringify(license) + ';',
     'export const collection = [\n' + specs.join(',\n') + '\n];',
     'export const { scriptFor, parts, fileFor } = (' +

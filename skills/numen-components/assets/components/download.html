@@ -8,6 +8,10 @@
 <style>
 [data-numen='download'] {
   --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='download'] {
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -54,7 +58,7 @@
   cursor: default;
 }
 [data-numen='download'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='download'] [hidden] {
@@ -129,8 +133,8 @@
   animation: nu-download-sink 0.63s ease-in-out alternate infinite;
   color: var(--nu-light);
 }
-[data-numen='download'][data-filled] .nu-download {
-  color: var(--nu-dark);
+[data-numen='download'][data-busy][data-filled]:not([data-done]) .nu-download {
+  color: var(--nu-ink);
 }
 @keyframes nu-download-appear {
   from {
@@ -144,7 +148,7 @@
   }
 }
 [data-numen='download'][data-done] .nu-key {
-  color: var(--nu-dark);
+  color: var(--nu-ink);
 }
 [data-numen='download']:not([data-busy]) .nu-key:before {
   transition: transform 0.32s var(--nu-ease);

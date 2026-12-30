@@ -8,6 +8,10 @@
 <style>
 [data-numen='send'] {
   --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+  --nu-on-light: #b84528;
+}
+[data-numen='send'] {
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -54,7 +58,7 @@
   cursor: default;
 }
 [data-numen='send'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='send'] [hidden] {
@@ -102,7 +106,7 @@
   width: 40px;
   transform-origin: right;
   opacity: 0;
-  background: linear-gradient(90deg, transparent, #df481f);
+  background: linear-gradient(90deg, transparent, var(--nu-accent));
   pointer-events: none;
 }
 [data-numen='send'][data-flight] .nu-key:after {
@@ -131,7 +135,7 @@
 @keyframes nu-send-depart {
   18% {
     transform: translate(-5px, 2px) rotate(-18deg);
-    color: #c3300c;
+    color: var(--nu-on-light);
   }
   58% {
     transform: translate(24px, -17px) rotate(-31deg);

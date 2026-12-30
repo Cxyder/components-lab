@@ -1,13 +1,14 @@
 import { defaults } from './tuning.mjs';
+import { paletteFor } from './palette.mjs';
 
 const common = [
-  '& { --nu-accent:#ff6037; --nu-light:#f5f4ee; --nu-dark:#141414; --nu-ease:cubic-bezier(.2,.82,.22,1); display:inline-grid; place-items:center; position:relative; max-width:100%; vertical-align:middle; font:600 15px/1.2 system-ui,sans-serif; font-variant-numeric:tabular-nums; isolation:isolate; color:var(--nu-light); }',
+  '& { --nu-light:#f5f4ee; --nu-dark:#141414; --nu-ease:cubic-bezier(.2,.82,.22,1); display:inline-grid; place-items:center; position:relative; max-width:100%; vertical-align:middle; font:600 15px/1.2 system-ui,sans-serif; font-variant-numeric:tabular-nums; isolation:isolate; color:var(--nu-light); }',
   '&, & *, & *::after, & *::before {box-sizing:border-box;}',
   '& button, & input {font:inherit; color:inherit; margin:0; border:0; padding:0; background:none;}',
   '& button {cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; transition:scale .21s cubic-bezier(.22,.86,.27,1.15);}',
   '& :where(button:active:not(:disabled)) {transition-duration:.09s;}',
   '& button:disabled {opacity:.48;cursor:default;}',
-  '& :focus-visible {outline:2px solid var(--nu-accent); outline-offset:5px;}',
+  '& :focus-visible {outline:2px solid var(--nu-on-dark); outline-offset:5px;}',
   '& [hidden]{display:none!important;}',
   '& .nu-icon {display:block;flex:none;width:1.2em;height:1.2em;}'
 ].join('\n');
@@ -124,25 +125,32 @@ export function define({
   markup,
   css,
   init,
+  setup,
   gesture = 'click',
   theme = 'light',
   kind = 'button'
 }) {
   if (!/^[a-z][a-z0-9-]+$/.test(id)) throw new Error('Bad component ID ' + id);
   const scope = '[data-numen="' + id + '"]';
-  const { parameters, attributes, appearance } = defaults(id);
+  const { parameters, attributes, declarations } = defaults(id);
   const base = [common];
   if (kind === 'button' && theme !== 'custom') {
     base.push(pill);
     if (theme === 'line') base.push(outline);
   }
   if (!markup.includes('<svg')) base[0] = common.slice(0, common.lastIndexOf('\n'));
-  if (appearance) base.unshift(appearance);
+  const accent = '#ff6037';
+  const used = base.join('') + css + (init?.toString() || '');
+  const palette = Object.entries(paletteFor(accent)).filter(
+    ([key]) => key === '--nu-accent' || used.includes('var(' + key + ')')
+  );
+  base.unshift('&{' + declarations + palette.map(([k, v]) => k + ':' + v + ';').join('') + '}');
   const styles = [...base, css, motion]
     .join('\n')
     .replaceAll('&', scope)
     .replaceAll('NU_', 'nu-' + id + '-');
   const handlers = [];
+  if (setup) handlers.push(setup);
   if (gesture === 'hover') handlers.push(interactive);
   if (init) handlers.push(init);
   // Only include the behaviour used by this specimen. Each independent setup
@@ -164,6 +172,7 @@ export function define({
     group,
     gesture,
     scope,
+    accent,
     ...(parameters.length ? { parameters } : {}),
     html: '<div data-numen="' + id + '"' + attributes + '>' + markup + '</div>',
     css: styles,

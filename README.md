@@ -20,15 +20,18 @@
 ## Try it in the browser
 
 1. Open [Numen Components](https://numenatelier.it/ui-lab). Press, drag, hover or use your keyboard.
-2. Select a component name to see its code. The sliders icon opens motion controls on 26 examples.
+2. Select a name to read the code. Open **Regolazioni** with the sliders icon. All 42 controls have an accent color. On 28 of them, you can also tune motion.
 3. Choose **Copia tutto** to paste the whole example into a page, or download a standalone HTML file. The code, download and share link include your adjustments.
 
-| Try a live example                                                                       | What to look for                                                              | Source                                                               |
-| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| [Press Down](https://numenatelier.it/ui-lab#press-down?resistance=78&depth=11&bounce=82) | A deeper press and a springier return. Adjust resistance, travel and rebound. | [HTML](skills/numen-components/assets/components/press-down.html)    |
-| [Peel](https://numenatelier.it/ui-lab#peel)                                              | Lift a folded corner to reveal a heart.                                       | [HTML](skills/numen-components/assets/components/peel.html)          |
-| [Confetti](https://numenatelier.it/ui-lab#confetti?pieces=16&height=42)                  | Start with a small burst. Change its height and particle count.               | [HTML](skills/numen-components/assets/components/confetti.html)      |
-| [Scroll Picker](https://numenatelier.it/ui-lab#scroll-picker)                            | Flick the wheel, then fine-tune the stopping distance.                        | [HTML](skills/numen-components/assets/components/scroll-picker.html) |
+Choose a swatch, enter a hex color or adjust hue, saturation and lightness. Each example keeps its own palette, so two versions of the same button can sit side by side. **Ripristina** restores the original.
+
+| Try a live example                                                                                     | What to look for                                                 | Source                                                               |
+| ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [Press Down](https://numenatelier.it/ui-lab#press-down?resistance=78&depth=11&bounce=82&accent=9478ff) | An iris base with a deeper press and springier return.           | [HTML](skills/numen-components/assets/components/press-down.html)    |
+| [Peel](https://numenatelier.it/ui-lab#peel)                                                            | Lift a folded corner to reveal a heart.                          | [HTML](skills/numen-components/assets/components/peel.html)          |
+| [Confetti](https://numenatelier.it/ui-lab#confetti?pieces=16&height=42)                                | Start with a small burst. Change its height and particle count.  | [HTML](skills/numen-components/assets/components/confetti.html)      |
+| [Scroll Picker](https://numenatelier.it/ui-lab#scroll-picker?inertia=140&accent=5fdeb4)                | Flick, then hold still before releasing to stop sooner.          | [HTML](skills/numen-components/assets/components/scroll-picker.html) |
+| [Case & Unit](https://numenatelier.it/ui-lab#case-unit?shift=480&accent=65c6ff)                        | Slide between 24 pieces and two cases. The order stays the same. | [HTML](skills/numen-components/assets/components/case-unit.html)     |
 
 ## Install the agent skill
 

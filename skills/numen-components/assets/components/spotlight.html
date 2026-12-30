@@ -9,9 +9,11 @@
 [data-numen='spotlight'] {
   --nu-radius: 32px;
   --nu-follow: 130ms;
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
 }
 [data-numen='spotlight'] {
-  --nu-accent: #ff6037;
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -58,7 +60,7 @@
   cursor: default;
 }
 [data-numen='spotlight'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='spotlight'] [hidden] {
@@ -98,7 +100,7 @@
   inset: 0;
   border-radius: inherit;
   background: var(--nu-accent);
-  color: var(--nu-dark);
+  color: var(--nu-ink);
   clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
   transition: clip-path 0.32s cubic-bezier(0.22, 0.74, 0.3, 1);
 }

@@ -13,7 +13,7 @@ export default [
     css: [
       '& .nu-key {overflow:hidden;transition:color .2s .055s,scale .2s;}',
       '& .nu-key::before{content:"";position:absolute;inset:0 -18%;border-radius:100px;background:var(--nu-accent);transform:translateX(107%);transition:transform calc(var(--nu-sweep)*.88) cubic-bezier(.36,.03,.18,1);z-index:-1;}',
-      '&[data-hot] .nu-key{color:var(--nu-dark);}',
+      '&[data-hot] .nu-key{color:var(--nu-ink);}',
       '&[data-hot] .nu-key::before{transform:none;animation:NU_enter var(--nu-sweep) cubic-bezier(.23,.71,.18,1);}',
       '@keyframes NU_enter{from{transform:translateX(-110%)}to{transform:none}}'
     ].join('\n')
@@ -40,7 +40,7 @@ export default [
     markup: button('<i></i>Go Pro' + icon('sparkle', true) + icon('sparkle', true)),
     css: [
       '& i{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:-1;}',
-      '& i:before{content:"";position:absolute;width:60%;inset:-1px auto -1px 0;background:linear-gradient(90deg,transparent 3%,#ffb29477 17%,#fff 22% 26%,transparent 29% 33%,var(--nu-accent) 52%,#ffd1bd 65%,transparent);transform:translateX(-130%) skew(-19deg);}',
+      '& i:before{content:"";position:absolute;width:60%;inset:-1px auto -1px 0;background:linear-gradient(90deg,transparent 3%,color-mix(in srgb,var(--nu-accent) 46%,transparent) 17%,#fff 22% 26%,transparent 29% 33%,var(--nu-accent) 52%,color-mix(in srgb,var(--nu-accent) 30%,white) 65%,transparent);transform:translateX(-130%) skew(-19deg);}',
       '&[data-hot] i:before{animation:NU_light var(--nu-glint) cubic-bezier(.28,.65,.38,1) both;}',
       '& svg{position:absolute;color:var(--nu-accent);width:18px;height:18px;top:-10px;left:-4px;scale:0;}',
       '& svg+svg{left:auto;top:auto;bottom:-6px;right:-5px;width:14px;height:14px;}',
@@ -62,7 +62,7 @@ export default [
       '& i:after{content:"";position:absolute;left:106.6667%;width:6.6667%;height:100%;top:0;background:inherit;}',
       '& i:nth-child(1){--t:95ms;} & i:nth-child(2){--t:28ms;} & i:nth-child(3){--t:64ms;} & i:nth-child(4){--t:0ms;} & i:nth-child(5){--t:49ms;} & i:nth-child(6){--t:86ms;}',
       '& i:nth-child(3n):after{left:113.3333%;}',
-      '&[data-hot] .nu-key{color:var(--nu-dark);}',
+      '&[data-hot] .nu-key{color:var(--nu-ink);}',
       '&[data-hot] i{transform:none;transition-delay:var(--t);}'
     ].join('\n')
   }),
@@ -74,7 +74,7 @@ export default [
     markup: button('<span>Look</span><span aria-hidden="true">Look</span>'),
     css: [
       '& .nu-key{touch-action:pan-y pinch-zoom;}',
-      '& span+span{display:grid;place-items:center;position:absolute;inset:0;border-radius:inherit;background:var(--nu-accent);color:var(--nu-dark);clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .32s cubic-bezier(.22,.74,.3,1);}',
+      '& span+span{display:grid;place-items:center;position:absolute;inset:0;border-radius:inherit;background:var(--nu-accent);color:var(--nu-ink);clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .32s cubic-bezier(.22,.74,.3,1);}',
       '&[data-light] span+span, & .nu-key:focus-visible span+span{clip-path:circle(var(--nu-radius) at var(--x,50%) var(--y,50%));}',
       '&[data-light] span+span{transition-duration:var(--nu-follow);}'
     ].join('\n'),
@@ -100,7 +100,7 @@ export default [
       '& path+path{transform:translateX(0);transition-duration:calc(var(--nu-wave)*1.2);}',
       '&[data-hot] svg{transform:translateY(0);transition-duration:var(--nu-rise);}',
       '&[data-hot] path{transform:translateX(0);} &[data-hot] path+path{transform:translateX(-66.6667%);}',
-      '&[data-hot] .nu-key{color:var(--nu-dark);}'
+      '&[data-hot] .nu-key{color:var(--nu-ink);}'
     ].join('\n')
   })
 ];

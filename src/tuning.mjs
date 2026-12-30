@@ -62,7 +62,9 @@ export const tuning = {
   'tactile-stepper': [knob('turn', 'Rotazione cifre', 325, 125, 625, 5, 'ms', true)],
   'scroll-picker': [knob('inertia', 'Inerzia', 235, 0, 400, 5, '%', true)],
   'quick-presets': [duration('travel', 'Scorrimento', 430, 160, 770)],
-  'stock-selector': [duration('rise', 'Riempimento', 230, 100, 540)]
+  'direct-entry': [duration('unfold', 'Apertura', 310, 160, 590)],
+  'stock-selector': [duration('rise', 'Riempimento', 230, 100, 540)],
+  'case-unit': [duration('shift', 'Passaggio', 390, 180, 780)]
 };
 
 export function defaults(id) {
@@ -79,6 +81,6 @@ export function defaults(id) {
   return {
     parameters,
     attributes: attributes.join(''),
-    appearance: properties.length ? '&{' + properties.join('') + '}' : ''
+    declarations: properties.join('')
   };
 }

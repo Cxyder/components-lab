@@ -2,6 +2,23 @@
 
 Each standalone file initializes every matching root once. A second copy keeps separate state. Syntax such as `data-numen="case-unit"` is a style and behavior scope. Keep it intact, or change all references together.
 
+## Palette
+
+The lab exports a complete palette for each variant. Keep the matching root attributes and CSS together. When adapting a control offline, update only the properties it uses.
+
+- `--nu-accent` sets the exact secondary color on the base, fill or small detail. The link value `accent=9478ff` becomes `#9478ff`.
+- `--nu-ink` sets text or icons over the accent. Choose dark ink on a light accent and white on a dark one.
+- `--nu-on-dark` and `--nu-on-light` are accent variations for foregrounds and focus indicators. Adjust toward white on dark surfaces or black on light surfaces as needed. Check label contrast against the real background, including the pressed state. Aim for 4.5:1 or better for normal text.
+- Apply custom properties on the root of each variant. Avoid a page-wide override if different instances use different colors.
+
+## Quantity controls
+
+- Tactile Stepper rolls the digit that changed. Holding repeats until release, cancellation or a boundary. Escape stops repetition and preserves completed steps.
+- Scroll Picker commits once it settles. A faster release adds travel. Escape cancels a drag. At the ends, the wheel can scroll the page.
+- Quick Presets and Case & Unit accept taps, horizontal drags, arrow keys, Home and End. An interrupted drag keeps the last choice. Case & Unit keeps the total in `items`.
+- Direct Entry accepts 1–999. Enter or the check key commits a valid number. An invalid confirmation keeps editing open. Escape restores the prior value.
+- Stock Selector previews the current amount during a drag. Subscribe to the committed event for cart updates.
+
 ## Events
 
 The following custom events bubble from the component root. Subscribe on that root or delegate to the nearest container. Read structured state from `event.detail`.
@@ -21,7 +38,7 @@ The following custom events bubble from the component root. Subscribe on that ro
 | Day / Night                             | `numen:theme`    | Boolean `night`                                                      |
 | Play / Pause                            | `numen:play`     | Boolean `playing`                                                    |
 
-For example, to read a quantity after the user commits it in a plain HTML page:
+In a plain HTML page, read the quantity after the user commits it.
 
 ```js
 const field = document.querySelector('[data-numen="direct-entry"]');

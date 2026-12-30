@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { components } from '../src/index.mjs';
 import { build } from '../scripts/build.mjs';
+import { paletteFor } from '../src/palette.mjs';
 
 test('The catalogue has 36 buttons, six selectors and unique stable identifiers', () => {
   assert.equal(components.filter((c) => c.kind === 'button').length, 36);
@@ -10,12 +11,43 @@ test('The catalogue has 36 buttons, six selectors and unique stable identifiers'
   assert.equal(new Set(components.map((c) => c.id)).size, 42);
   for (const item of components) {
     assert.ok(item.name && item.tip && item.group);
+    assert.equal(item.accent, '#ff6037');
+    if (item.kind === 'input') assert.ok(item.parameters?.length, item.id);
+    // The global focus ring alone is not a custom secondary treatment.
+    const styled = (item.css + item.mount).replace(/[^{}]*:focus-visible\s*\{[^{}]*\}/g, '');
+    assert.match(styled, /var\(--nu-(?:accent|on-dark|on-light)\)/, item.id);
     assert.ok(item.html.includes(item.scope.slice(1, -1)));
     assert.ok(item.css.includes('prefers-reduced-motion'));
     assert.doesNotMatch(item.css, /\bNU_|@import|url\(/i);
     assert.doesNotMatch(item.mount, /\b(fetch|eval|import|XMLHttpRequest)\s*\(/);
     assert.doesNotMatch(item.html, /<(iframe|link|script)|\bon\w+\s*=|https?:/i);
     for (const a of item.html.matchAll(/<button[^>]*>/g)) assert.match(a[0], /type="button"/);
+  }
+});
+
+test('Accent surfaces retain the chosen RGB and labels retain contrast', () => {
+  const relative = (hex) => {
+    const linear = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+  };
+  function legible(foreground, background) {
+    const a = relative(foreground) + 0.05,
+      b = relative(background) + 0.05;
+    assert.ok(Math.max(a / b, b / a) >= 4.5, foreground + ' over ' + background);
+  }
+  for (let n = 0; n < 4096; n++) {
+    const hex = '#' + n.toString(16).padStart(3, '0').replace(/./g, '$&$&');
+    const colors = paletteFor(hex);
+    assert.equal(colors['--nu-accent'], hex);
+    legible(colors['--nu-ink'], hex);
+    legible(colors['--nu-on-dark'], '#29292c');
+    legible(colors['--nu-on-light'], '#efece3');
+  }
+  for (const invalid of ['red', '#ffaa00bb', '#123', '#00fg00', 'var(--brand)', null]) {
+    assert.throws(() => paletteFor(invalid), /RGB color/);
   }
 });
 

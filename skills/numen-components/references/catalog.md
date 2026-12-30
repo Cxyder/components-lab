@@ -2,9 +2,9 @@
 
 Choose by task, then read the linked HTML file. All paths are relative to this document. The file stem is the UI Lab fragment ID. Each file is complete and works locally.
 
-For link parameters, omit `--nu-` or `data-` from the property name. Use bare integers in the URL. In the source, retain units on CSS lengths and times. Parenthesized units describe numeric values and are never appended in the code.
+All 42 controls support an optional `accent` in the link. Use six RGB hex digits without a leading hash. See [palette notes](integration.md) for contrast tokens. The table covers motion settings. Omit `--nu-` or `data-` from each property name in the URL and use bare integers. In the source, retain units on CSS lengths and times. Parenthesized units describe numeric values and are never appended in the code.
 
-Example: `#press-down?depth=9&bounce=65` maps to `--nu-depth: 9px;` and `--nu-bounce: 65;`.
+For example, `#press-down?depth=9&bounce=65&accent=9478ff` sets `--nu-depth: 9px;`, `--nu-bounce: 65;` and `--nu-accent: #9478ff;`.
 
 ## Motion
 
@@ -76,9 +76,9 @@ Example: `#press-down?depth=9&bounce=65` maps to `--nu-depth: 9px;` and `--nu-bo
 
 | Component | Use for | Adjustable values |
 | --- | --- | --- |
-| [Tactile Stepper](../assets/components/tactile-stepper.html) | Increment and decrement with a rolling numeric display | `data-turn` (ms) 125–625, step 5, default 325 |
-| [Scroll Picker](../assets/components/scroll-picker.html) | Select an integer by wheel, swipe or keyboard | `data-inertia` (%) 0–400, step 5, default 235 |
-| [Quick Presets](../assets/components/quick-presets.html) | Choose one of four fixed pack sizes | `--nu-travel` 160–770ms, step 10, default 430ms |
-| [Direct Entry](../assets/components/direct-entry.html) | Enter an exact quantity with keyboard or keypad | — |
-| [Stock Selector](../assets/components/stock-selector.html) | Choose a quantity capped by available stock | `--nu-rise` 100–540ms, step 10, default 230ms |
-| [Case & Unit](../assets/components/case-unit.html) | Display the same total as pieces or cases | — |
+| [Tactile Stepper](../assets/components/tactile-stepper.html) | Tap to step once or hold to accelerate through digits | `data-turn` (ms) 125–625, step 5, default 325 |
+| [Scroll Picker](../assets/components/scroll-picker.html) | Select an integer by wheel, swipe, tap or keyboard | `data-inertia` (%) 0–400, step 5, default 235 |
+| [Quick Presets](../assets/components/quick-presets.html) | Tap, drag or use arrow keys to select a pack size | `--nu-travel` 160–770ms, step 10, default 430ms |
+| [Direct Entry](../assets/components/direct-entry.html) | Edit a selection, confirm a valid number or restore it | `--nu-unfold` 160–590ms, step 10, default 310ms |
+| [Stock Selector](../assets/components/stock-selector.html) | Preview available units and commit the quantity on release | `--nu-rise` 100–540ms, step 10, default 230ms |
+| [Case & Unit](../assets/components/case-unit.html) | Slide between pieces and cases without changing the order | `--nu-shift` 180–780ms, step 10, default 390ms |

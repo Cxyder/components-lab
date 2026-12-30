@@ -8,9 +8,10 @@
 <style>
 [data-numen='stock-selector'] {
   --nu-rise: 230ms;
+  --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
 }
 [data-numen='stock-selector'] {
-  --nu-accent: #ff6037;
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -57,7 +58,7 @@
   cursor: default;
 }
 [data-numen='stock-selector'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='stock-selector'] [hidden] {
@@ -71,8 +72,11 @@
   font-weight: 550;
 }
 [data-numen='stock-selector'] .nu-track {
-  background: #0b0b0d;
-  box-shadow: inset 0 0 0 1px #505052;
+  background: linear-gradient(#0b0b0d, #111113);
+  box-shadow:
+    inset 0 0 0 1px #4c4c50,
+    inset 0 2px 6px #0006,
+    0 1px 0 #ffffff0f;
   border-radius: 16px;
   position: relative;
 }
@@ -91,18 +95,21 @@
   font-size: 10px;
 }
 [data-numen='stock-selector'] .nu-face {
-  background: linear-gradient(180deg, #f9f8f6, #cbcacb);
-  color: #171719;
+  background: linear-gradient(178deg, #fffefa 1%, #efeeeb 44%, #d1d0ce 98%);
+  color: #161618;
   box-shadow:
-    0 2px 6px #0005,
-    inset 0 1px 0 #fff8;
+    0 3px 6px #0006,
+    inset 0 1px 0 #fff,
+    inset 0 -2px 1px #0002,
+    inset 0 0 0 1px #fff3;
 }
 [data-numen='stock-selector'] .nu-stock {
-  width: 220px;
+  width: 226px;
   max-width: 100%;
   position: relative;
   padding-top: 43px;
   container-type: inline-size;
+  direction: ltr;
 }
 [data-numen='stock-selector'] .nu-stock div {
   display: grid;
@@ -110,18 +117,42 @@
   gap: 4px;
 }
 [data-numen='stock-selector'] i {
-  height: 36px;
+  height: 40px;
   border-radius: 6px;
-  background: #28282a;
-  box-shadow: inset 0 0 0 1px #505054;
+  background: linear-gradient(#1b1b1e, #252528);
+  box-shadow: inset 0 0 0 1px #454549;
   overflow: hidden;
   position: relative;
+  transform-origin: 50% 100%;
+  transition: transform 0.26s cubic-bezier(0.27, 1.3, 0.32, 1);
+}
+[data-numen='stock-selector'] i[data-current] {
+  transform: scaleY(1.075);
+}
+[data-numen='stock-selector'] i:after {
+  content: '';
+  position: absolute;
+  inset: auto 25% 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nu-accent);
+  opacity: 0;
+  transform: scaleX(0);
+  transition:
+    transform 0.16s,
+    opacity 0.16s;
+}
+[data-numen='stock-selector'] i[data-current]:after {
+  transform: none;
+  opacity: 1;
 }
 [data-numen='stock-selector'] i:before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #fff, #c8c8c8);
+  background: linear-gradient(180deg, #fffefa, #dedddb 60%, #c2c1bf);
+  box-shadow: inset 0 -2px 0 #0001;
+  border-radius: inherit;
   transform: translateY(102%);
   transition: transform var(--nu-rise) var(--nu-ease);
 }
@@ -150,7 +181,7 @@
   border: 0;
 }
 [data-numen='stock-selector'] .nu-stock:focus-within {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 6px;
   border-radius: 6px;
 }
@@ -169,10 +200,18 @@
   content: '';
   position: absolute;
   bottom: -3px;
-  background: #cccccd;
+  background: #d1d0ce;
   transform: rotate(45deg);
   width: 7px;
   height: 7px;
+  transition: transform 0.24s cubic-bezier(0.24, 0.89, 0.26, 1.08);
+}
+[data-numen='stock-selector'][data-sliding] output,
+[data-numen='stock-selector'][data-sliding] output:after {
+  transition-duration: 0.08s;
+}
+[data-numen='stock-selector'][data-sliding] i {
+  transition-duration: 0.11s;
 }
 @supports (width: 1cqw) {
   [data-numen='stock-selector'] output {
@@ -226,24 +265,57 @@ document.querySelectorAll('[data-numen="stock-selector"]').forEach(function atta
   root.setAttribute('data-nu-ready', '');
   (function stock(root) {
     const field = root.querySelector('input'),
-      bars = root.querySelectorAll('i');
+      bars = root.querySelectorAll('i'),
+      output = root.querySelector('output'),
+      label = root.querySelector('small');
+    let shown = 0,
+      saved = field.valueAsNumber,
+      held;
     function update() {
       const value = field.valueAsNumber;
+      if (shown === value) return;
+      for (let i = Math.min(value, shown); i < Math.max(value, shown); i++)
+        bars[i].toggleAttribute('data-filled', i < value);
       root.style.setProperty('--amount', value);
-      bars.forEach((bar, i) => bar.toggleAttribute('data-filled', i < value));
-      root.querySelector('output').value = String(value);
-      root.querySelector('small').textContent =
-        value + ' selected / ' + field.max + ' available';
+      if (shown) bars[shown - 1].removeAttribute('data-current');
+      bars[value - 1].setAttribute('data-current', '');
+      output.value = String(value);
+      label.textContent = value + ' selected / ' + field.max + ' available';
+      field.setAttribute('aria-valuetext', value + ' of ' + field.max);
+      shown = value;
     }
     field.addEventListener('input', update);
-    field.addEventListener('change', () =>
+    function commit() {
+      update();
+      if (saved === field.valueAsNumber) return;
+      saved = field.valueAsNumber;
       root.dispatchEvent(
-        new CustomEvent('numen:change', {
-          bubbles: true,
-          detail: { value: field.valueAsNumber }
-        })
-      )
-    );
+        new CustomEvent('numen:change', { bubbles: true, detail: { value: saved } })
+      );
+    }
+    field.addEventListener('pointerdown', (e) => {
+      if (e.isPrimary && e.button === 0) {
+        held = e.pointerId;
+        root.setAttribute('data-sliding', '');
+      }
+    });
+    function end(e) {
+      if (held == null || held !== e.pointerId) return;
+      held = undefined;
+      root.removeAttribute('data-sliding');
+      // A WebKit tap can emit input and pointerup without a native change.
+      // commit() deduplicates browsers that also dispatch change afterwards.
+      if (e.type === 'pointerup') commit();
+      else {
+        field.value = String(saved);
+        update();
+      }
+    }
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+      field.addEventListener(type, end);
+    field.addEventListener('change', () => {
+      if (held == null) commit();
+    });
     update();
   })(root);
 });

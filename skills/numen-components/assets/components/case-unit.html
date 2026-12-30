@@ -7,7 +7,11 @@
 <style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
 <style>
 [data-numen='case-unit'] {
+  --nu-shift: 390ms;
   --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='case-unit'] {
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -54,7 +58,7 @@
   cursor: default;
 }
 [data-numen='case-unit'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='case-unit'] [hidden] {
@@ -68,8 +72,11 @@
   font-weight: 550;
 }
 [data-numen='case-unit'] .nu-track {
-  background: #0b0b0d;
-  box-shadow: inset 0 0 0 1px #505052;
+  background: linear-gradient(#0b0b0d, #111113);
+  box-shadow:
+    inset 0 0 0 1px #4c4c50,
+    inset 0 2px 6px #0006,
+    0 1px 0 #ffffff0f;
   border-radius: 16px;
   position: relative;
 }
@@ -88,63 +95,161 @@
   font-size: 10px;
 }
 [data-numen='case-unit'] .nu-face {
-  background: linear-gradient(180deg, #f9f8f6, #cbcacb);
-  color: #171719;
+  background: linear-gradient(178deg, #fffefa 1%, #efeeeb 44%, #d1d0ce 98%);
+  color: #161618;
   box-shadow:
-    0 2px 6px #0005,
-    inset 0 1px 0 #fff8;
+    0 3px 6px #0006,
+    inset 0 1px 0 #fff,
+    inset 0 -2px 1px #0002,
+    inset 0 0 0 1px #fff3;
 }
 [data-numen='case-unit'] .nu-track {
-  width: 218px;
-  max-width: 100%;
+  --nu-pos: var(--nu-slide, var(--choice, 0));
   isolation: isolate;
   display: flex;
+  align-items: stretch;
   padding: 5px;
-  border-radius: 12px;
+  max-width: 100%;
+  direction: ltr;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
 }
-[data-numen='case-unit'] button {
-  border-radius: 8px;
+[data-numen='case-unit'] .nu-track button {
   flex: 1;
-  height: 37px;
-  transition: color 0.25s;
-}
-[data-numen='case-unit'] button:focus-visible {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y pinch-zoom;
   outline-offset: 1px;
 }
-[data-numen='case-unit'] button[aria-pressed='true'] {
-  color: var(--nu-dark);
+[data-numen='case-unit'] .nu-track button:focus-visible {
+  outline: 2px solid var(--nu-on-dark);
 }
-[data-numen='case-unit'] i {
+[data-numen='case-unit'] .nu-track button:active {
+  scale: 0.95;
+}
+[data-numen='case-unit'] .nu-track[data-panning] button {
+  cursor: grabbing;
+}
+[data-numen='case-unit'] .nu-track i {
   position: absolute;
-  top: 5px;
-  bottom: 5px;
-  left: 5px;
-  width: calc((100% - 10px) / 2);
-  transition: transform 0.38s cubic-bezier(0.23, 1.21, 0.38, 1);
-  border-radius: 8px;
-  z-index: -1;
+  inset: 5px auto 5px 5px;
+  pointer-events: none;
+  overflow: hidden;
+  font: inherit;
+  width: calc((100% - 10px) / var(--nu-slots));
+  transform: translateX(calc(var(--nu-pos) * 100%));
+  z-index: 1;
 }
-[data-numen='case-unit'][data-cases] i {
-  transform: translateX(100%);
+[data-numen='case-unit'] .nu-track i > span {
+  display: flex;
+  width: calc(100% * var(--nu-slots));
+  height: 100%;
+  transform: translateX(calc(var(--nu-pos) * -100% / var(--nu-slots)));
+}
+[data-numen='case-unit'] .nu-track i b {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  place-items: center;
+  font: inherit;
+}
+[data-numen='case-unit'] .nu-track i,
+[data-numen='case-unit'] .nu-track i > span {
+  transition: transform var(--nu-speed) cubic-bezier(0.22, 0.91, 0.23, 1.05);
+}
+[data-numen='case-unit'] .nu-track[data-panning] :is(i, i > span) {
+  transition: none;
+}
+[data-numen='case-unit'] .nu-track i:after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 22px;
+  height: 2px;
+  background: var(--nu-accent);
+  border-radius: 1em;
+  transform: translateX(-50%) scaleX(0.46);
+  transition: transform 0.3s var(--nu-ease);
+}
+[data-numen='case-unit'] .nu-track:active i:after,
+[data-numen='case-unit'] .nu-track:focus-within i:after {
+  transform: translateX(-50%) scaleX(1);
+}
+[data-numen='case-unit'] .nu-track {
+  width: 224px;
+  border-radius: 14px;
+  --nu-speed: var(--nu-shift);
+}
+[data-numen='case-unit'] .nu-track button {
+  height: 42px;
+}
+[data-numen='case-unit'] .nu-track :is(button, i) {
+  border-radius: 9px;
 }
 [data-numen='case-unit'] .nu-quantity {
-  display: flex;
-  width: 218px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  width: 224px;
   max-width: 100%;
   padding: 0 14px;
   align-items: center;
-  justify-content: space-between;
   overflow: hidden;
-  border-radius: 10px;
-  height: 46px;
-  background: #272729;
+  border-radius: 12px;
+  height: 50px;
+  background: linear-gradient(174deg, #242426, #18181a);
+  box-shadow: inset 0 0 0 1px #38383c;
 }
 [data-numen='case-unit'] output {
   font-size: 23px;
+  justify-self: start;
+}
+[data-numen='case-unit'] .nu-packs {
+  display: flex;
+  gap: 1px;
+}
+[data-numen='case-unit'] .nu-packs b {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 24px;
+  height: 18px;
+  border-radius: 4px;
+  background: radial-gradient(circle, #cdcdcb 1.15px, transparent 1.45px) left top/6px 6px;
+  transition: transform var(--nu-shift) var(--nu-ease);
+}
+[data-numen='case-unit'] .nu-packs b:after {
+  content: '';
+  position: absolute;
+  inset: -1px -2px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.8px var(--nu-accent);
+  opacity: 0;
+  transform: scale(1.35);
+  transition:
+    transform var(--nu-shift) var(--nu-ease),
+    opacity 0.24s;
+}
+[data-numen='case-unit'][data-cases] .nu-packs b {
+  transform: translateX(-2px) scale(0.82);
+}
+[data-numen='case-unit'][data-cases] .nu-packs b + b {
+  transform: translateX(2px) scale(0.82);
+}
+[data-numen='case-unit'][data-cases] .nu-packs b:after {
+  opacity: 1;
+  transform: none;
+}
+[data-numen='case-unit'][data-cases] .nu-packs b + b:after {
+  transition-delay: 45ms;
 }
 [data-numen='case-unit'] .nu-quantity span {
   font-size: 13px;
   color: #c1bfbe;
+  grid-column: 3;
+  justify-self: end;
 }
 @media (prefers-reduced-motion: reduce) {
   [data-numen='case-unit'],
@@ -171,6 +276,10 @@
   </div>
   <div class="nu-quantity" data-items="24" data-pack="12">
     <output>24</output>
+    <i class="nu-packs" aria-hidden="true">
+      <b></b>
+      <b></b>
+    </i>
     <span>pcs</span>
   </div>
   <small>24 pieces · 12 per case</small>
@@ -180,6 +289,139 @@
 document.querySelectorAll('[data-numen="case-unit"]').forEach(function attach(root) {
   if (root.hasAttribute('data-nu-ready')) return;
   root.setAttribute('data-nu-ready', '');
+  (function segment(root) {
+    const track = root.querySelector('.nu-track');
+    const keys = Array.from(track.querySelectorAll('button'));
+    const face = track.querySelector('.nu-face');
+    const labels = document.createElement('span');
+    face.setAttribute('aria-hidden', 'true');
+    for (const key of keys) {
+      const text = document.createElement('b');
+      text.textContent = key.textContent;
+      labels.append(text);
+    }
+    face.append(labels);
+    track.style.setProperty('--nu-slots', keys.length);
+    root.style.setProperty(
+      '--choice',
+      keys.findIndex((key) => key.getAttribute('aria-pressed') === 'true')
+    );
+    const cap = (position) => Math.max(0, Math.min(position, keys.length - 1));
+    let drag,
+      skipClick = false,
+      frame;
+    function select(index) {
+      const key = keys[index];
+      if (!key || key.disabled) return;
+      if (document.activeElement !== key) key.focus({ preventScroll: true });
+      key.click();
+    }
+    function cancel(e) {
+      if (!drag || (e.type === 'keydown' && e.key !== 'Escape')) return;
+      if (e.type === 'keydown') e.preventDefault();
+      skipClick = true;
+      stop();
+    }
+    function stop() {
+      window.removeEventListener('keydown', cancel, true);
+      window.removeEventListener('blur', cancel);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      track.removeAttribute('data-panning');
+      track.style.removeProperty('--nu-slide');
+      drag = null;
+    }
+    function position(x) {
+      return cap((x - drag.first) / drag.step);
+    }
+    track.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const i = keys.indexOf(e.target);
+      if (i === -1) return;
+      const jump = {
+        Home: 0,
+        End: keys.length - 1,
+        ArrowRight: cap(i + 1),
+        ArrowLeft: cap(i - 1)
+      };
+      if (!Object.hasOwn(jump, e.key)) return;
+      e.preventDefault();
+      stop();
+      select(jump[e.key]);
+    });
+    track.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary || e.button !== 0 || drag) return;
+      const key = e.target.closest('button');
+      if (!key) return;
+      skipClick = false;
+      const box = key.getBoundingClientRect();
+      drag = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        first: box.left + box.width * (0.5 - keys.indexOf(key)),
+        step: Math.max(1, box.width)
+      };
+      // WebKit can leave keyboard focus outside the pressed button.
+      window.addEventListener('keydown', cancel, true);
+      window.addEventListener('blur', cancel);
+      if (e.isTrusted) key.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener(
+      'pointermove',
+      (e) => {
+        if (drag?.id !== e.pointerId) return;
+        if (!drag.panning) {
+          const dx = Math.abs(e.clientX - drag.x),
+            dy = Math.abs(e.clientY - drag.y);
+          if (Math.max(dx, dy) < 5) return;
+          if (dy > dx) {
+            skipClick = true;
+            stop();
+            return;
+          }
+          drag.panning = true;
+          track.setAttribute('data-panning', '');
+        }
+        drag.point = position(e.clientX);
+        if (!frame)
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            if (drag?.panning) track.style.setProperty('--nu-slide', drag.point.toFixed(4));
+          });
+      },
+      { passive: true }
+    );
+    track.addEventListener('pointerup', (e) => {
+      if (drag?.id !== e.pointerId) return;
+      const moved = drag.panning || Math.abs(e.clientX - drag.x) > 5;
+      const choice = Math.round(position(e.clientX));
+      stop();
+      if (moved) {
+        skipClick = true;
+        select(choice);
+      }
+    });
+    for (const name of ['pointercancel', 'lostpointercapture'])
+      track.addEventListener(name, (e) => {
+        if (drag?.id === e.pointerId) {
+          skipClick = true;
+          stop();
+        }
+      });
+    // A drag commits on release. Suppress only the native follow-up click.
+    track.addEventListener(
+      'click',
+      (e) => {
+        if (skipClick && e.detail) {
+          skipClick = false;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      },
+      true
+    );
+  })(root);
   (function units(root) {
     const row = root.querySelector('.nu-quantity'),
       options = root.querySelectorAll('button');
@@ -189,10 +431,12 @@ document.querySelectorAll('[data-numen="case-unit"]').forEach(function attach(ro
     const count = row.querySelector('output'),
       label = row.querySelector('span');
     count.value = String(total);
+    row.querySelector('.nu-packs').hidden = pack !== 12 || total !== 24;
     root.querySelector('small').textContent = total + ' pieces · ' + pack + ' per case';
     options.forEach((key, i) =>
       key.addEventListener('click', () => {
         if (key.getAttribute('aria-pressed') === 'true') return;
+        root.style.setProperty('--choice', i);
         const cases = i === 1;
         const value = cases ? total / pack : total;
         root.toggleAttribute('data-cases', cases);

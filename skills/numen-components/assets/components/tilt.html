@@ -9,9 +9,10 @@
 [data-numen='tilt'] {
   --nu-angle: 18deg;
   --nu-return: 520ms;
+  --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
 }
 [data-numen='tilt'] {
-  --nu-accent: #ff6037;
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -58,7 +59,7 @@
   cursor: default;
 }
 [data-numen='tilt'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='tilt'] [hidden] {

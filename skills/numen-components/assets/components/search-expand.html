@@ -8,9 +8,10 @@
 <style>
 [data-numen='search-expand'] {
   --nu-expand: 460ms;
+  --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
 }
 [data-numen='search-expand'] {
-  --nu-accent: #ff6037;
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -57,7 +58,7 @@
   cursor: default;
 }
 [data-numen='search-expand'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='search-expand'] [hidden] {
@@ -103,11 +104,11 @@
   transition: transform var(--nu-expand) var(--nu-ease);
 }
 [data-numen='search-expand'] .nu-key:focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 4px;
 }
 [data-numen='search-expand'][data-open] [role='search']:focus-within {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 4px;
   border-radius: 99px;
 }
@@ -128,7 +129,7 @@
   padding: 0 13px;
   font-size: 16px;
   opacity: 0;
-  caret-color: var(--nu-accent);
+  caret-color: var(--nu-on-dark);
   transform: translateX(-10px);
   transition:
     opacity 0.12s,

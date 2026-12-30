@@ -8,9 +8,11 @@
 <style>
 [data-numen='fill-sweep'] {
   --nu-sweep: 520ms;
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
 }
 [data-numen='fill-sweep'] {
-  --nu-accent: #ff6037;
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -57,7 +59,7 @@
   cursor: default;
 }
 [data-numen='fill-sweep'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='fill-sweep'] [hidden] {
@@ -104,7 +106,7 @@
   z-index: -1;
 }
 [data-numen='fill-sweep'][data-hot] .nu-key {
-  color: var(--nu-dark);
+  color: var(--nu-ink);
 }
 [data-numen='fill-sweep'][data-hot] .nu-key::before {
   transform: none;

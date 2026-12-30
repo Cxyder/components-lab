@@ -8,9 +8,11 @@
 <style>
 [data-numen='bell-ring'] {
   --nu-swing: 850ms;
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
 }
 [data-numen='bell-ring'] {
-  --nu-accent: #ff6037;
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -57,7 +59,7 @@
   cursor: default;
 }
 [data-numen='bell-ring'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='bell-ring'] [hidden] {
@@ -128,7 +130,7 @@
   border: 2px solid #131314;
   border-radius: 50%;
   background: var(--nu-accent);
-  color: #131314;
+  color: var(--nu-ink);
   font-size: 12px;
   position: absolute;
   right: -2px;

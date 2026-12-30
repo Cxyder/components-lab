@@ -8,6 +8,10 @@
 <style>
 [data-numen='tooltip'] {
   --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='tooltip'] {
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -54,7 +58,7 @@
   cursor: default;
 }
 [data-numen='tooltip'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='tooltip'] [hidden] {
@@ -90,7 +94,7 @@
   bottom: calc(100% + 13px);
   padding: 7px 12px;
   border-radius: 7px;
-  color: var(--nu-dark);
+  color: var(--nu-ink);
   background: var(--nu-accent);
   font-size: 13px;
   opacity: 0;

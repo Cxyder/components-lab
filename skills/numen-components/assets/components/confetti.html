@@ -8,6 +8,9 @@
 <style>
 [data-numen='confetti'] {
   --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='confetti'] {
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -54,7 +57,7 @@
   cursor: default;
 }
 [data-numen='confetti'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='confetti'] [hidden] {
@@ -96,7 +99,7 @@
   animation: nu-confetti-launch var(--time) linear both;
 }
 [data-numen='confetti'] i:nth-child(3n) {
-  background: #ffc1a8;
+  background: color-mix(in srgb, var(--nu-accent) 42%, white);
   border-radius: 50%;
   width: 6px;
   height: 6px;

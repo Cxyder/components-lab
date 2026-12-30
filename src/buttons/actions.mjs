@@ -16,7 +16,7 @@ export default [
       '& .nu-key{min-width:122px;}',
       '& .nu-key i{position:relative;}',
       '& span{display:inline-block;}',
-      '& .nu-key[aria-pressed=true] i>.nu-heart{fill:var(--nu-accent);color:var(--nu-accent);animation:NU_pop .55s both;}',
+      '& .nu-key[aria-pressed=true] i>.nu-heart{fill:var(--nu-accent);color:var(--nu-on-dark);animation:NU_pop .55s both;}',
       '& .nu-key[aria-pressed=true] span{animation:NU_count .41s var(--nu-ease);}',
       '& .nu-key i b{pointer-events:none;position:absolute;inset:0;display:grid;place-items:center;animation:NU_fly .87s var(--nu-ease) both;}',
       '& .nu-key i b .nu-icon{animation:none;width:9px;height:9px;fill:currentColor;color:var(--nu-accent);}',
@@ -67,13 +67,13 @@ export default [
       '& .nu-key{overflow:hidden;}',
       '& i{position:absolute;transform:translateX(-84px);}',
       '& .nu-cart{width:39px;height:30px;}',
-      '& b{position:absolute;inset:9px 11px auto 15px;height:8px;opacity:0;background:linear-gradient(90deg,var(--nu-accent) 42%,#ffd1bf 42% 57%,var(--nu-accent) 57%);border-radius:1px;}',
+      '& b{position:absolute;inset:9px 11px auto 15px;height:8px;opacity:0;background:linear-gradient(90deg,var(--nu-accent) 42%,color-mix(in srgb,var(--nu-accent) 30%,white) 42% 57%,var(--nu-accent) 57%);border-radius:1px;}',
       '&[data-cart] i{animation:NU_roll 1.5s cubic-bezier(.23,.71,.22,1);}',
       '&[data-cart] b{animation:NU_drop .56s .34s both;}',
       '&[data-cart] span{animation:NU_label 1.54s both;}',
       '@keyframes NU_roll{0%,3%{transform:translateX(-84px) rotate(-8deg);}30%{transform:translateX(3px) rotate(4deg);}39%,46%{transform:translateX(0);}51%{transform:translateY(2px) scaleY(.95);}60%{transform:translateX(-2px);animation-timing-function:cubic-bezier(.5,0,.62,.9);}92%,100%{transform:translateX(92px) rotate(-7deg);}}',
       '@keyframes NU_drop{0%{opacity:0;transform:translateY(-31px) rotate(-25deg);}36%{opacity:1;}68%{transform:translateY(2px) scaleY(.84);}85%{transform:translateY(-2px) scaleY(1.13);}100%{opacity:1;transform:none;}}',
-      '@keyframes NU_label{13%{opacity:0;transform:translateY(-8px);}72%{opacity:0;transform:translateY(7px);}100%{opacity:1;transform:none;color:var(--nu-accent);}}'
+      '@keyframes NU_label{13%{opacity:0;transform:translateY(-8px);}72%{opacity:0;transform:translateY(7px);}100%{opacity:1;transform:none;color:var(--nu-on-dark);}}'
     ].join('\n'),
     init: function cart(root) {
       const label = root.querySelector('span');
@@ -98,12 +98,12 @@ export default [
     css: [
       '& .nu-key{width:132px;}',
       '& .nu-send{width:22px;height:22px;transform-origin:70% 50%;}',
-      '& .nu-key:after{content:"";position:absolute;right:26px;top:50%;height:1px;width:40px;transform-origin:right;opacity:0;background:linear-gradient(90deg,transparent,#df481f);pointer-events:none;}',
+      '& .nu-key:after{content:"";position:absolute;right:26px;top:50%;height:1px;width:40px;transform-origin:right;opacity:0;background:linear-gradient(90deg,transparent,var(--nu-accent));pointer-events:none;}',
       '&[data-flight] .nu-key:after{animation:NU_trail .83s linear both;}',
       '@keyframes NU_trail{18%{opacity:0;transform:translate(-5px,4px) rotate(-26deg) scaleX(.05);}49%{opacity:.74;transform:translate(15px,-11px) rotate(-32deg) scaleX(.58);}100%{opacity:0;transform:translate(59px,-56px) rotate(-49deg) scaleX(.1);}}',
       '&[data-flight] .nu-send{animation:NU_depart .94s cubic-bezier(.26,.12,.43,.98) both;}',
       '&[data-flight] span{animation:NU_sent .66s var(--nu-ease) both;}',
-      '@keyframes NU_depart{18%{transform:translate(-5px,2px) rotate(-18deg);color:#c3300c;}58%{transform:translate(24px,-17px) rotate(-31deg);opacity:1;}100%{transform:translate(61px,-56px) rotate(-50deg);opacity:0;}}',
+      '@keyframes NU_depart{18%{transform:translate(-5px,2px) rotate(-18deg);color:var(--nu-on-light);}58%{transform:translate(24px,-17px) rotate(-31deg);opacity:1;}100%{transform:translate(61px,-56px) rotate(-50deg);opacity:0;}}',
       '@keyframes NU_sent{22%,42%{opacity:0;}100%{transform:translateX(15px);opacity:1;}}'
     ].join('\n'),
     init: function airplane(root) {
@@ -191,7 +191,7 @@ export default [
       '& em{position:absolute;inset:-1px -2px 6px;border:1.75px solid var(--nu-accent);border-block-color:transparent;border-radius:50%;opacity:0;}',
       '& [aria-pressed=true] em{animation:NU_chime .43s .09s ease-out 2;}',
       '@keyframes NU_chime{0%{transform:scale(.75);opacity:0;}36%{opacity:1;}100%{transform:scale(1.34);opacity:0;}}',
-      '& b{display:grid;place-items:center;height:23px;width:23px;border:2px solid #131314;border-radius:50%;background:var(--nu-accent);color:#131314;font-size:12px;position:absolute;right:-2px;top:-7px;transform:scale(0);transition:transform .28s;}',
+      '& b{display:grid;place-items:center;height:23px;width:23px;border:2px solid #131314;border-radius:50%;background:var(--nu-accent);color:var(--nu-ink);font-size:12px;position:absolute;right:-2px;top:-7px;transform:scale(0);transition:transform .28s;}',
       '& [aria-pressed="true"] b{transform:scale(1);transition:.39s .26s cubic-bezier(.19,1.94,.39,1);}',
       '& [aria-pressed="true"] .nu-bell{animation:NU_bell var(--nu-swing) ease-in-out both;}',
       '@keyframes NU_bell{11%{rotate:-31deg;}23%{rotate:28deg;}36%{rotate:-23deg;}49%{rotate:17deg;}62%{rotate:-11deg;}75%{rotate:6deg;}88%{rotate:-2deg;}100%{rotate:0deg;}}'
@@ -213,7 +213,7 @@ export default [
     markup: button('<span aria-live="polite">Claim</span>'),
     css: [
       '& i{pointer-events:none;position:absolute;top:2px;left:50%;width:5px;height:8px;border-radius:1px;background:var(--nu-accent);animation:NU_launch var(--time) linear both;}',
-      '& i:nth-child(3n){background:#ffc1a8;border-radius:50%;width:6px;height:6px;}',
+      '& i:nth-child(3n){background:color-mix(in srgb,var(--nu-accent) 42%,white);border-radius:50%;width:6px;height:6px;}',
       '& i:nth-child(3n+1){background:var(--nu-light);}',
       '&[data-party] span {animation:NU_yay .42s var(--nu-ease);}',
       '@keyframes NU_launch{0%{transform:translate(0,0) scale(.25);opacity:1;animation-timing-function:cubic-bezier(.05,.67,.46,1);}44%{transform:translate(calc(var(--dx) * .68),var(--h)) rotate(190deg);animation-timing-function:cubic-bezier(.35,.03,.87,.58);}68%{opacity:1;}100%{transform:translate(var(--dx),24px) rotate(var(--spin)) rotateY(290deg);opacity:0;}}',

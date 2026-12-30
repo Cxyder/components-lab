@@ -77,8 +77,8 @@ export default [
         ink = label.animate(
           [
             { color: 'var(--nu-light)' },
-            { color: 'var(--nu-dark)', offset: 0.16 },
-            { color: 'var(--nu-dark)', offset: 0.7 },
+            { color: 'var(--nu-ink)', offset: 0.16 },
+            { color: 'var(--nu-ink)', offset: 0.7 },
             { color: 'var(--nu-light)' }
           ],
           timing
@@ -113,6 +113,7 @@ export default [
             offset,
             easing: 'cubic-bezier(.38,0,.32,1)',
             transform: reduced.matches ? 'none' : 'scale(' + x + ',' + 1 / x + ')',
+            color: offset === 0 || offset >= 0.85 ? 'var(--nu-dark)' : 'var(--nu-ink)',
             backgroundColor: offset === 0 || offset >= 0.85 ? 'var(--nu-light)' : 'var(--nu-accent)'
           })),
           { duration: reduced.matches ? 245 : Number(root.dataset.duration) }
@@ -133,7 +134,7 @@ export default [
       '&[data-pull]:before {opacity:.84;}',
       '& .nu-key{touch-action:pan-y pinch-zoom;transform:translate(0,0);transition:transform var(--nu-return) cubic-bezier(.19,1.43,.25,1);}',
       '&[data-pull] .nu-key{transform:translate(calc(var(--nu-pull)*var(--x)),calc(var(--nu-pull)*var(--y)));transition:transform .17s var(--nu-ease);}',
-      '& .nu-key:focus-visible {box-shadow:0 0 0 4px #ff60372b;}'
+      '& .nu-key:focus-visible {box-shadow:0 0 0 4px color-mix(in srgb,var(--nu-accent) 18%,transparent);}'
     ].join('\n'),
     init: function magnet(root, follow) {
       follow(root, root, 'data-pull', (x, y) => {

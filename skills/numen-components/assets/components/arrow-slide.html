@@ -8,6 +8,10 @@
 <style>
 [data-numen='arrow-slide'] {
   --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+  --nu-on-light: #b84528;
+}
+[data-numen='arrow-slide'] {
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -54,7 +58,7 @@
   cursor: default;
 }
 [data-numen='arrow-slide'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='arrow-slide'] [hidden] {
@@ -106,7 +110,7 @@
   transition: transform 0.41s cubic-bezier(0.38, 0, 0.13, 1);
 }
 [data-numen='arrow-slide'] .nu-icon + .nu-icon {
-  color: #be320f;
+  color: var(--nu-on-light);
   transition-delay: 25ms;
 }
 [data-numen='arrow-slide'][data-hot] .nu-icon {

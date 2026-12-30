@@ -1,7 +1,7 @@
 {
   "name": "components-lab",
   "description": "42 standalone controls with adjustable motion and an agent skill for web development",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "homepage": "https://numenatelier.it/ui-lab",
   "repository": {

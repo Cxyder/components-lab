@@ -8,6 +8,9 @@
 <style>
 [data-numen='tactile-stepper'] {
   --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='tactile-stepper'] {
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -54,7 +57,7 @@
   cursor: default;
 }
 [data-numen='tactile-stepper'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='tactile-stepper'] [hidden] {
@@ -74,8 +77,11 @@
   font-weight: 550;
 }
 [data-numen='tactile-stepper'] .nu-track {
-  background: #0b0b0d;
-  box-shadow: inset 0 0 0 1px #505052;
+  background: linear-gradient(#0b0b0d, #111113);
+  box-shadow:
+    inset 0 0 0 1px #4c4c50,
+    inset 0 2px 6px #0006,
+    0 1px 0 #ffffff0f;
   border-radius: 16px;
   position: relative;
 }
@@ -94,11 +100,13 @@
   font-size: 10px;
 }
 [data-numen='tactile-stepper'] .nu-face {
-  background: linear-gradient(180deg, #f9f8f6, #cbcacb);
-  color: #171719;
+  background: linear-gradient(178deg, #fffefa 1%, #efeeeb 44%, #d1d0ce 98%);
+  color: #161618;
   box-shadow:
-    0 2px 6px #0005,
-    inset 0 1px 0 #fff8;
+    0 3px 6px #0006,
+    inset 0 1px 0 #fff,
+    inset 0 -2px 1px #0002,
+    inset 0 0 0 1px #fff3;
 }
 [data-numen='tactile-stepper'] .nu-track {
   width: 218px;
@@ -112,39 +120,89 @@
   height: 48px;
   display: grid;
   place-items: center;
+  position: relative;
   transition:
-    scale 0.18s,
-    filter 0.2s;
+    transform 0.26s cubic-bezier(0.18, 1.52, 0.38, 1),
+    opacity 0.18s;
   border-radius: 11px;
+  -webkit-touch-callout: none;
 }
 [data-numen='tactile-stepper'] button:first-child {
-  background: linear-gradient(#454447, #28282b);
-  box-shadow: inset 0 0 0 1px #ffffff18;
+  background: linear-gradient(165deg, #46464a, #232327);
+  box-shadow:
+    inset 0 0 0 1px #ffffff18,
+    inset 0 1px 1px #ffffff24,
+    0 2px 3px #0006;
 }
-[data-numen='tactile-stepper'] button:active {
-  scale: 0.91;
-  filter: brightness(0.85);
+[data-numen='tactile-stepper'] button:active:not(:disabled) {
+  transform: translateY(1.5px) scale(0.94);
+  transition-duration: 0.08s;
+}
+[data-numen='tactile-stepper'] button:before {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  width: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nu-accent);
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    transform 0.28s var(--nu-ease);
+}
+[data-numen='tactile-stepper']
+  button:is(:hover, :active, :focus-visible):not(:disabled):before {
+  transform: none;
+  opacity: 1;
 }
 [data-numen='tactile-stepper'] button:focus-visible {
   outline-offset: 1px;
 }
 [data-numen='tactile-stepper'] .nu-drum {
-  display: block;
+  display: grid;
+  place-items: center;
   position: relative;
-  perspective: 160px;
   overflow: hidden;
-  text-align: center;
-  line-height: 37px;
   font-size: 30px;
-  font-weight: 530;
-  letter-spacing: -0.03em;
+  line-height: 38px;
+  font-weight: 550;
+  direction: ltr;
+  mask-image: linear-gradient(transparent, #000 20% 80%, transparent);
 }
-[data-numen='tactile-stepper'] output {
-  display: block;
-}
-[data-numen='tactile-stepper'] .nu-drum > span {
+[data-numen='tactile-stepper'][data-nu-ready] output {
   position: absolute;
-  inset: 0;
+  height: 1px;
+  width: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+[data-numen='tactile-stepper'] .nu-spools {
+  display: flex;
+  transition: transform 0.22s var(--nu-ease);
+  pointer-events: none;
+  color: var(--nu-light);
+}
+[data-numen='tactile-stepper'] .nu-spools[data-one] {
+  transform: translateX(-0.5ch);
+}
+[data-numen='tactile-stepper'] .nu-spools i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1ch;
+  perspective: 150px;
+  min-height: 38px;
+  font: inherit;
+}
+[data-numen='tactile-stepper'] .nu-spools b {
+  grid-area: 1/1;
+  font: inherit;
+  backface-visibility: hidden;
+}
+[data-numen='tactile-stepper'] .nu-spools b + b {
+  opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   [data-numen='tactile-stepper'],
@@ -209,58 +267,138 @@ document.querySelectorAll('[data-numen="tactile-stepper"]').forEach(function att
   (function tactile(root) {
     const [less, more] = root.querySelectorAll('button'),
       value = root.querySelector('output');
-    let count = 1,
-      incoming,
-      outgoing;
-    less.disabled = true;
+    let count = Number(value.value),
+      press,
+      timer,
+      suppressClick = false;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    // Two reusable layers per column. A carry rolls the tens separately.
+    const spools = document.createElement('span');
+    spools.className = 'nu-spools';
+    spools.setAttribute('aria-hidden', 'true');
+    const columns = Array.from({ length: 2 }, () => {
+      const slot = document.createElement('i');
+      const face = document.createElement('b'),
+        ghost = document.createElement('b');
+      slot.append(face, ghost);
+      spools.append(slot);
+      return { face, ghost };
+    });
+    value.parentElement.append(spools);
+    function roll(delta) {
+      const chars = String(count).padStart(2, ' ');
+      spools.toggleAttribute('data-one', count < 10);
+      columns.forEach((column, index) => {
+        const { face, ghost } = column;
+        if (face.textContent === chars[index]) return;
+        column.enter?.cancel();
+        column.leave?.cancel();
+        ghost.textContent = face.textContent;
+        face.textContent = chars[index];
+        if (!delta || reduced.matches) return;
+        const turn = Number(root.dataset.turn);
+        const length = press?.turns ? Math.min(turn, 142) : turn;
+        const timing = {
+          duration: length,
+          delay: index === 0 ? length * 0.065 : 0,
+          fill: 'backwards',
+          easing: 'cubic-bezier(.19,.8,.24,1)'
+        };
+        const rest = { transform: 'translateY(0%) rotateX(0deg)', opacity: 1 };
+        const edge = (side) => ({
+          transform: 'translateY(' + side * 96 + '%) rotateX(' + -side * 56 + 'deg)',
+          opacity: 0.15
+        });
+        column.enter = face.animate([edge(delta), rest], timing);
+        column.leave = ghost.animate([rest, edge(-delta)], timing);
+      });
+    }
+    roll(0);
+    less.disabled = count === 1;
     function change(delta) {
       const previous = count;
       count = Math.max(1, Math.min(99, count + delta));
       if (count === previous) return;
-      const drum = value.parentElement;
-      incoming?.cancel();
-      outgoing?.cancel();
-      drum.querySelector('span')?.remove();
       value.value = count;
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const old = document.createElement('span');
-        old.setAttribute('aria-hidden', 'true');
-        old.textContent = previous;
-        drum.append(old);
-        const timing = {
-          duration: Number(root.dataset.turn),
-          easing: 'cubic-bezier(.18,.79,.27,1)'
-        };
-        incoming = value.animate(
-          [
-            {
-              transform: 'translateY(' + 100 * delta + '%) rotateX(' + -54 * delta + 'deg)',
-              opacity: 0.32
-            },
-            { transform: 'none', opacity: 1 }
-          ],
-          timing
-        );
-        outgoing = old.animate(
-          [
-            { transform: 'none', opacity: 1 },
-            {
-              transform: 'translateY(' + -100 * delta + '%) rotateX(' + 54 * delta + 'deg)',
-              opacity: 0.18
-            }
-          ],
-          timing
-        );
-        outgoing.onfinish = () => old.remove();
-      }
+      roll(delta);
       less.disabled = count === 1;
       more.disabled = count === 99;
       root.dispatchEvent(
         new CustomEvent('numen:change', { bubbles: true, detail: { value: count } })
       );
     }
-    less.addEventListener('click', () => change(-1));
-    more.addEventListener('click', () => change(1));
+    function finish() {
+      clearTimeout(timer);
+      press = null;
+      document.removeEventListener('visibilitychange', cancel);
+      window.removeEventListener('blur', cancel);
+      window.removeEventListener('keydown', cancel, true);
+    }
+    function cancel(e) {
+      if (!press || (e.type === 'keydown' && e.key !== 'Escape')) return;
+      if (e.type === 'keydown') e.preventDefault();
+      suppressClick = true;
+      finish();
+    }
+    function repeat() {
+      if (!press || !root.isConnected || document.hidden || press.key.disabled)
+        return finish();
+      suppressClick = true;
+      const { delta } = press;
+      change(delta);
+      if (press && !press.key.disabled)
+        timer = setTimeout(repeat, Math.max(72, 150 - ++press.turns * 9));
+      else finish();
+    }
+    for (const [key, delta] of [
+      [less, -1],
+      [more, 1]
+    ]) {
+      key.addEventListener('pointerdown', (e) => {
+        if (!e.isPrimary || e.button !== 0 || key.disabled || press) return;
+        suppressClick = false;
+        press = {
+          key,
+          delta,
+          id: e.pointerId,
+          bounds: key.getBoundingClientRect(),
+          turns: 0
+        };
+        document.addEventListener('visibilitychange', cancel);
+        window.addEventListener('blur', cancel);
+        window.addEventListener('keydown', cancel, true);
+        if (e.isTrusted) key.setPointerCapture(e.pointerId);
+        timer = setTimeout(repeat, 430);
+      });
+      key.addEventListener(
+        'pointermove',
+        (e) => {
+          if (press?.id !== e.pointerId) return;
+          const b = press.bounds;
+          if (
+            e.clientX < b.left - 6 ||
+            e.clientX > b.right + 6 ||
+            e.clientY < b.top - 6 ||
+            e.clientY > b.bottom + 6
+          ) {
+            suppressClick = true;
+            finish();
+          }
+        },
+        { passive: true }
+      );
+      for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'])
+        key.addEventListener(name, (e) => {
+          if (press?.id === e.pointerId) finish();
+        });
+      key.addEventListener('click', (e) => {
+        if (e.detail && suppressClick) {
+          suppressClick = false;
+          return;
+        }
+        change(delta);
+      });
+    }
   })(root);
 });
 </script>

@@ -8,9 +8,11 @@
 <style>
 [data-numen='error-shake'] {
   --nu-shake: 7px;
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
 }
 [data-numen='error-shake'] {
-  --nu-accent: #ff6037;
   --nu-light: #f5f4ee;
   --nu-dark: #141414;
   --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
@@ -57,7 +59,7 @@
   cursor: default;
 }
 [data-numen='error-shake'] :focus-visible {
-  outline: 2px solid var(--nu-accent);
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: 5px;
 }
 [data-numen='error-shake'] [hidden] {
@@ -87,6 +89,7 @@
 }
 [data-numen='error-shake'][data-error] .nu-key {
   background: var(--nu-accent);
+  color: var(--nu-ink);
 }
 @media (prefers-reduced-motion: reduce) {
   [data-numen='error-shake'],
