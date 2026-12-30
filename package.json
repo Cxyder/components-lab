@@ -19,7 +19,7 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "playwright": "1.62.1",
-    "prettier": "3.6.2"
+    "playwright": "1.66.1",
+    "prettier": "3.10.3"
   }
 }
