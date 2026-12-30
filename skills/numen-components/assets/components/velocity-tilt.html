@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Velocity Tilt</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='velocity-tilt'] {
+  --nu-return: 420ms;
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='velocity-tilt'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='velocity-tilt'],
+[data-numen='velocity-tilt'] *,
+[data-numen='velocity-tilt'] *::after,
+[data-numen='velocity-tilt'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='velocity-tilt'] button,
+[data-numen='velocity-tilt'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='velocity-tilt'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='velocity-tilt'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='velocity-tilt'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='velocity-tilt'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='velocity-tilt'] [hidden] {
+  display: none !important;
+}
+[data-numen='velocity-tilt'] {
+  width: min(252px, 100%);
+  min-width: 0;
+  display: block;
+  place-items: normal;
+  direction: ltr;
+}
+[data-numen='velocity-tilt'] .nu-rail {
+  width: 100%;
+  --nu-pos: calc(10px + (100% - 20px) * var(--nu-f));
+  height: 44px;
+  position: relative;
+}
+[data-numen='velocity-tilt'] input {
+  appearance: none;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+}
+[data-numen='velocity-tilt'] input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 40px;
+}
+[data-numen='velocity-tilt'] input::-moz-range-thumb {
+  width: 20px;
+  height: 40px;
+  border: none;
+}
+[data-numen='velocity-tilt'] .nu-rail:has(:focus-visible) {
+  outline: 2px solid var(--nu-on-dark);
+  border-radius: 8px;
+  outline-offset: 2px;
+}
+[data-numen='velocity-tilt'] .nu-rail:before,
+[data-numen='velocity-tilt'] .nu-rail:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  top: calc(50% - 3px);
+  height: 6px;
+  border-radius: 20px;
+  left: 1px;
+  right: 1px;
+  background: #414144;
+  box-shadow: inset 0 1px 3px #0006;
+}
+[data-numen='velocity-tilt'] .nu-rail:after {
+  right: auto;
+  width: calc(var(--nu-pos) - 1px);
+  background: var(--nu-accent);
+  box-shadow:
+    inset 0 1px #fff3,
+    0 1px 12px color-mix(in srgb, var(--nu-accent) 18%, transparent);
+}
+[data-numen='velocity-tilt'] .nu-handle {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  left: var(--nu-pos);
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(#fff, #e4e3e1);
+  box-shadow:
+    0 2px 6px #0008,
+    0 0 0 2px var(--nu-accent);
+  transition: scale 0.16s;
+}
+[data-numen='velocity-tilt'] {
+  padding-top: 72px;
+}
+[data-numen='velocity-tilt'] .nu-rail > div {
+  position: absolute;
+  left: clamp(35px, var(--nu-pos), calc(100% - 35px));
+  bottom: 42px;
+  width: 70px;
+  margin-left: -35px;
+  pointer-events: none;
+  perspective: 150px;
+}
+[data-numen='velocity-tilt'] span {
+  display: grid;
+  place-items: center;
+  gap: 3px;
+  border-radius: 14px;
+  background: var(--nu-accent);
+  color: var(--nu-ink);
+  padding: 10px 0;
+  box-shadow:
+    0 6px 16px color-mix(in srgb, var(--nu-accent) 15%, transparent),
+    inset 0 1px #fff3;
+  transform-origin: 50% calc(100% + 17px);
+  transform: rotate(var(--angle, 0deg));
+  transition: transform var(--nu-return) cubic-bezier(0.15, 1.62, 0.26, 1);
+  font:
+    600 9px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-numen='velocity-tilt'][data-tilting] span {
+  transition: transform 78ms var(--nu-ease);
+}
+[data-numen='velocity-tilt'] output {
+  font:
+    670 19px/1.1 system-ui,
+    sans-serif;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+[data-numen='velocity-tilt'][data-drag] i {
+  box-shadow:
+    0 0 0 3px var(--nu-accent),
+    0 0 0 9px color-mix(in srgb, var(--nu-accent) 19%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='velocity-tilt'],
+  [data-numen='velocity-tilt'] *,
+  [data-numen='velocity-tilt'] *::before,
+  [data-numen='velocity-tilt'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="velocity-tilt" data-tilt="16">
+  <div class="nu-rail">
+    <i class="nu-handle"></i>
+    <div>
+      <span>
+        <output>18%</output>
+        Volume
+      </span>
+    </div>
+    <input type="range" min="0" max="100" step="1" value="18" aria-label="Volume" />
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="velocity-tilt"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function commitRange(root) {
+    const field = root.querySelector('input');
+    let saved = field.valueAsNumber,
+      id;
+    function commit() {
+      if (field.valueAsNumber === saved) return;
+      saved = field.valueAsNumber;
+      root.dispatchEvent(
+        new CustomEvent('numen:change', { bubbles: true, detail: { value: saved } })
+      );
+    }
+    field.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      id = e.pointerId;
+      root.setAttribute('data-drag', '');
+    });
+    function finish(e) {
+      if (e.pointerId !== id || id == null) return;
+      id = null;
+      root.removeAttribute('data-drag');
+      if (e.type === 'pointerup') commit();
+      else {
+        field.value = String(saved);
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+    for (const type of ['pointerup', 'lostpointercapture', 'pointercancel'])
+      field.addEventListener(type, finish);
+    field.addEventListener('change', () => {
+      if (id == null) commit();
+    });
+  })(root);
+  (function velocity(root) {
+    const field = root.querySelector('input'),
+      out = root.querySelector('output');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let last = field.valueAsNumber,
+      time = performance.now(),
+      angle = 0,
+      settle,
+      frame;
+    function upright() {
+      clearTimeout(settle);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      angle = 0;
+      root.removeAttribute('data-tilting');
+      root.style.removeProperty('--angle');
+    }
+    function update() {
+      const next = field.valueAsNumber;
+      root.style.setProperty('--nu-f', next / 100);
+      out.value = next + '%';
+      field.setAttribute('aria-valuetext', next + ' percent');
+      const now = performance.now(),
+        dt = Math.max(8, now - time);
+      if (reduced.matches) upright();
+      else if (next !== last) {
+        const tilt =
+          Math.tanh(((next - last) / Math.min(110, dt)) * 4) * Number(root.dataset.tilt);
+        angle += (tilt - angle) * (1 - Math.exp(-dt / 24));
+        if (!frame)
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            root.setAttribute('data-tilting', '');
+            root.style.setProperty('--angle', angle.toFixed(2) + 'deg');
+          });
+        clearTimeout(settle);
+        settle = setTimeout(upright, 100);
+      }
+      last = next;
+      time = now;
+    }
+    field.addEventListener('input', update);
+    field.addEventListener('pointercancel', upright);
+    field.addEventListener('blur', upright);
+    update();
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

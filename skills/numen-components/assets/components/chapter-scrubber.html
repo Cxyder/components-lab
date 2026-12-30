@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Chapter Scrubber</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='chapter-scrubber'] {
+  --nu-pulse: 390ms;
+  --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='chapter-scrubber'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='chapter-scrubber'],
+[data-numen='chapter-scrubber'] *,
+[data-numen='chapter-scrubber'] *::after,
+[data-numen='chapter-scrubber'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='chapter-scrubber'] button,
+[data-numen='chapter-scrubber'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='chapter-scrubber'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='chapter-scrubber'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='chapter-scrubber'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='chapter-scrubber'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='chapter-scrubber'] [hidden] {
+  display: none !important;
+}
+[data-numen='chapter-scrubber'] {
+  display: block;
+  place-items: normal;
+  width: min(264px, 100%);
+  min-width: 0;
+  background: linear-gradient(153deg, #252529, #18181b 72%);
+  box-shadow:
+    inset 0 0 0 1px #ffffff16,
+    inset 0 1px #ffffff12,
+    0 8px 18px #0002;
+  border-radius: 17px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.014em;
+  text-align: left;
+  line-height: 1.35;
+  color: #f5f4ee;
+  padding: 14px;
+}
+[data-numen='chapter-scrubber'] button:focus-visible {
+  outline-offset: 1px;
+}
+[data-numen='chapter-scrubber'] small {
+  font-weight: 500;
+  display: block;
+  color: #b9b9be;
+  font-size: 11px;
+  line-height: 1.45;
+}
+[data-numen='chapter-scrubber'] {
+  width: min(252px, 100%);
+  min-width: 0;
+  display: block;
+  place-items: normal;
+  direction: ltr;
+}
+[data-numen='chapter-scrubber'] .nu-rail {
+  width: 100%;
+  --nu-pos: calc(10px + (100% - 20px) * var(--nu-f));
+  height: 44px;
+  position: relative;
+}
+[data-numen='chapter-scrubber'] input {
+  appearance: none;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+}
+[data-numen='chapter-scrubber'] input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 40px;
+}
+[data-numen='chapter-scrubber'] input::-moz-range-thumb {
+  width: 20px;
+  height: 40px;
+  border: none;
+}
+[data-numen='chapter-scrubber'] .nu-rail:has(:focus-visible) {
+  outline: 2px solid var(--nu-on-dark);
+  border-radius: 8px;
+  outline-offset: 2px;
+}
+[data-numen='chapter-scrubber'] .nu-rail:before,
+[data-numen='chapter-scrubber'] .nu-rail:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  top: calc(50% - 3px);
+  height: 6px;
+  border-radius: 20px;
+  left: 1px;
+  right: 1px;
+  background: #414144;
+  box-shadow: inset 0 1px 3px #0006;
+}
+[data-numen='chapter-scrubber'] .nu-rail:after {
+  right: auto;
+  width: calc(var(--nu-pos) - 1px);
+  background: var(--nu-accent);
+  box-shadow:
+    inset 0 1px #fff3,
+    0 1px 12px color-mix(in srgb, var(--nu-accent) 18%, transparent);
+}
+[data-numen='chapter-scrubber'] .nu-handle {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  left: var(--nu-pos);
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(#fff, #e4e3e1);
+  box-shadow:
+    0 2px 6px #0008,
+    0 0 0 2px var(--nu-accent);
+  transition: scale 0.16s;
+}
+[data-numen='chapter-scrubber'] {
+  width: min(270px, 100%);
+  padding: 15px 14px 6px;
+}
+[data-numen='chapter-scrubber'] .nu-read {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 1px 5px;
+}
+[data-numen='chapter-scrubber'] .nu-read span {
+  color: var(--nu-on-dark);
+  border: 1px solid #ffffff20;
+  background: #18181a;
+  padding: 4px 11px;
+  border-radius: 99px;
+  font-size: 12px;
+}
+[data-numen='chapter-scrubber'] output {
+  font:
+    600 14px/1.2 ui-monospace,
+    monospace;
+}
+[data-numen='chapter-scrubber'] .nu-rail:before,
+[data-numen='chapter-scrubber'] .nu-rail:after {
+  top: calc(50% - 2px);
+  height: 4px;
+}
+[data-numen='chapter-scrubber'] .nu-rail b {
+  position: absolute;
+  left: calc(10px + (100% - 20px) * var(--at));
+  pointer-events: none;
+  top: 15px;
+  z-index: 1;
+  transform: translateX(-1px);
+  width: 2px;
+  height: 14px;
+  border-radius: 3px;
+  background: #a6a6af;
+}
+[data-numen='chapter-scrubber'] .nu-handle {
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+}
+[data-numen='chapter-scrubber'] .nu-handle:after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid var(--nu-on-dark);
+  opacity: 0;
+}
+[data-numen='chapter-scrubber'][data-snap] .nu-handle:after {
+  animation: nu-chapter-scrubber-detent var(--nu-pulse) var(--nu-ease);
+}
+@keyframes nu-chapter-scrubber-detent {
+  from {
+    transform: scale(0.9);
+    opacity: 0.94;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+[data-numen='chapter-scrubber'] .nu-chapters {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+  margin-top: -3px;
+}
+[data-numen='chapter-scrubber'] button {
+  font-size: 11px;
+  color: #c5c5ce;
+  font-weight: 600;
+  min-height: 37px;
+  min-width: 42px;
+  border-radius: 7px;
+  transition: color 0.19s;
+}
+[data-numen='chapter-scrubber'] button[aria-current='true'],
+[data-numen='chapter-scrubber'] button:hover {
+  color: var(--nu-on-dark);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='chapter-scrubber'],
+  [data-numen='chapter-scrubber'] *,
+  [data-numen='chapter-scrubber'] *::before,
+  [data-numen='chapter-scrubber'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="chapter-scrubber" data-snaprange="3">
+  <div class="nu-read">
+    <span>Intro</span>
+    <output>0:14</output>
+  </div>
+  <div class="nu-rail">
+    <i class="nu-handle"></i>
+    <b aria-hidden="true" style="--at: 0.07778"></b>
+    <b aria-hidden="true" style="--at: 0.35556"></b>
+    <b aria-hidden="true" style="--at: 0.64444"></b>
+    <b aria-hidden="true" style="--at: 0.92222"></b>
+    <input
+      type="range"
+      min="0"
+      max="180"
+      value="14"
+      step="1"
+      aria-label="Position in seconds"
+    />
+  </div>
+  <div class="nu-chapters" role="group" aria-label="Chapters">
+    <button type="button" data-time="14">Intro</button>
+    <button type="button" data-time="64">Hook</button>
+    <button type="button" data-time="116">Demo</button>
+    <button type="button" data-time="166">Outro</button>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="chapter-scrubber"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function commitRange(root) {
+    const field = root.querySelector('input');
+    let saved = field.valueAsNumber,
+      id;
+    function commit() {
+      if (field.valueAsNumber === saved) return;
+      saved = field.valueAsNumber;
+      root.dispatchEvent(
+        new CustomEvent('numen:change', { bubbles: true, detail: { value: saved } })
+      );
+    }
+    field.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      id = e.pointerId;
+      root.setAttribute('data-drag', '');
+    });
+    function finish(e) {
+      if (e.pointerId !== id || id == null) return;
+      id = null;
+      root.removeAttribute('data-drag');
+      if (e.type === 'pointerup') commit();
+      else {
+        field.value = String(saved);
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+    for (const type of ['pointerup', 'lostpointercapture', 'pointercancel'])
+      field.addEventListener(type, finish);
+    field.addEventListener('change', () => {
+      if (id == null) commit();
+    });
+  })(root);
+  (function scrub(root) {
+    const field = root.querySelector('input'),
+      time = root.querySelector('output'),
+      title = root.querySelector('.nu-read span');
+    const buttons = Array.from(root.querySelectorAll('button'));
+    const starts = buttons.map((b) => Number(b.dataset.time));
+    let last;
+    function update() {
+      let value = field.valueAsNumber;
+      const snap = starts.find(
+        (t) =>
+          Math.abs(value - t) <=
+          (root.hasAttribute('data-drag') ? Number(root.dataset.snaprange) : 0)
+      );
+      if (snap != null) field.value = String((value = snap));
+      const chapter = Math.max(0, starts.filter((t) => t <= value).length - 1);
+      root.style.setProperty('--nu-f', value / Number(field.max));
+      time.value = Math.floor(value / 60) + ':' + String(value % 60).padStart(2, '0');
+      title.textContent = 'Ch. ' + (chapter + 1) + ' · ' + buttons[chapter].textContent;
+      buttons.forEach((b, i) => b.setAttribute('aria-current', String(i === chapter)));
+      field.setAttribute('aria-valuetext', time.value + ' · ' + title.textContent);
+      root.toggleAttribute('data-snap', snap != null);
+      if (
+        snap != null &&
+        last !== snap &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        const handle = root.querySelector('i');
+        handle.getAnimations().forEach((a) => a.cancel());
+        handle.animate([{ scale: 1 }, { scale: 1.32, offset: 0.36 }, { scale: 1 }], {
+          duration: 285,
+          easing: 'ease-out'
+        });
+      }
+      last = snap;
+    }
+    last = field.valueAsNumber;
+    buttons.forEach((button, index) =>
+      button.addEventListener('click', () => {
+        field.value = String(starts[index]);
+        update();
+        field.dispatchEvent(new Event('change', { bubbles: true }));
+      })
+    );
+    field.addEventListener('input', update);
+    update();
+    root.removeAttribute('data-snap');
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Hold to Delete</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='hold-delete'] {
+  --nu-drain: 290ms;
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='hold-delete'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='hold-delete'],
+[data-numen='hold-delete'] *,
+[data-numen='hold-delete'] *::after,
+[data-numen='hold-delete'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='hold-delete'] button,
+[data-numen='hold-delete'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='hold-delete'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='hold-delete'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='hold-delete'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='hold-delete'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='hold-delete'] [hidden] {
+  display: none !important;
+}
+[data-numen='hold-delete'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='hold-delete'] .nu-sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-numen='hold-delete'] button {
+  position: relative;
+  width: 186px;
+  height: 51px;
+  overflow: hidden;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--nu-on-dark) 45%, transparent);
+  background: color-mix(in srgb, var(--nu-accent) 9%, #141416);
+  -webkit-touch-callout: none;
+  transition: transform 0.26s var(--nu-ease);
+}
+[data-numen='hold-delete'] span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 20px auto;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+[data-numen='hold-delete'] span svg {
+  grid-area: 1/1;
+}
+[data-numen='hold-delete'] span:nth-child(2) {
+  color: var(--nu-ink);
+  background: var(--nu-accent);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--nu-drain) ease-out;
+}
+[data-numen='hold-delete'] i {
+  display: block;
+  position: absolute;
+  bottom: -13px;
+  width: 132px;
+  height: 3px;
+  border-radius: 8px;
+  background: #ffffff20;
+}
+[data-numen='hold-delete'] i:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--nu-accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform var(--nu-drain) ease-out;
+}
+[data-numen='hold-delete'][data-hold] span:nth-child(2) {
+  clip-path: inset(0);
+  transition: clip-path var(--nu-interval) linear;
+}
+[data-numen='hold-delete'][data-hold] i:before {
+  transform: none;
+  transition: transform var(--nu-interval) linear;
+}
+[data-numen='hold-delete'][data-hold='active'] button {
+  transform: scale(0.967);
+}
+[data-numen='hold-delete'][data-hold='active'] .nu-lid {
+  transform: rotate(11deg) translateY(-2px);
+  transform-origin: 80% 34%;
+  transition: transform 0.24s;
+}
+[data-numen='hold-delete'] .nu-check {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  scale: 0;
+  width: 24px;
+  height: 24px;
+  transition: scale 0.34s cubic-bezier(0.17, 1.46, 0.24, 1);
+}
+[data-numen='hold-delete'][data-hold='done'] span {
+  opacity: 0;
+}
+[data-numen='hold-delete'][data-hold='done'] .nu-check {
+  scale: 1;
+  color: var(--nu-on-dark);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='hold-delete'][data-hold='active'] i:before {
+    transform: scaleX(0.5);
+  }
+  [data-numen='hold-delete'][data-hold='active'] span:nth-child(2) {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='hold-delete'],
+  [data-numen='hold-delete'] *,
+  [data-numen='hold-delete'] *::before,
+  [data-numen='hold-delete'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="hold-delete" data-dwell="1150">
+  <button type="button">
+    <span>
+      <svg
+        class="nu-icon nu-bin"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M5 7h14l-1.2 13.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9ZM10 10.5l.4 6.7m3.6-6.7-.4 6.7"
+        /></svg
+      ><svg
+        class="nu-icon nu-lid"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 5h18M9 5V2h6v3" />
+      </svg>
+      Hold to delete
+    </span>
+    <span aria-hidden="true">
+      <svg
+        class="nu-icon nu-bin"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M5 7h14l-1.2 13.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9ZM10 10.5l.4 6.7m3.6-6.7-.4 6.7"
+        /></svg
+      ><svg
+        class="nu-icon nu-lid"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 5h18M9 5V2h6v3" />
+      </svg>
+      Hold to delete
+    </span>
+    <svg
+      class="nu-icon nu-check"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4.5 12.5 9.5 17.5 20 6.5" />
+    </svg>
+  </button>
+  <i aria-hidden="true"></i>
+  <b class="nu-sr" role="status"></b>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="hold-delete"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function hold(root) {
+    const button = root.querySelector('button'),
+      status = root.querySelector('[role=status]');
+    let timer, owner, box;
+    function stop() {
+      clearTimeout(timer);
+      owner = null;
+      window.removeEventListener('blur', stop);
+      window.removeEventListener('keydown', escape, true);
+      document.removeEventListener('visibilitychange', stop);
+      if (root.dataset.hold === 'active') delete root.dataset.hold;
+    }
+    function escape(e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        stop();
+      }
+    }
+    function begin(id) {
+      if (root.dataset.hold || button.disabled) return;
+      const duration = Number(root.dataset.dwell);
+      owner = id;
+      box = button.getBoundingClientRect();
+      root.style.setProperty('--nu-interval', duration + 'ms');
+      root.dataset.hold = 'active';
+      window.addEventListener('blur', stop);
+      window.addEventListener('keydown', escape, true);
+      document.addEventListener('visibilitychange', stop);
+      timer = setTimeout(() => {
+        if (!root.isConnected || button.disabled || document.hidden) return stop();
+        root.dataset.hold = 'done';
+        stop();
+        status.textContent = 'Deletion confirmed';
+        root.dispatchEvent(new CustomEvent('numen:confirm', { bubbles: true }));
+        setTimeout(() => {
+          delete root.dataset.hold;
+          status.textContent = '';
+        }, 1000);
+      }, duration);
+    }
+    button.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary || e.button !== 0 || root.dataset.hold) return;
+      if (e.isTrusted) button.setPointerCapture(e.pointerId);
+      begin(e.pointerId);
+    });
+    button.addEventListener(
+      'pointermove',
+      (e) => {
+        if (
+          e.pointerId === owner &&
+          (e.clientX < box.left - 4 ||
+            e.clientX > box.right + 4 ||
+            e.clientY < box.top - 4 ||
+            e.clientY > box.bottom + 4)
+        )
+          stop();
+      },
+      { passive: true }
+    );
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+      button.addEventListener(type, (e) => {
+        if (e.pointerId === owner) stop();
+      });
+    button.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        if (!e.repeat) begin(e.key);
+      }
+    });
+    button.addEventListener('keyup', (e) => {
+      if (e.key === owner) stop();
+    });
+    button.addEventListener('blur', stop);
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Liquid Heart</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='liquid-heart'] {
+  --nu-fill: 740ms;
+  --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='liquid-heart'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='liquid-heart'],
+[data-numen='liquid-heart'] *,
+[data-numen='liquid-heart'] *::after,
+[data-numen='liquid-heart'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='liquid-heart'] button,
+[data-numen='liquid-heart'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='liquid-heart'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='liquid-heart'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='liquid-heart'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='liquid-heart'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='liquid-heart'] [hidden] {
+  display: none !important;
+}
+[data-numen='liquid-heart'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='liquid-heart'] button {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 20px;
+}
+[data-numen='liquid-heart'] button svg {
+  width: 82px;
+  height: 82px;
+  overflow: visible;
+  transition: transform 0.39s cubic-bezier(0.23, 1.62, 0.26, 1);
+}
+[data-numen='liquid-heart'] .nu-border {
+  stroke: #88888e;
+  transition: stroke 0.38s;
+  stroke-width: 1.55;
+}
+[data-numen='liquid-heart'] .nu-line {
+  transform: translateY(65px);
+  transition: transform var(--nu-fill) cubic-bezier(0.25, 0.77, 0.32, 1);
+}
+[data-numen='liquid-heart'] .nu-line path {
+  stroke: none;
+  fill: var(--nu-accent);
+  transition: transform calc(var(--nu-fill) * 1.25) var(--nu-ease);
+}
+[data-numen='liquid-heart'] ellipse {
+  fill: #fff;
+  stroke: none;
+  opacity: 0.24;
+}
+[data-numen='liquid-heart'] [aria-pressed='true'] .nu-border {
+  stroke: var(--nu-on-dark);
+}
+[data-numen='liquid-heart'] [aria-pressed='true'] .nu-line {
+  transform: translateY(-13px);
+}
+[data-numen='liquid-heart'] [aria-pressed='true'] .nu-line path {
+  transform: translateX(-64px);
+}
+[data-numen='liquid-heart'] [aria-pressed='true'] svg {
+  animation: nu-liquid-heart-beat calc(var(--nu-fill) * 0.8) var(--nu-ease);
+  filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--nu-accent) 20%, transparent));
+}
+@keyframes nu-liquid-heart-beat {
+  23% {
+    transform: scale(0.88);
+  }
+  46% {
+    transform: scale(1.11);
+  }
+  74% {
+    transform: scale(0.982);
+  }
+}
+[data-numen='liquid-heart'] span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #b8b8ba;
+}
+[data-numen='liquid-heart'] b {
+  color: #f4f3ef;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+[data-numen='liquid-heart'] [aria-pressed='true'] b {
+  color: var(--nu-on-dark);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='liquid-heart'],
+  [data-numen='liquid-heart'] *,
+  [data-numen='liquid-heart'] *::before,
+  [data-numen='liquid-heart'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="liquid-heart">
+  <button type="button" aria-label="Like" aria-pressed="false">
+    <svg
+      viewBox="0 0 64 64"
+      width="24"
+      height="24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.85"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <defs>
+        <clipPath>
+          <path
+            d="M32 58C26 53 5 38 5 21C5 6 22 1 32 14C42 1 59 6 59 21C59 38 38 53 32 58Z"
+          />
+        </clipPath>
+      </defs>
+      <g class="nu-cut">
+        <g class="nu-line">
+          <path d="M-64 4q16-10 32 0t32 0t32 0t32 0t32 0t32 0v86h-192Z" />
+        </g>
+      </g>
+      <path
+        class="nu-border"
+        d="M32 58C26 53 5 38 5 21C5 6 22 1 32 14C42 1 59 6 59 21C59 38 38 53 32 58Z"
+      />
+      <ellipse cx="19" cy="17" rx="5.6" ry="3" transform="rotate(-32 19 17)" />
+    </svg>
+    <span aria-hidden="true">
+      Likes
+      <b>248</b>
+    </span>
+  </button>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="liquid-heart"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function water(root) {
+    const button = root.querySelector('button'),
+      count = root.querySelector('b'),
+      clip = root.querySelector('clipPath');
+    clip.id = 'nu-fill-' + Math.random().toString(36).slice(2);
+    root.querySelector('.nu-cut').setAttribute('clip-path', 'url(#' + clip.id + ')');
+    const start = Number(count.textContent);
+    button.addEventListener('click', () => {
+      const active = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(active));
+      count.textContent = start + Number(active);
+      root.dispatchEvent(
+        new CustomEvent('numen:like', {
+          bubbles: true,
+          detail: { active, count: Number(count.textContent) }
+        })
+      );
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

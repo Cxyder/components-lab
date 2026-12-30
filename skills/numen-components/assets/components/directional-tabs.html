@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Directional Tabs</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='directional-tabs'] {
+  --nu-slide: 330ms;
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='directional-tabs'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='directional-tabs'],
+[data-numen='directional-tabs'] *,
+[data-numen='directional-tabs'] *::after,
+[data-numen='directional-tabs'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='directional-tabs'] button,
+[data-numen='directional-tabs'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='directional-tabs'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='directional-tabs'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='directional-tabs'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='directional-tabs'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='directional-tabs'] [hidden] {
+  display: none !important;
+}
+[data-numen='directional-tabs'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='directional-tabs'] {
+  display: block;
+  place-items: normal;
+  width: min(264px, 100%);
+  min-width: 0;
+  background: linear-gradient(153deg, #252529, #18181b 72%);
+  box-shadow:
+    inset 0 0 0 1px #ffffff16,
+    inset 0 1px #ffffff12,
+    0 8px 18px #0002;
+  border-radius: 17px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.014em;
+  text-align: left;
+  line-height: 1.35;
+  color: #f5f4ee;
+  padding: 14px;
+}
+[data-numen='directional-tabs'] button:focus-visible {
+  outline-offset: 1px;
+}
+[data-numen='directional-tabs'] small {
+  font-weight: 500;
+  display: block;
+  color: #b9b9be;
+  font-size: 11px;
+  line-height: 1.45;
+}
+[data-numen='directional-tabs'] {
+  overflow: hidden;
+  padding: 0 12px 12px;
+  height: 176px;
+}
+[data-numen='directional-tabs'] [role='tablist'] {
+  position: relative;
+  display: flex;
+  border-bottom: 1px solid #ffffff20;
+}
+[data-numen='directional-tabs'] [role='tab'] {
+  flex: 1;
+  color: #bbbcc2;
+  height: 43px;
+  letter-spacing: -0.01em;
+  font-size: 12px;
+  border-radius: 6px;
+  outline-offset: -3px;
+  transition: color 0.18s;
+}
+[data-numen='directional-tabs'] [aria-selected='true'] {
+  color: #fff;
+}
+[data-numen='directional-tabs'] i {
+  position: absolute;
+  inset: auto 0 0;
+  width: calc(100% / 3);
+  height: 2px;
+  background: var(--nu-accent);
+  pointer-events: none;
+  transform: translateX(calc(100% * var(--nu-tab, 0)));
+  transition: transform var(--nu-slide) var(--nu-ease);
+}
+[data-numen='directional-tabs'] section {
+  position: absolute;
+  inset: 53px 12px 11px;
+  display: grid;
+  align-content: space-evenly;
+  outline-offset: 1px;
+  border-radius: 9px;
+}
+[data-numen='directional-tabs'] .nu-metrics {
+  display: flex;
+  gap: 7px;
+}
+[data-numen='directional-tabs'] .nu-metrics span {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  font-size: 11px;
+  color: #c1c1c7;
+  background: #141416;
+  border-radius: 10px;
+  padding: 9px 10px;
+}
+[data-numen='directional-tabs'] b {
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--nu-light);
+}
+[data-numen='directional-tabs'] .nu-metrics span:first-child b,
+[data-numen='directional-tabs'] svg {
+  color: var(--nu-on-dark);
+}
+[data-numen='directional-tabs'] small {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 2px 6px;
+}
+[data-numen='directional-tabs'] small:before {
+  content: '';
+  background: var(--nu-on-dark);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+[data-numen='directional-tabs'] .nu-rate,
+[data-numen='directional-tabs'] label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 0 5px;
+}
+[data-numen='directional-tabs'] svg {
+  max-width: 100%;
+  margin: auto;
+}
+[data-numen='directional-tabs'] label {
+  height: 36px;
+  cursor: pointer;
+}
+[data-numen='directional-tabs'] input {
+  appearance: none;
+  display: block;
+  width: 32px;
+  height: 19px;
+  border-radius: 12px;
+  background: #525257;
+  padding: 3px;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+[data-numen='directional-tabs'] input:checked {
+  background: var(--nu-accent);
+}
+[data-numen='directional-tabs'] input:before {
+  content: '';
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.28s var(--nu-ease);
+}
+[data-numen='directional-tabs'] input:checked:before {
+  transform: translateX(13px);
+  background: var(--nu-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='directional-tabs'],
+  [data-numen='directional-tabs'] *,
+  [data-numen='directional-tabs'] *::before,
+  [data-numen='directional-tabs'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="directional-tabs">
+  <div role="tablist" aria-label="Status">
+    <button type="button" role="tab" aria-selected="true" tabindex="0">Overview</button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1">Metrics</button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1">Settings</button>
+    <i></i>
+  </div>
+  <section role="tabpanel" tabindex="0">
+    <div class="nu-metrics">
+      <span>
+        Uptime
+        <b>99.98%</b>
+      </span>
+      <span>
+        Latency
+        <b>14 ms</b>
+      </span>
+    </div>
+    <small>All regions online</small>
+  </section>
+  <section role="tabpanel" tabindex="0" hidden>
+    <div class="nu-rate">
+      Requests
+      <b>2.4k</b>
+    </div>
+    <svg
+      viewBox="0 0 220 65"
+      width="220"
+      height="65"
+      aria-label="Requests increased in the last hour"
+      role="img"
+    >
+      <path fill="none" stroke="#fff1" d="M0 5H220M0 30H220M0 55H220" />
+      <path
+        stroke-width="2.4"
+        fill="none"
+        stroke="currentColor"
+        d="M0 55C20 52 24 31 44 31S76 44 93 41 110 21 128 23 152 39 166 32 190 6 216 6"
+      />
+      <circle cx="216" cy="6" r="3" fill="currentColor" />
+    </svg>
+  </section>
+  <section role="tabpanel" hidden>
+    <label>
+      Email alerts
+      <input type="checkbox" role="switch" checked />
+    </label>
+    <label>
+      Weekly digest
+      <input type="checkbox" role="switch" checked />
+    </label>
+    <label>
+      Quiet hours
+      <input type="checkbox" role="switch" />
+    </label>
+  </section>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="directional-tabs"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function tabs(root) {
+    const keys = Array.from(root.querySelectorAll('[role=tab]')),
+      panels = Array.from(root.querySelectorAll('[role=tabpanel]'));
+    const uid = 'nu-view-' + Math.random().toString(36).slice(2);
+    let active = 0,
+      leaving,
+      enter;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    function select(i) {
+      if (i === active) return;
+      const last = active,
+        dir = Math.sign(i - last);
+      active = i;
+      enter?.cancel();
+      leaving?.cancel();
+      keys[last].setAttribute('aria-selected', 'false');
+      keys[last].tabIndex = -1;
+      keys[i].setAttribute('aria-selected', 'true');
+      keys[i].tabIndex = 0;
+      root.style.setProperty('--nu-tab', i);
+      panels.forEach((p, j) => {
+        p.hidden = i !== j;
+        p.inert = i !== j;
+      });
+      if (!reduce.matches) {
+        const from = panels[last],
+          to = panels[i];
+        from.hidden = false;
+        const timing = {
+          duration: parseFloat(getComputedStyle(root).getPropertyValue('--nu-slide')),
+          easing: 'cubic-bezier(.2,.8,.2,1)'
+        };
+        leaving = from.animate(
+          [
+            { opacity: 1, transform: 'none' },
+            { opacity: 0, transform: 'translateX(' + -dir * 49 + '%)' }
+          ],
+          timing
+        );
+        leaving.onfinish = () => {
+          if (from.inert) from.hidden = true;
+        };
+        enter = to.animate(
+          [
+            { opacity: 0, transform: 'translateX(' + dir * 59 + '%)' },
+            { opacity: 1, transform: 'none' }
+          ],
+          timing
+        );
+      }
+      root.dispatchEvent(
+        new CustomEvent('numen:select', {
+          bubbles: true,
+          detail: { index: i, label: keys[i].textContent }
+        })
+      );
+    }
+    keys.forEach((key, i) => {
+      key.id = uid + '-t' + i;
+      panels[i].id = uid + '-p' + i;
+      key.setAttribute('aria-controls', panels[i].id);
+      panels[i].setAttribute('aria-labelledby', key.id);
+      key.addEventListener('click', () => select(i));
+      key.addEventListener('keydown', (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        const move = {
+          ArrowRight: (i + 1) % keys.length,
+          ArrowLeft: (i + keys.length - 1) % keys.length,
+          Home: 0,
+          End: keys.length - 1
+        };
+        if (!Object.hasOwn(move, e.key)) return;
+        e.preventDefault();
+        const next = move[e.key];
+        keys[next].focus({ preventScroll: true });
+        select(next);
+      });
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

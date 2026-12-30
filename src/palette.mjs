@@ -1,4 +1,4 @@
-// Build and UI Lab share this pure function. Exported HTML files need only
+// The build and gallery share this pure function. Exported HTML files need only
 // the resulting CSS values, even when running without the lab or offline.
 export function paletteFor(accent) {
   if (typeof accent !== 'string' || !/^#[0-9a-f]{6}$/i.test(accent))

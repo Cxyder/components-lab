@@ -1,9 +1,9 @@
 {
   "name": "components-lab",
-  "description": "42 standalone controls with adjustable motion and an agent skill for web development",
-  "version": "0.3.0",
+  "description": "74 standalone controls with adjustable motion and an agent skill for web development",
+  "version": "0.4.0",
   "type": "module",
-  "homepage": "https://numenatelier.it/ui-lab",
+  "homepage": "https://numenatelier.it/components",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Cxyder/components-lab.git"

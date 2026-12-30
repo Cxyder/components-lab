@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Elastic Inbox</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='elastic-inbox'] {
+  --nu-recoil: 540ms;
+  --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='elastic-inbox'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='elastic-inbox'],
+[data-numen='elastic-inbox'] *,
+[data-numen='elastic-inbox'] *::after,
+[data-numen='elastic-inbox'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='elastic-inbox'] button,
+[data-numen='elastic-inbox'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='elastic-inbox'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='elastic-inbox'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='elastic-inbox'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='elastic-inbox'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='elastic-inbox'] [hidden] {
+  display: none !important;
+}
+[data-numen='elastic-inbox'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='elastic-inbox'] {
+  display: block;
+  place-items: normal;
+  width: min(264px, 100%);
+  min-width: 0;
+  background: linear-gradient(153deg, #252529, #18181b 72%);
+  box-shadow:
+    inset 0 0 0 1px #ffffff16,
+    inset 0 1px #ffffff12,
+    0 8px 18px #0002;
+  border-radius: 17px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.014em;
+  text-align: left;
+  line-height: 1.35;
+  color: #f5f4ee;
+  padding: 14px;
+}
+[data-numen='elastic-inbox'] button:focus-visible {
+  outline-offset: 1px;
+}
+[data-numen='elastic-inbox'] small {
+  font-weight: 500;
+  display: block;
+  color: #b9b9be;
+  font-size: 11px;
+  line-height: 1.45;
+}
+[data-numen='elastic-inbox'] {
+  padding: 0;
+  overflow: hidden;
+  background: #151517;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+[data-numen='elastic-inbox'] .nu-under {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  transform: translate(-50%, calc(50% * var(--nu-pull, 0) - 50%)) rotate(90deg);
+  height: 40px;
+  display: grid;
+  place-items: center;
+  opacity: var(--nu-pull, 0);
+  color: var(--nu-on-dark);
+}
+[data-numen='elastic-inbox'] .nu-list {
+  background: #1b1b1e;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #fff1;
+  transform: translateY(var(--nu-y, 0px));
+  transition: transform var(--nu-recoil) cubic-bezier(0.15, 1.53, 0.32, 1);
+}
+[data-numen='elastic-inbox'][data-held] .nu-list {
+  cursor: grabbing;
+  transition: none;
+}
+[data-numen='elastic-inbox'] button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  touch-action: pan-x pinch-zoom;
+  cursor: inherit;
+  height: 45px;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 650;
+  outline-offset: -3px;
+  border-radius: 13px;
+}
+[data-numen='elastic-inbox'] i {
+  height: 3px;
+  width: 32px;
+  background: #88888e;
+  border-radius: 12px;
+}
+[data-numen='elastic-inbox'] button:hover i,
+[data-numen='elastic-inbox'][data-held] i {
+  background: var(--nu-on-dark);
+}
+[data-numen='elastic-inbox'] ul {
+  margin: 0 6px;
+  list-style: none;
+  padding: 0 4px 8px;
+  max-height: 174px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
+  outline-offset: -1px;
+  border-radius: 11px;
+}
+[data-numen='elastic-inbox'] li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 7px;
+  background: #252529;
+  border-radius: 9px;
+  min-height: 40px;
+  font-size: 12px;
+  line-height: 1.26;
+}
+[data-numen='elastic-inbox'] li + li {
+  margin-top: 4px;
+}
+[data-numen='elastic-inbox'] li span {
+  background: color-mix(in srgb, var(--nu-accent) 32%, #222);
+  box-shadow: inset 0 0 0 1px #fff1;
+  border-radius: 50%;
+  height: 28px;
+  width: 28px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: white;
+}
+[data-numen='elastic-inbox'] li:nth-child(even) span {
+  background: #3d4658;
+}
+[data-numen='elastic-inbox'] li:nth-child(3n) span {
+  background: #2c4944;
+}
+[data-numen='elastic-inbox'] li > small {
+  margin-left: auto;
+  font-size: 10px;
+}
+[data-numen='elastic-inbox'] li div {
+  min-width: 0;
+}
+[data-numen='elastic-inbox'] small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='elastic-inbox'],
+  [data-numen='elastic-inbox'] *,
+  [data-numen='elastic-inbox'] *::before,
+  [data-numen='elastic-inbox'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="elastic-inbox" data-travel="74">
+  <div class="nu-under" aria-hidden="true">
+    <svg
+      class="nu-icon nu-arrow"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 12h17m-7-7 7 7-7 7" />
+    </svg>
+  </div>
+  <div class="nu-list">
+    <button type="button" aria-label="Pull messages">
+      <i></i>
+      Messages
+    </button>
+    <ul tabindex="0" aria-label="Messages">
+      <li>
+        <span aria-hidden="true">L</span>
+        <div>
+          Lena Park
+          <small>New cover ready</small>
+        </div>
+        <small>2m</small>
+      </li>
+      <li>
+        <span aria-hidden="true">M</span>
+        <div>
+          Maya Vale
+          <small>Meet at the studio?</small>
+        </div>
+        <small>8m</small>
+      </li>
+      <li>
+        <span aria-hidden="true">N</span>
+        <div>
+          Noah Lin
+          <small>Sent the exports</small>
+        </div>
+        <small>1h</small>
+      </li>
+      <li>
+        <span aria-hidden="true">I</span>
+        <div>
+          Isla Fox
+          <small>The proofs look great</small>
+        </div>
+        <small>2h</small>
+      </li>
+      <li>
+        <span aria-hidden="true">T</span>
+        <div>
+          Theo Hill
+          <small>Final print approved</small>
+        </div>
+        <small>3h</small>
+      </li>
+      <li>
+        <span aria-hidden="true">E</span>
+        <div>
+          Evan Liu
+          <small>One change to review</small>
+        </div>
+        <small>5h</small>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="elastic-inbox"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function elastic(root) {
+    const list = root.querySelector('ul'),
+      grip = root.querySelector('button');
+    const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+    let hold,
+      frame = 0,
+      skip = false,
+      timer;
+    function position(y) {
+      const limit = Number(root.dataset.travel);
+      const amount = quiet.matches
+        ? 0
+        : limit * (1 - Math.exp((-Math.max(0, y) * 0.62) / limit));
+      root.style.setProperty('--nu-y', amount.toFixed(2) + 'px');
+      root.style.setProperty('--nu-pull', Math.min(1, amount / 34));
+    }
+    function end() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      hold = null;
+      root.removeAttribute('data-held');
+      window.removeEventListener('blur', end);
+      window.removeEventListener('keydown', escape, true);
+      position(0);
+    }
+    function escape(e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        skip = true;
+        end();
+      }
+    }
+    root.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary || e.button !== 0 || hold) return;
+      // Leave native list and page scrolling available to touch users.
+      if (!grip.contains(e.target) && (list.scrollTop > 0 || e.pointerType !== 'mouse'))
+        return;
+      clearTimeout(timer);
+      skip = false;
+      hold = { id: e.pointerId, y: e.clientY, dy: 0 };
+      if (e.isTrusted)
+        (grip.contains(e.target) ? grip : root).setPointerCapture(e.pointerId);
+      window.addEventListener('keydown', escape, true);
+      window.addEventListener('blur', end);
+    });
+    root.addEventListener(
+      'pointermove',
+      (e) => {
+        if (hold?.id !== e.pointerId) return;
+        hold.dy = e.clientY - hold.y;
+        if (!skip && Math.abs(hold.dy) < 4) return;
+        skip = true;
+        root.setAttribute('data-held', '');
+        if (!frame)
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            if (hold) position(hold.dy);
+          });
+      },
+      { passive: true }
+    );
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+      root.addEventListener(type, (e) => {
+        if (hold?.id === e.pointerId) end();
+      });
+    grip.addEventListener('click', (e) => {
+      if (skip && e.detail) {
+        skip = false;
+        return;
+      }
+      clearTimeout(timer);
+      position(135);
+      timer = setTimeout(end, 365);
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

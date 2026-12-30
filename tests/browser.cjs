@@ -53,7 +53,9 @@ async function run(engine, items) {
       const latest = async () => page.evaluate(() => window.trace.at(-1));
       assert.equal(await attr('data-nu-ready'), '');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-      if (item.gesture === 'hover') {
+      if (item.series === 'motion') {
+        await require('./motion-examples.cjs')(page, id, root);
+      } else if (item.gesture === 'hover') {
         await btn.hover();
         assert.equal(await attr('data-hot'), '');
         await page.mouse.move(8, 8);
@@ -307,6 +309,30 @@ async function run(engine, items) {
         await mobile.goto(pathToFileURL(path.resolve(__dirname, '../dist/' + id + '.html')).href);
       };
       const tap = (selector) => mobile.locator(selector).first().tap({ timeout: 4200 });
+      await mobile.addInitScript(() =>
+        Object.defineProperty(navigator, 'clipboard', {
+          value: {
+            writeText: async (text) => {
+              window.testCopy = text;
+            }
+          }
+        })
+      );
+      for (const name of [
+        'toggle-squash',
+        'origin-menu',
+        'search-rail',
+        'velocity-tilt',
+        'shared-card',
+        'chapter-scrubber',
+        'toast-stack',
+        'copy-check',
+        'icon-copy',
+        'icon-menu'
+      ]) {
+        await open(name);
+        await require('./motion-examples.cjs')(mobile, name, mobile.locator('[data-numen]'), true);
+      }
       await open('direct-entry');
       await tap('input');
       for (const digit of ['4', '8', 'erase', '2', 'check']) await tap('[data-key="' + digit + '"]');

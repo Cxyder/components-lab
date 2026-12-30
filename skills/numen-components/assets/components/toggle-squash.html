@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Toggle Squash</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='toggle-squash'] {
+  --nu-tempo: 460ms;
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='toggle-squash'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='toggle-squash'],
+[data-numen='toggle-squash'] *,
+[data-numen='toggle-squash'] *::after,
+[data-numen='toggle-squash'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='toggle-squash'] button,
+[data-numen='toggle-squash'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='toggle-squash'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='toggle-squash'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='toggle-squash'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='toggle-squash'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='toggle-squash'] [hidden] {
+  display: none !important;
+}
+[data-numen='toggle-squash'] label {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+[data-numen='toggle-squash'] input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+[data-numen='toggle-squash'] span {
+  position: relative;
+  display: block;
+  width: 102px;
+  height: 56px;
+  padding: 5px;
+  border-radius: 33px;
+  pointer-events: none;
+  background: #2c2d31;
+  box-shadow:
+    inset 0 2px 6px #0007,
+    inset 0 0 0 1px #ffffff18;
+  transition:
+    background calc(var(--nu-tempo) * 0.65),
+    box-shadow var(--nu-tempo);
+}
+[data-numen='toggle-squash'] span:before,
+[data-numen='toggle-squash'] span:after {
+  content: '';
+  position: absolute;
+  inset: 21px auto 21px 26px;
+  width: 2px;
+  background: var(--nu-ink);
+  opacity: 0;
+  border-radius: 3px;
+  transition:
+    opacity 0.2s,
+    transform 0.28s;
+}
+[data-numen='toggle-squash'] span:after {
+  inset: 22px 21px auto auto;
+  opacity: 1;
+  width: 12px;
+  height: 12px;
+  background: none;
+  border: 1.75px solid #bcbcc1;
+  border-radius: 50%;
+}
+[data-numen='toggle-squash'] i {
+  display: block;
+  width: 46px;
+  height: 46px;
+  transform: translateX(0);
+  transition: transform var(--nu-tempo) cubic-bezier(0.27, 0.91, 0.27, 1.12);
+}
+[data-numen='toggle-squash'] i b {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(165deg, #fff, #e3e3df);
+  box-shadow:
+    0 3px 9px #0005,
+    0 1px 3px #0003,
+    inset 0 1px 1px white;
+}
+[data-numen='toggle-squash'] input:checked + span {
+  background: var(--nu-accent);
+  box-shadow:
+    inset 0 0 0 1px #ffffff30,
+    inset 0 2px 7px #0002,
+    0 3px 24px color-mix(in srgb, var(--nu-accent) 18%, transparent);
+}
+[data-numen='toggle-squash'] input:checked + span i {
+  transform: translateX(46px);
+}
+[data-numen='toggle-squash'] input:checked + span:before {
+  opacity: 1;
+}
+[data-numen='toggle-squash'] input:checked + span:after {
+  opacity: 0;
+  transform: scale(0.3);
+}
+[data-numen='toggle-squash'] input:focus-visible + span {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='toggle-squash'] input:active + span i b {
+  transform: scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='toggle-squash'],
+  [data-numen='toggle-squash'] *,
+  [data-numen='toggle-squash'] *::before,
+  [data-numen='toggle-squash'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="toggle-squash" data-stretch="34">
+  <label>
+    <input type="checkbox" role="switch" aria-label="Notifications" />
+    <span aria-hidden="true">
+      <i><b></b></i>
+    </span>
+  </label>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="toggle-squash"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function squash(root) {
+    const field = root.querySelector('input'),
+      face = root.querySelector('i b');
+    let bounce;
+    field.addEventListener('change', () => {
+      bounce?.cancel();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const amount = Number(root.dataset.stretch) / 100;
+        const duration = parseFloat(getComputedStyle(root).getPropertyValue('--nu-tempo'));
+        bounce = face.animate(
+          [
+            { transform: 'scale(1)' },
+            {
+              transform: 'scale(' + (1 + amount) + ',' + (1 - amount * 0.34) + ')',
+              offset: 0.27
+            },
+            {
+              transform: 'scale(' + (1 - amount * 0.36) + ',' + (1 + amount * 0.14) + ')',
+              offset: 0.59
+            },
+            { transform: 'scale(' + (1 + amount * 0.12) + ',1)', offset: 0.79 },
+            { transform: 'scale(1)' }
+          ],
+          { duration, easing: 'ease-in-out' }
+        );
+      }
+      root.dispatchEvent(
+        new CustomEvent('numen:toggle', { bubbles: true, detail: { value: field.checked } })
+      );
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

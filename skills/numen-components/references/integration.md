@@ -23,20 +23,30 @@ The lab exports a complete palette for each variant. Keep the matching root attr
 
 The following custom events bubble from the component root. Subscribe on that root or delegate to the nearest container. Read structured state from `event.detail`.
 
-| Component                               | Event            | Data and timing                                                      |
-| --------------------------------------- | ---------------- | -------------------------------------------------------------------- |
-| Tactile Stepper, Quick Presets, Stepper | `numen:change`   | Numeric `value` on quantity change                                   |
-| Scroll Picker                           | `numen:change`   | Numeric `value` once the dial settles                                |
-| Direct Entry                            | `numen:change`   | Numeric `value` on accepted change. Escape restores the prior value. |
-| Stock Selector                          | `numen:change`   | Numeric `value` on commit. Native `input` drives the preview.        |
-| Case & Unit                             | `numen:change`   | `value`, `unit` and unchanged total `items`                          |
-| Hold to Confirm                         | `numen:confirm`  | No payload. Fires after a continuous 1.2 second hold.                |
-| Slide to Unlock                         | `numen:unlock`   | No payload. Fires on completed slide or keyboard activation.         |
-| Search Expand                           | `numen:search`   | Trimmed `query`                                                      |
-| Share Split                             | `numen:share`    | Selected `channel`                                                   |
-| Reactions                               | `numen:reaction` | Selected `reaction`                                                  |
-| Day / Night                             | `numen:theme`    | Boolean `night`                                                      |
-| Play / Pause                            | `numen:play`     | Boolean `playing`                                                    |
+| Component                               | Event                          | Data and timing                                                                |
+| --------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------ |
+| Tactile Stepper, Quick Presets, Stepper | `numen:change`                 | Numeric `value` on quantity change                                             |
+| Scroll Picker                           | `numen:change`                 | Numeric `value` once the dial settles                                          |
+| Direct Entry                            | `numen:change`                 | Numeric `value` on accepted change. Escape restores the prior value.           |
+| Stock Selector                          | `numen:change`                 | Numeric `value` on commit. Native `input` drives the preview.                  |
+| Case & Unit                             | `numen:change`                 | `value`, `unit` and unchanged total `items`                                    |
+| Hold to Confirm                         | `numen:confirm`                | No payload. Fires after a continuous 1.2 second hold.                          |
+| Slide to Unlock                         | `numen:unlock`                 | No payload. Fires on completed slide or keyboard activation.                   |
+| Search Expand                           | `numen:search`                 | Trimmed `query`                                                                |
+| Share Split                             | `numen:share`                  | Selected `channel`                                                             |
+| Reactions                               | `numen:reaction`               | Selected `reaction`                                                            |
+| Day / Night                             | `numen:theme`                  | Boolean `night`                                                                |
+| Play / Pause                            | `numen:play`                   | Boolean `playing`                                                              |
+| Toggle Squash, two-state icons          | `numen:toggle`                 | Boolean `value`                                                                |
+| Hold to Delete                          | `numen:confirm`                | Fires once after the configured hold. Release early or press Escape to cancel. |
+| Tab Pill Glide, Directional Tabs        | `numen:select`                 | Selected `index` and `label`                                                   |
+| Search Rail                             | `numen:select`, `numen:search` | A section `label` or a submitted `query`                                       |
+| Origin Menu                             | `numen:action`                 | Chosen `action`                                                                |
+| Liquid Heart                            | `numen:like`                   | Boolean `active` and local `count`                                             |
+| Shared Element, Accordion Reveal        | `numen:detail`                 | Which `index` changed and whether it is `open`                                 |
+| List Cascade                            | `numen:filter`                 | Selected `filter` and visible `count`                                          |
+| Chapter Scrubber, Velocity Tilt         | `numen:change`                 | Committed `value` in seconds or percent                                        |
+| Toast Stack                             | `numen:dismiss`                | Original `index` and number `remaining`                                        |
 
 In a plain HTML page, read the quantity after the user commits it.
 
@@ -54,6 +64,9 @@ field.addEventListener('numen:change', updateTotal);
 
 - Buttons outside the table use standard DOM events. Connect actions once. Avoid binding both the custom event and the click to the same operation.
 - For loading, cart, download, send, flip, deletion or validation feedback, replace simulated state changes with the host's pending, success and failure states. Keep confirmation separate from authorization.
-- Copied calls the browser clipboard on a user gesture and can fail. Preserve its failure path. The other examples work without any external service.
+- Copied, Copy to Check and Copy Icon request clipboard access on activation. Keep their error states, set the intended text, and show success only when the write resolves. Never execute a value just because it was copied.
+- Menu to Close emits a toggle. When binding an actual menu, expose its visibility with `aria-expanded` and update focus accordingly. Bind Play to Pause and Mute to real media state and keep failures reversible.
+- Undo Countdown uses local example rows only. Connect the undo deadline to your own cancellation flow. Match the user's allowed time window, preserve a recovery option and announce the result.
+- Replace example data, progress and settings with values from the host application. Keep the trackpad and touch scroll paths separate from optional drag gestures.
 - A quantity control must follow the actual stock, pack size, validation rules and units of its form. Keep any submitted field synchronized. Provide a standard confirmation alternative when a timed gesture is not accessible to all users.
 - Preserve CSS and JavaScript reduced-motion checks. Test sticky hover after a touch, pointer cancellation, pressing Escape, tabbing away and rapid input.

@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Search Rail</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='search-rail'] {
+  --nu-expand: 450ms;
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='search-rail'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='search-rail'],
+[data-numen='search-rail'] *,
+[data-numen='search-rail'] *::after,
+[data-numen='search-rail'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='search-rail'] button,
+[data-numen='search-rail'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='search-rail'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='search-rail'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='search-rail'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='search-rail'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='search-rail'] [hidden] {
+  display: none !important;
+}
+[data-numen='search-rail'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='search-rail'] {
+  display: block;
+  place-items: normal;
+  width: min(280px, 100%);
+}
+[data-numen='search-rail'] [role='search'] {
+  height: 58px;
+  background: linear-gradient(165deg, #26262a, #19191c);
+  box-shadow:
+    inset 0 0 0 1px #ffffff20,
+    0 4px 13px #0002;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+}
+[data-numen='search-rail'] i {
+  display: grid;
+  place-items: center;
+  background: var(--nu-accent);
+  color: var(--nu-ink);
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  border-radius: 9px;
+}
+[data-numen='search-rail'] i svg {
+  width: 17px;
+}
+[data-numen='search-rail'] button {
+  min-height: 36px;
+  border-radius: 7px;
+  outline-offset: 0;
+}
+[data-numen='search-rail'] .nu-tools {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-evenly;
+  transition:
+    opacity calc(var(--nu-expand) * 0.6),
+    transform var(--nu-expand) var(--nu-ease);
+}
+[data-numen='search-rail'] .nu-tools button {
+  font:
+    550 12px system-ui,
+    sans-serif;
+  color: #c5c6cb;
+  padding: 0 4px;
+}
+[data-numen='search-rail'] .nu-tools button[aria-pressed='true'] {
+  color: var(--nu-on-dark);
+}
+[data-numen='search-rail'] [aria-expanded] {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 36px;
+  flex: none;
+  background: #ffffff0b;
+  margin-left: auto;
+}
+[data-numen='search-rail'] [aria-expanded] svg {
+  grid-area: 1/1;
+  transition:
+    opacity 0.2s,
+    transform var(--nu-expand) var(--nu-ease);
+}
+[data-numen='search-rail'] [aria-expanded='true'] .nu-search,
+[data-numen='search-rail'] [aria-expanded='false'] .nu-close {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.5);
+}
+[data-numen='search-rail'] input {
+  position: absolute;
+  inset: 9px 49px 9px auto;
+  width: calc(100% - 94px);
+  font-size: 16px;
+  opacity: 0;
+  background: #101012;
+  border-radius: 10px;
+  padding: 0 10px;
+  transform: translateX(15px);
+  clip-path: inset(0 0 0 99% round 9px);
+  transition:
+    clip-path var(--nu-expand) var(--nu-ease),
+    transform var(--nu-expand) var(--nu-ease),
+    opacity 0.15s;
+}
+[data-numen='search-rail'][data-open] .nu-tools {
+  opacity: 0;
+  transform: translateX(-22px);
+}
+[data-numen='search-rail'][data-open] input {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 round 9px);
+}
+[data-numen='search-rail'] input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--nu-on-dark);
+}
+[data-numen='search-rail'] small {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 6px;
+  right: 6px;
+  font-size: 11px;
+  color: #b9b9be;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='search-rail'],
+  [data-numen='search-rail'] *,
+  [data-numen='search-rail'] *::before,
+  [data-numen='search-rail'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="search-rail">
+  <div role="search" aria-label="Library">
+    <i aria-hidden="true">
+      <svg
+        class="nu-icon nu-sparkle"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 1C13.4 9 15 10.6 23 12c-8 1.4-9.6 3-11 11C10.6 15 9 13.4 1 12 9 10.6 10.6 9 12 1Z"
+        />
+      </svg>
+    </i>
+    <div class="nu-tools" role="group" aria-label="Section">
+      <button type="button" aria-pressed="true">Docs</button>
+      <button type="button" aria-pressed="false">Motion</button>
+      <button type="button" aria-pressed="false">Keys</button>
+    </div>
+    <input
+      aria-label="Search library"
+      type="text"
+      placeholder="Search…"
+      maxlength="80"
+      autocomplete="off"
+      inert
+    />
+    <button aria-label="Open search" type="button" aria-expanded="false">
+      <svg
+        class="nu-icon nu-search"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM16 16l5 5" /></svg
+      ><svg
+        class="nu-icon nu-close"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </button>
+  </div>
+  <small role="status"></small>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="search-rail"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function search(root) {
+    const key = root.querySelector('[aria-expanded]'),
+      input = root.querySelector('input'),
+      tools = root.querySelector('[role=group]'),
+      label = root.querySelector('[role=status]');
+    let opened = false;
+    function toggle(show) {
+      opened = show;
+      root.toggleAttribute('data-open', show);
+      key.setAttribute('aria-expanded', String(show));
+      key.setAttribute('aria-label', show ? 'Close search' : 'Open search');
+      input.inert = !show;
+      tools.inert = show;
+      if (root.inert) return;
+      if (show) {
+        label.textContent = '';
+        input.focus({ preventScroll: true });
+        input.select();
+      } else key.focus({ preventScroll: true });
+    }
+    key.addEventListener('click', () => toggle(!opened));
+    tools.addEventListener('click', (e) => {
+      if (!e.target.matches('button')) return;
+      for (const b of tools.querySelectorAll('button'))
+        b.setAttribute('aria-pressed', String(b === e.target));
+      label.textContent = '';
+      root.dispatchEvent(
+        new CustomEvent('numen:select', {
+          bubbles: true,
+          detail: { label: e.target.textContent }
+        })
+      );
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.isComposing || !opened) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        toggle(false);
+      }
+      if (e.key === 'Enter' && e.target === input) {
+        e.preventDefault();
+        const query = input.value.trim();
+        if (!query) return;
+        label.textContent = 'Search · ' + query;
+        toggle(false);
+        root.dispatchEvent(
+          new CustomEvent('numen:search', { bubbles: true, detail: { query } })
+        );
+      }
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

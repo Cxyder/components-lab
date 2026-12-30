@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Magnetic Layers</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='magnetic-layers'] {
+  --nu-pull: 31px;
+  --nu-return: 490ms;
+  --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='magnetic-layers'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='magnetic-layers'],
+[data-numen='magnetic-layers'] *,
+[data-numen='magnetic-layers'] *::after,
+[data-numen='magnetic-layers'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='magnetic-layers'] button,
+[data-numen='magnetic-layers'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='magnetic-layers'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='magnetic-layers'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='magnetic-layers'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='magnetic-layers'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='magnetic-layers'] [hidden] {
+  display: none !important;
+}
+[data-numen='magnetic-layers'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='magnetic-layers'] {
+  width: 218px;
+  height: 146px;
+  touch-action: pan-y pinch-zoom;
+}
+[data-numen='magnetic-layers']:before {
+  content: '';
+  position: absolute;
+  inset: 2px auto;
+  border: 1px dashed #454549;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transition:
+    transform 0.32s,
+    border-color 0.25s;
+}
+[data-numen='magnetic-layers'] button {
+  display: grid;
+  place-items: center;
+  min-width: 139px;
+  height: 49px;
+  position: relative;
+  background: linear-gradient(160deg, white, #e9e9e6);
+  border-radius: 50px;
+  color: #121212;
+  box-shadow: 0 6px 21px #0006;
+  touch-action: pan-y pinch-zoom;
+}
+[data-numen='magnetic-layers'] span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+[data-numen='magnetic-layers'] .nu-arrow {
+  width: 16px;
+  height: 16px;
+}
+[data-numen='magnetic-layers'] button,
+[data-numen='magnetic-layers'] span {
+  transition: transform var(--nu-return) cubic-bezier(0.19, 1.47, 0.31, 1);
+}
+[data-numen='magnetic-layers'][data-pull] button,
+[data-numen='magnetic-layers'][data-pull] span {
+  transform: translate(calc(var(--nu-pull) * var(--x)), calc(var(--nu-pull) * var(--y)));
+  transition-duration: 0.17s;
+  transition-timing-function: var(--nu-ease);
+}
+[data-numen='magnetic-layers'][data-pull] span {
+  transform: translate(
+    calc(var(--nu-pull) * var(--x) * 0.43),
+    calc(var(--nu-pull) * var(--y) * 0.43)
+  );
+  transition-duration: 0.21s;
+}
+[data-numen='magnetic-layers'][data-pull]:before {
+  transform: scale(1.05);
+  border-color: color-mix(in srgb, var(--nu-accent) 56%, transparent);
+}
+[data-numen='magnetic-layers'] button:active span {
+  scale: 0.95;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='magnetic-layers'],
+  [data-numen='magnetic-layers'] *,
+  [data-numen='magnetic-layers'] *::before,
+  [data-numen='magnetic-layers'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="magnetic-layers">
+  <button type="button">
+    <span>
+      Explore
+      <svg
+        class="nu-icon nu-arrow"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 12h17m-7-7 7 7-7 7" />
+      </svg>
+    </span>
+  </button>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="magnetic-layers"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  function followPointer(root, surface, active, draw) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0,
+      release,
+      px,
+      py;
+    function reset() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      clearTimeout(release);
+      root.removeAttribute(active);
+    }
+    function apply() {
+      frame = 0;
+      if (!root.isConnected) return reset();
+      const box = surface.getBoundingClientRect();
+      const relative = (v, start, size) =>
+        Math.max(-0.5, Math.min(0.5, (v - start) / Math.max(size, 1) - 0.5));
+      draw(relative(px, box.left, box.width), relative(py, box.top, box.height));
+      if (!root.hasAttribute(active)) root.setAttribute(active, '');
+    }
+    function sample(event) {
+      if (reduced.matches) return reset();
+      if (event.isPrimary === false) return;
+      clearTimeout(release);
+      px = event.clientX;
+      py = event.clientY;
+      if (!frame) frame = requestAnimationFrame(apply);
+    }
+    surface.addEventListener('pointerdown', sample, { passive: true });
+    surface.addEventListener('pointermove', sample, { passive: true });
+    surface.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'touch') reset();
+    });
+    surface.addEventListener('pointercancel', reset);
+    surface.addEventListener('pointerup', (e) => {
+      if (e.pointerType !== 'mouse') {
+        clearTimeout(release);
+        release = setTimeout(reset, 360);
+      }
+    });
+    root.querySelector('button').addEventListener('click', (e) => {
+      if (e.detail || reduced.matches) return;
+      reset();
+      draw(0.29, -0.25);
+      root.setAttribute(active, '');
+      release = setTimeout(reset, 430);
+    });
+  }
+  (function layers(root, follow) {
+    follow(root, root, 'data-pull', (x, y) => {
+      root.style.setProperty('--x', Math.tanh(x * 2.7).toFixed(4));
+      root.style.setProperty('--y', (0.79 * Math.tanh(y * 2.8)).toFixed(4));
+    });
+  })(root, followPointer);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

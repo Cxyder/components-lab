@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Skeleton Handoff</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='skeleton-handoff'] {
+  --nu-dissolve: 450ms;
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='skeleton-handoff'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='skeleton-handoff'],
+[data-numen='skeleton-handoff'] *,
+[data-numen='skeleton-handoff'] *::after,
+[data-numen='skeleton-handoff'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='skeleton-handoff'] button,
+[data-numen='skeleton-handoff'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='skeleton-handoff'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='skeleton-handoff'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='skeleton-handoff'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='skeleton-handoff'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='skeleton-handoff'] [hidden] {
+  display: none !important;
+}
+[data-numen='skeleton-handoff'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='skeleton-handoff'] {
+  display: block;
+  place-items: normal;
+  width: min(264px, 100%);
+  min-width: 0;
+  background: linear-gradient(153deg, #252529, #18181b 72%);
+  box-shadow:
+    inset 0 0 0 1px #ffffff16,
+    inset 0 1px #ffffff12,
+    0 8px 18px #0002;
+  border-radius: 17px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.014em;
+  text-align: left;
+  line-height: 1.35;
+  color: #f5f4ee;
+  padding: 14px;
+}
+[data-numen='skeleton-handoff'] button:focus-visible {
+  outline-offset: 1px;
+}
+[data-numen='skeleton-handoff'] small {
+  font-weight: 500;
+  display: block;
+  color: #b9b9be;
+  font-size: 11px;
+  line-height: 1.45;
+}
+[data-numen='skeleton-handoff'] .nu-sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-numen='skeleton-handoff'] {
+  padding: 0;
+}
+[data-numen='skeleton-handoff'] button {
+  width: 100%;
+  display: grid;
+  gap: 14px;
+  padding: 15px;
+  position: relative;
+  text-align: left;
+  border-radius: inherit;
+  overflow: hidden;
+}
+[data-numen='skeleton-handoff'] .nu-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 650;
+}
+[data-numen='skeleton-handoff'] .nu-id i {
+  display: grid;
+  place-items: center;
+  background: var(--nu-accent);
+  color: var(--nu-ink);
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  font:
+    700 12px/1 system-ui,
+    sans-serif;
+}
+[data-numen='skeleton-handoff'] .nu-id svg {
+  width: 16px;
+  margin-left: auto;
+  color: #b9b9be;
+  transition: rotate 0.44s var(--nu-ease);
+}
+[data-numen='skeleton-handoff'] button:hover svg:not(.nu-chart) {
+  rotate: 40deg;
+}
+[data-numen='skeleton-handoff'] .nu-read {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #ceced1;
+}
+[data-numen='skeleton-handoff'] b {
+  font-size: 17px;
+  color: var(--nu-light);
+}
+[data-numen='skeleton-handoff'] .nu-chart {
+  display: block;
+  width: 100%;
+  height: 58px;
+  color: var(--nu-on-dark);
+  border-radius: 8px;
+  overflow: hidden;
+}
+[data-numen='skeleton-handoff'] .nu-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+[data-numen='skeleton-handoff'] button > * {
+  transition: opacity var(--nu-dissolve) ease;
+}
+[data-numen='skeleton-handoff'] [aria-busy='true'] > * {
+  opacity: 0;
+  transition-duration: 0.13s;
+}
+[data-numen='skeleton-handoff'] [aria-busy='true'] .nu-mask {
+  opacity: 1;
+}
+[data-numen='skeleton-handoff'] .nu-mask i {
+  position: absolute;
+  border-radius: 5px;
+  background: #ffffff14;
+  overflow: hidden;
+}
+[data-numen='skeleton-handoff'] .nu-mask i:nth-child(1) {
+  inset: 15px auto auto 15px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+[data-numen='skeleton-handoff'] .nu-mask i:nth-child(2) {
+  inset: 20px auto auto 61px;
+  width: 36%;
+  height: 11px;
+}
+[data-numen='skeleton-handoff'] .nu-mask i:nth-child(3) {
+  inset: 37px auto auto 61px;
+  width: 27%;
+  height: 9px;
+}
+[data-numen='skeleton-handoff'] .nu-mask i:nth-child(4) {
+  inset: 69px auto auto 15px;
+  width: 23%;
+  height: 12px;
+}
+[data-numen='skeleton-handoff'] .nu-mask i:nth-child(5) {
+  inset: 67px 15px auto auto;
+  width: 22%;
+  height: 16px;
+}
+[data-numen='skeleton-handoff'] .nu-mask i:last-child {
+  inset: auto 15px 15px;
+  height: 58px;
+  border-radius: 8px;
+}
+[data-numen='skeleton-handoff'] .nu-mask i:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 15%, #ffffff15, transparent 75%);
+  transform: translateX(-104%);
+}
+[data-numen='skeleton-handoff'] [aria-busy='true'] .nu-mask i:after {
+  animation: nu-skeleton-handoff-load 0.94s ease-in-out infinite;
+}
+@keyframes nu-skeleton-handoff-load {
+  to {
+    transform: translateX(104%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='skeleton-handoff'],
+  [data-numen='skeleton-handoff'] *,
+  [data-numen='skeleton-handoff'] *::before,
+  [data-numen='skeleton-handoff'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="skeleton-handoff" data-delay="930">
+  <button type="button" aria-label="Reload weekly report">
+    <span class="nu-id">
+      <i>AP</i>
+      <span>
+        Atelier Press
+        <small>Weekly report</small>
+      </span>
+      <svg
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.85"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M4 10a8 8 0 0 1 14.6-2.8L21 10m0-6v6h-6M20 14A8 8 0 0 1 5 17l-2-3m0 6v-6h6"
+        />
+      </svg>
+    </span>
+    <span class="nu-read">
+      Visitors
+      <b>1,842</b>
+    </span>
+    <svg class="nu-chart" viewBox="0 0 232 58" width="232" height="58" aria-hidden="true">
+      <path stroke="#fff1" d="M0 10H232M0 30H232M0 50H232" />
+      <path
+        fill="currentColor"
+        opacity=".14"
+        d="M0 49Q19 37 40 39C65 42 74 13 99 19S120 33 151 23 173 24 198 16Q210 10 227 7V58H0Z"
+      />
+      <path
+        stroke-width="2.2"
+        fill="none"
+        stroke="currentColor"
+        d="M0 49Q19 37 40 39C65 42 74 13 99 19S120 33 151 23 173 24 198 16Q210 10 227 7"
+      />
+      <circle cx="227" cy="7" r="3" fill="currentColor" />
+    </svg>
+    <span class="nu-mask" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+    </span>
+  </button>
+  <span class="nu-sr" role="status"></span>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="skeleton-handoff"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function skeleton(root) {
+    const key = root.querySelector('button'),
+      note = root.querySelector('[role=status]');
+    key.addEventListener('click', () => {
+      if (key.getAttribute('aria-busy') === 'true') return;
+      key.setAttribute('aria-busy', 'true');
+      note.textContent = 'Loading';
+      // Replace the delay with the report's completion signal.
+      setTimeout(() => {
+        key.setAttribute('aria-busy', 'false');
+        note.textContent = 'Report ready';
+      }, Number(root.dataset.delay));
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

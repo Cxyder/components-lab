@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Button to Progress</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='button-progress'] {
+  --nu-morph: 420ms;
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='button-progress'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='button-progress'],
+[data-numen='button-progress'] *,
+[data-numen='button-progress'] *::after,
+[data-numen='button-progress'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='button-progress'] button,
+[data-numen='button-progress'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='button-progress'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='button-progress'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='button-progress'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='button-progress'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='button-progress'] [hidden] {
+  display: none !important;
+}
+[data-numen='button-progress'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='button-progress'] .nu-sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-numen='button-progress'] {
+  width: min(232px, 100%);
+  height: 84px;
+}
+[data-numen='button-progress'] button {
+  position: absolute;
+  inset: calc(50% - 24px) 0 auto;
+  margin: auto;
+  height: 48px;
+  width: 144px;
+  transition: width var(--nu-morph) cubic-bezier(0.25, 0.9, 0.16, 1.05);
+}
+[data-numen='button-progress'] button i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--nu-accent);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px #ffffff38,
+    0 6px 21px color-mix(in srgb, var(--nu-accent) 15%, transparent);
+  transition:
+    inset var(--nu-morph) var(--nu-ease),
+    background 0.25s,
+    box-shadow 0.3s;
+}
+[data-numen='button-progress'] i:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--nu-accent) 74%, white),
+    var(--nu-accent) 75%,
+    color-mix(in srgb, var(--nu-accent) 54%, white)
+  );
+  border-radius: inherit;
+  transform: scaleX(var(--nu-progress, 0));
+}
+[data-numen='button-progress'] span,
+[data-numen='button-progress'] strong {
+  position: absolute;
+  inset: 0;
+  color: var(--nu-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    opacity 0.15s,
+    transform 0.28s;
+}
+[data-numen='button-progress'] svg {
+  width: 18px;
+  height: 18px;
+}
+[data-numen='button-progress'] div {
+  position: absolute;
+  top: 3px;
+  left: 1px;
+  right: 1px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.19s,
+    transform 0.34s;
+  pointer-events: none;
+}
+[data-numen='button-progress'] b {
+  color: var(--nu-on-dark);
+}
+[data-numen='button-progress'] strong,
+[data-numen='button-progress'][data-stage] span {
+  opacity: 0;
+  transform: scale(0.96) translateY(-4px);
+}
+[data-numen='button-progress'][data-stage='running'] button {
+  width: 100%;
+  cursor: progress;
+}
+[data-numen='button-progress'][data-stage='running'] i {
+  inset: 19px 0;
+  background: #363639;
+  box-shadow: inset 0 1px 3px #0005;
+}
+[data-numen='button-progress'][data-stage='running'] div,
+[data-numen='button-progress'][data-stage='done'] strong {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--nu-morph) * 0.39);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='button-progress'],
+  [data-numen='button-progress'] *,
+  [data-numen='button-progress'] *::before,
+  [data-numen='button-progress'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="button-progress" data-duration="1320">
+  <button type="button" aria-label="Simulate deployment">
+    <i aria-hidden="true"></i>
+    <span>
+      <svg
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.85"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 16V4m-5 5 5-5 5 5M4 15v4h16v-4" />
+      </svg>
+      Deploy
+    </span>
+    <strong aria-hidden="true">
+      <svg
+        class="nu-icon nu-check"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4.5 12.5 9.5 17.5 20 6.5" />
+      </svg>
+      Ready
+    </strong>
+  </button>
+  <div aria-hidden="true">
+    Deploying
+    <b>0%</b>
+  </div>
+  <small role="status" class="nu-sr"></small>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="button-progress"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function deploy(root) {
+    const button = root.querySelector('button'),
+      bar = button.querySelector('i'),
+      label = root.querySelector('b'),
+      note = root.querySelector('[role=status]');
+    function clear() {
+      delete root.dataset.stage;
+      note.textContent = '';
+      button.removeAttribute('aria-busy');
+      bar.style.removeProperty('--nu-progress');
+      label.textContent = '0%';
+    }
+    button.addEventListener('click', () => {
+      if (root.dataset.stage) return;
+      const start =
+        performance.now() +
+        parseFloat(getComputedStyle(root).getPropertyValue('--nu-morph')) * 0.67;
+      const duration = Number(root.dataset.duration);
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.dataset.stage = 'running';
+      button.setAttribute('aria-busy', 'true');
+      note.textContent = 'Deploying';
+      let last = -1;
+      function frame(now) {
+        if (!root.isConnected) return clear();
+        const t = Math.max(0, Math.min(1, (now - start) / duration));
+        const progress = t * t * (3 - 2 * t);
+        const percent = Math.floor(progress * 100);
+        if (percent !== last) {
+          label.textContent = percent + '%';
+          last = percent;
+        }
+        bar.style.setProperty(
+          '--nu-progress',
+          reduce ? Math.floor(progress * 5) / 5 : progress.toFixed(4)
+        );
+        if (t < 1) return requestAnimationFrame(frame);
+        setTimeout(() => {
+          root.dataset.stage = 'done';
+          button.removeAttribute('aria-busy');
+          note.textContent = 'Demo complete';
+          bar.style.removeProperty('--nu-progress');
+          setTimeout(clear, 970);
+        }, 145);
+      }
+      requestAnimationFrame(frame);
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

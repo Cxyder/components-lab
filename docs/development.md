@@ -1,6 +1,6 @@
-# Developing Components Lab
+# Developing Numen Components
 
-Each control is defined once in `src/`. The builder creates browser-ready source, standalone examples and the collection used by [UI Lab](https://numenatelier.it/ui-lab). The installer ships a verified copy of the standalone files alongside the skill.
+Each control is defined once in `src/`. The builder creates browser-ready source, standalone examples and the collection used by [Numen Components](https://numenatelier.it/components). The installer ships a verified copy of the standalone files alongside the skill.
 
 ## Local checks
 
@@ -18,7 +18,7 @@ Run a single engine with `npm run test:browser -- webkit`. Open a generated file
 ## Add or change a control
 
 1. Choose a stable lowercase ID. It becomes the URL fragment, filename, style scope and keyframe prefix.
-2. Edit one family under `src/buttons/` or add a quantity selector in `src/inputs.mjs`. Write semantic markup, local styles and a self-contained `init(root)`. Use `&` for the root and `NU_` for prefixed keyframes. Move gestures receive a frame-coalesced pointer helper. The optional `setup(root)` hook shares a self-contained gesture, such as the segmented selector in Quick Presets and Case & Unit.
+2. Edit one family under `src/buttons/`, add a quantity selector in `src/inputs.mjs`, or choose an appropriate module in `src/interactions/` for panels and icon controls. Write semantic markup, local styles and a self-contained `init(root)`. Use `&` for the root and `NU_` for prefixed keyframes. Move gestures receive a frame-coalesced pointer helper. The optional `setup(root)` hook shares a self-contained gesture, such as the segmented selector in Quick Presets and Case & Unit.
 3. Use the scoped palette from `src/palette.mjs`. Choose `--nu-accent` for surfaces, `--nu-ink` over that color, and `--nu-on-light` or `--nu-on-dark` for foregrounds. The builder includes only the companion tokens the control uses. For new dials, register a numeric range in `src/tuning.mjs`. Choose a CSS variable for a style or a numeric data attribute for a behavior. Keep defaults and documented units consistent.
 4. Describe the component in `scripts/sync-skill.mjs` and update its event notes, tests and counts. Check keyboard navigation, touch, reduced motion and more than one copy of the same control.
 5. Regenerate the bundle and verify it before committing.
@@ -35,5 +35,5 @@ The sync command builds the collection, updates `skills/numen-components/assets/
 
 - `npm run build` generates `dist/collection.mjs` and one HTML file per component. The showcase imports the generated module for its live examples, source tabs and downloads.
 - `npm test` rebuilds and compares the distributable files with the checked-in skill. It verifies stable identifiers, scoped examples, motion preferences, local references and the license in every export.
-- `npm run test:browser` exercises the exported files in Chromium, Firefox and WebKit. It tests drag cancellation, held steps, keyboard operation and commit counts. Chromium and WebKit also run tap tests on all six inputs.
+- `npm run test:browser` exercises the exported files in Chromium, Firefox and WebKit. It tests drag cancellation, held steps, keyboard operation, menu selection, reversible toggles, countdowns and commit counts. Chromium and WebKit also run tap tests on all six inputs.
 - The standalone files contain the component root, its styles, initialization and one MIT notice. The page shell only centers the demo. When integrating a component, bring over just the root, its styles, the initializer and the notice.

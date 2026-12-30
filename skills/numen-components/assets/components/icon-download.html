@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Download Icon</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='icon-download'] {
+  --nu-tempo: 580ms;
+  --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='icon-download'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='icon-download'],
+[data-numen='icon-download'] *,
+[data-numen='icon-download'] *::after,
+[data-numen='icon-download'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='icon-download'] button,
+[data-numen='icon-download'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='icon-download'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='icon-download'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='icon-download'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='icon-download'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='icon-download'] [hidden] {
+  display: none !important;
+}
+[data-numen='icon-download'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='icon-download'] button {
+  --nu-snap: cubic-bezier(0.21, 0.89, 0.24, 1.16);
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  color: #f5f4ee;
+  background: linear-gradient(161deg, #343437, #1e1e20 82%);
+  box-shadow:
+    0 6px 12px #0004,
+    0 1px 2px #0009,
+    inset 0 0 0 1px #ffffff20,
+    inset 0 2px 1px #ffffff10;
+  transition:
+    scale 0.34s var(--nu-snap),
+    transform 0.3s var(--nu-ease),
+    color 0.2s,
+    box-shadow 0.3s;
+}
+[data-numen='icon-download'] button:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(170deg, white, #deddd9);
+  box-shadow: inset 0 -2px 1px #0001;
+  opacity: 0;
+  transition: opacity 0.24s var(--nu-ease);
+}
+[data-numen='icon-download'] button:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--nu-accent);
+  opacity: 0;
+  transition: opacity 0.27s;
+}
+@media (hover: hover) {
+  [data-numen='icon-download'] button:hover {
+    transform: translateY(-1px);
+  }
+  [data-numen='icon-download'] button:hover:after {
+    opacity: 0.54;
+  }
+}
+[data-numen='icon-download'] button:active:after {
+  opacity: 0.9;
+}
+[data-numen='icon-download'] button:active {
+  scale: 0.91;
+  transform: translateY(1px);
+  transition-duration: 0.075s;
+}
+[data-numen='icon-download'] button svg {
+  width: 32px;
+  height: 32px;
+  overflow: visible;
+  pointer-events: none;
+}
+[data-numen='icon-download'] svg * {
+  transform-origin: 12px 12px;
+}
+[data-numen='icon-download'] button[aria-pressed='true']:before,
+[data-numen='icon-download'][data-finished] button:before {
+  opacity: 1;
+}
+[data-numen='icon-download'] button[aria-pressed='true'],
+[data-numen='icon-download'][data-finished] button {
+  color: #121214;
+}
+[data-numen='icon-download'] .nu-sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-numen='icon-download'] svg {
+  overflow: hidden;
+}
+[data-numen='icon-download'] .nu-tick {
+  transform: translateY(-2.5px) scale(0.8);
+  stroke-width: 2.45;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.19s;
+}
+[data-numen='icon-download'][data-run] .nu-arrow {
+  animation: nu-icon-download-down var(--nu-tempo) var(--nu-ease) both;
+}
+[data-numen='icon-download'][data-run] .nu-tray {
+  animation: nu-icon-download-land var(--nu-tempo) var(--nu-ease);
+}
+[data-numen='icon-download'][data-run] .nu-tick {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset calc(var(--nu-tempo) * 0.42) ease-out
+    calc(var(--nu-tempo) * 0.54);
+}
+@keyframes nu-icon-download-down {
+  21% {
+    transform: translateY(-2px);
+  }
+  48%,
+  100% {
+    transform: translateY(6px) scaleY(0.1);
+    opacity: 0;
+  }
+}
+@keyframes nu-icon-download-land {
+  34%,
+  86% {
+    transform: none;
+  }
+  48% {
+    transform: translateY(2.5px);
+  }
+  65% {
+    transform: translateY(-0.8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='icon-download'],
+  [data-numen='icon-download'] *,
+  [data-numen='icon-download'] *::before,
+  [data-numen='icon-download'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="icon-download">
+  <button type="button" aria-label="Simulate download">
+    <svg
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.85"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path class="nu-tray" d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
+      <path class="nu-arrow" d="M12 3v11m-5-5 5 5 5-5" />
+      <path class="nu-tick" d="M5.2 12.5 9.5 17 19.3 6.9" pathLength="1" />
+    </svg>
+  </button>
+  <span role="status" class="nu-sr" data-done="Download complete"></span>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="icon-download"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function moment(root) {
+    const key = root.querySelector('button');
+    const note = root.querySelector('[role=status]');
+    key.addEventListener('click', () => {
+      if (root.hasAttribute('data-run')) return;
+      const length = Number.parseFloat(
+        getComputedStyle(root).getPropertyValue('--nu-tempo')
+      );
+      root.setAttribute('data-run', '');
+      key.setAttribute('aria-busy', 'true');
+      // A local preview only. In an app, finish on the operation's real outcome.
+      setTimeout(() => {
+        key.removeAttribute('aria-busy');
+        root.setAttribute('data-finished', '');
+        note.textContent = note.dataset.done;
+        setTimeout(() => {
+          root.removeAttribute('data-run');
+          root.removeAttribute('data-finished');
+          note.textContent = '';
+        }, 850);
+      }, length);
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Origin Menu</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='origin-menu'] {
+  --nu-pop: 310ms;
+  --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='origin-menu'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='origin-menu'],
+[data-numen='origin-menu'] *,
+[data-numen='origin-menu'] *::after,
+[data-numen='origin-menu'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='origin-menu'] button,
+[data-numen='origin-menu'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='origin-menu'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='origin-menu'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='origin-menu'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='origin-menu'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='origin-menu'] [hidden] {
+  display: none !important;
+}
+[data-numen='origin-menu'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='origin-menu'] {
+  display: block;
+  place-items: normal;
+  width: min(264px, 100%);
+  min-width: 0;
+  background: linear-gradient(153deg, #252529, #18181b 72%);
+  box-shadow:
+    inset 0 0 0 1px #ffffff16,
+    inset 0 1px #ffffff12,
+    0 8px 18px #0002;
+  border-radius: 17px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.014em;
+  text-align: left;
+  line-height: 1.35;
+  color: #f5f4ee;
+  padding: 14px;
+}
+[data-numen='origin-menu'] button:focus-visible {
+  outline-offset: 1px;
+}
+[data-numen='origin-menu'] small {
+  font-weight: 500;
+  display: block;
+  color: #b9b9be;
+  font-size: 11px;
+  line-height: 1.45;
+}
+[data-numen='origin-menu'] {
+  height: 184px;
+  background:
+    radial-gradient(#39393e 0.8px, transparent 1px) 0 0 / 13px 13px,
+    #161618;
+}
+[data-numen='origin-menu'] > button {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(150deg, #353539, #27272a);
+  box-shadow:
+    0 2px 4px #0004,
+    inset 0 0 0 1px #fff2;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+}
+[data-numen='origin-menu'] > button + button {
+  inset: auto 8px 8px auto;
+}
+[data-numen='origin-menu'] > button[aria-expanded='true'] {
+  color: var(--nu-on-dark);
+  box-shadow: inset 0 0 0 1px var(--nu-accent);
+}
+[data-numen='origin-menu'] > button svg {
+  width: 18px;
+  height: 18px;
+}
+[data-numen='origin-menu'] > span {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font:
+    500 11px/1 ui-monospace,
+    monospace;
+  color: #aaa9b1;
+  background: #161618;
+  padding: 6px;
+  white-space: nowrap;
+}
+[data-numen='origin-menu'] [role='menu'] {
+  position: absolute;
+  inset: 46px auto auto 43px;
+  display: grid;
+  width: min(149px, calc(100% - 58px));
+  padding: 5px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #313134, #242426);
+  box-shadow:
+    inset 0 0 0 1px #ffffff1f,
+    0 5px 16px #0006;
+  transition:
+    opacity 0.15s,
+    transform var(--nu-pop) cubic-bezier(0.17, 1.23, 0.26, 1);
+  transform-origin: var(--nu-x, 0) var(--nu-y, 0);
+}
+[data-numen='origin-menu'][data-end] [role='menu'] {
+  inset: auto 43px 46px auto;
+}
+[data-numen='origin-menu'] [role='menu'][inert] {
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.3);
+  transition-duration: 0.13s, 0.2s;
+}
+[data-numen='origin-menu'] [role='menuitem'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+[data-numen='origin-menu'] [role='menuitem'] svg {
+  width: 15px;
+  height: 15px;
+  color: var(--nu-on-dark);
+}
+[data-numen='origin-menu'] [role='menuitem']:is(:focus-visible, :hover) {
+  background: #ffffff10;
+  outline-offset: -1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='origin-menu'],
+  [data-numen='origin-menu'] *,
+  [data-numen='origin-menu'] *::before,
+  [data-numen='origin-menu'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="origin-menu">
+  <button
+    type="button"
+    aria-label="Layer options"
+    aria-haspopup="menu"
+    aria-expanded="false"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.85"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="5" cy="12" r="1" />
+      <circle cx="12" cy="12" r="1" />
+      <circle cx="19" cy="12" r="1" />
+    </svg>
+  </button>
+  <button
+    type="button"
+    aria-label="More actions"
+    aria-haspopup="menu"
+    aria-expanded="false"
+  >
+    <svg
+      class="nu-icon nu-plus"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14M12 5v14" />
+    </svg>
+  </button>
+  <span role="status">Layers</span>
+  <div role="menu" aria-label="Layer actions" inert>
+    <button role="menuitem" type="button" tabindex="-1">
+      <svg
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.85"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m5 15 11-11 4 4L9 19l-5 1ZM13 7l4 4" />
+      </svg>
+      Rename
+    </button>
+    <button role="menuitem" type="button" tabindex="-1">
+      <svg
+        class="nu-icon nu-copy"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M9 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM16 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2"
+        />
+      </svg>
+      Duplicate
+    </button>
+    <button role="menuitem" type="button" tabindex="-1">
+      <svg
+        class="nu-icon nu-link"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="m9.5 14.5 5-5M7 11 4.5 13.5a4.25 4.25 0 1 0 6 6L13 17m-2-10 2.5-2.5a4.25 4.25 0 1 1 6 6L17 13"
+        />
+      </svg>
+      Link layer
+    </button>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="origin-menu"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function origin(root) {
+    const triggers = Array.from(root.querySelectorAll('[aria-haspopup]'));
+    const menu = root.querySelector('[role=menu]'),
+      items = Array.from(menu.querySelectorAll('button'));
+    let from;
+    function outside(e) {
+      if (!root.contains(e.target)) dismiss(false);
+    }
+    function dismiss(focus = true) {
+      if (!from) return;
+      const key = from;
+      from = null;
+      document.removeEventListener('pointerdown', outside, true);
+      key.setAttribute('aria-expanded', 'false');
+      menu.inert = true;
+      if (focus) key.focus({ preventScroll: true });
+    }
+    function show(button, event, last = false) {
+      if (from === button) return dismiss();
+      dismiss(false);
+      from = button;
+      const end = button === triggers[1];
+      root.toggleAttribute('data-end', end);
+      button.setAttribute('aria-expanded', 'true');
+      const bounds = root.getBoundingClientRect();
+      const x = event.detail ? event.clientX - bounds.left : end ? bounds.width - 28 : 28;
+      const y = event.detail ? event.clientY - bounds.top : end ? bounds.height - 28 : 28;
+      menu.style.setProperty('--nu-x', x - menu.offsetLeft + 'px');
+      menu.style.setProperty('--nu-y', y - menu.offsetTop + 'px');
+      menu.inert = false;
+      if (!root.inert) {
+        document.addEventListener('pointerdown', outside, true);
+        items[last ? items.length - 1 : 0].focus({ preventScroll: true });
+      }
+    }
+    for (const key of triggers) {
+      key.addEventListener('click', (e) => show(key, e));
+      key.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          show(key, e, e.key === 'ArrowUp');
+        }
+      });
+    }
+    root.addEventListener('focusout', (e) => {
+      if (from && !root.contains(e.relatedTarget)) dismiss(false);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (!from) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        return dismiss();
+      }
+      const index = items.indexOf(e.target);
+      if (index < 0) return;
+      const target = {
+        Home: 0,
+        End: items.length - 1,
+        ArrowDown: (index + 1) % items.length,
+        ArrowUp: (index + items.length - 1) % items.length
+      };
+      if (!Object.hasOwn(target, e.key)) return;
+      e.preventDefault();
+      items[target[e.key]].focus({ preventScroll: true });
+    });
+    items.forEach((item) =>
+      item.addEventListener('click', () => {
+        const action = item.textContent.trim();
+        root.querySelector('[role=status]').textContent = action;
+        dismiss();
+        root.dispatchEvent(
+          new CustomEvent('numen:action', { bubbles: true, detail: { action } })
+        );
+      })
+    );
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

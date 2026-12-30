@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · List Cascade</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='list-cascade'] {
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='list-cascade'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='list-cascade'],
+[data-numen='list-cascade'] *,
+[data-numen='list-cascade'] *::after,
+[data-numen='list-cascade'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='list-cascade'] button,
+[data-numen='list-cascade'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='list-cascade'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='list-cascade'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='list-cascade'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='list-cascade'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='list-cascade'] [hidden] {
+  display: none !important;
+}
+[data-numen='list-cascade'] {
+  display: block;
+  place-items: normal;
+  width: min(264px, 100%);
+  min-width: 0;
+  background: linear-gradient(153deg, #252529, #18181b 72%);
+  box-shadow:
+    inset 0 0 0 1px #ffffff16,
+    inset 0 1px #ffffff12,
+    0 8px 18px #0002;
+  border-radius: 17px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.014em;
+  text-align: left;
+  line-height: 1.35;
+  color: #f5f4ee;
+  padding: 14px;
+}
+[data-numen='list-cascade'] button:focus-visible {
+  outline-offset: 1px;
+}
+[data-numen='list-cascade'] small {
+  font-weight: 500;
+  display: block;
+  color: #b9b9be;
+  font-size: 11px;
+  line-height: 1.45;
+}
+[data-numen='list-cascade'] {
+  height: 226px;
+  padding: 8px 11px;
+}
+[data-numen='list-cascade'] > div {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 6px;
+}
+[data-numen='list-cascade'] b {
+  margin-right: auto;
+  margin-left: 4px;
+  font-weight: 650;
+}
+[data-numen='list-cascade'] button {
+  font-size: 11px;
+  min-width: 36px;
+  padding: 0 9px;
+  border-radius: 20px;
+  height: 29px;
+  color: #c5c6cb;
+}
+[data-numen='list-cascade'] button[aria-pressed='true'] {
+  color: var(--nu-ink);
+  background: var(--nu-accent);
+}
+[data-numen='list-cascade'] ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+[data-numen='list-cascade'] li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px;
+  height: 25px;
+  border-radius: 7px;
+  background: #10101480;
+  font-size: 12px;
+}
+[data-numen='list-cascade'] small {
+  margin-left: auto;
+  font-family: ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+[data-numen='list-cascade'] i {
+  width: 7px;
+  height: 7px;
+  background: var(--nu-on-dark);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nu-accent) 12%, transparent);
+}
+[data-numen='list-cascade'] li:nth-child(even) i {
+  background: #aaabb6;
+  box-shadow: none;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='list-cascade'],
+  [data-numen='list-cascade'] *,
+  [data-numen='list-cascade'] *::before,
+  [data-numen='list-cascade'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="list-cascade" data-lag="50" data-entry="350">
+  <div>
+    <b>Timeline</b>
+    <button type="button" aria-pressed="true">All</button>
+    <button type="button" aria-pressed="false">Motion</button>
+  </div>
+  <ul>
+    <li data-type="Motion">
+      <i aria-hidden="true"></i>
+      Pulse
+      <small>0:24</small>
+    </li>
+    <li data-type="Layout">
+      <i aria-hidden="true"></i>
+      Grid
+      <small>0:42</small>
+    </li>
+    <li data-type="Motion">
+      <i aria-hidden="true"></i>
+      Focal
+      <small>1:12</small>
+    </li>
+    <li data-type="Color">
+      <i aria-hidden="true"></i>
+      Studio
+      <small>1:52</small>
+    </li>
+    <li data-type="Motion">
+      <i aria-hidden="true"></i>
+      Orbit
+      <small>2:10</small>
+    </li>
+    <li data-type="Sound">
+      <i aria-hidden="true"></i>
+      Coda
+      <small>2:46</small>
+    </li>
+  </ul>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="list-cascade"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function cascade(root) {
+    const keys = Array.from(root.querySelectorAll('button')),
+      rows = Array.from(root.querySelectorAll('li'));
+    const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+    keys.forEach((key, i) =>
+      key.addEventListener('click', () => {
+        for (const k of keys) k.setAttribute('aria-pressed', String(k === key));
+        const duration = Number(root.dataset.entry);
+        let index = 0;
+        for (const row of rows) {
+          row.getAnimations().forEach((animation) => animation.cancel());
+          row.hidden = !!i && row.dataset.type !== key.textContent;
+          if (row.hidden) continue;
+          if (!quiet.matches)
+            row.animate(
+              [
+                {
+                  opacity: 0,
+                  transform: 'translate(' + (i ? 10 : -10) + 'px,5px) scale(.98)'
+                },
+                { opacity: 1, transform: 'none' }
+              ],
+              {
+                delay: index * Number(root.dataset.lag),
+                duration,
+                easing: 'cubic-bezier(.17,.8,.24,1)',
+                fill: 'backwards'
+              }
+            );
+          index++;
+        }
+        root.dispatchEvent(
+          new CustomEvent('numen:filter', {
+            bubbles: true,
+            detail: { filter: key.textContent, count: index }
+          })
+        );
+      })
+    );
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

@@ -44,7 +44,39 @@ const purpose = {
   'quick-presets': 'Tap, drag or use arrow keys to select a pack size',
   'direct-entry': 'Edit a selection, confirm a valid number or restore it',
   'stock-selector': 'Preview available units and commit the quantity on release',
-  'case-unit': 'Slide between pieces and cases without changing the order'
+  'case-unit': 'Slide between pieces and cases without changing the order',
+  'toggle-squash': 'A native switch with a stretching, spring-loaded thumb',
+  'hold-delete': 'Hold to fill an action or release early to drain it',
+  'magnetic-layers': 'A magnetic button whose label travels further than its surface',
+  'tab-glide': 'A segmented choice with a delayed trailing edge',
+  'skeleton-handoff': 'A report whose placeholders match its text and chart',
+  'button-progress': 'A button that narrows into a progress track',
+  'origin-menu': 'Open a context menu from either corner, with keyboard selection',
+  'search-rail': 'Make room for a search input within a navigation row',
+  'velocity-tilt': 'A range with a readout that leans at speed',
+  'liquid-heart': 'A filling heart with a reversible count',
+  'shared-card': 'Expand a cover and title into an inline detail view',
+  'elastic-inbox': 'A scrollable list with a damped pull handle',
+  'list-cascade': 'Filter rows and stagger their entrance in either direction',
+  'chapter-scrubber': 'Choose a chapter or scrub a timeline with magnetic stops',
+  'directional-tabs': 'Keyboard tabs with a sliding underline and persistent settings',
+  'toast-stack': 'Dismiss a stack of notices with swipes, buttons or arrows',
+  'accordion-reveal': 'Variable-height answers with staggered text',
+  'copy-check': 'Copy a visible command and rotate into a check on success',
+  'parallax-header': 'Collapse a landscape and keep its title during native scroll',
+  'undo-ring': 'Undo local removal with a deadline and countdown ring',
+  'icon-menu': 'Gather three lines at the center to form a close icon',
+  'icon-play': 'Split a play triangle into pause bars',
+  'icon-list': 'Turn an add icon into a check',
+  'icon-copy': 'Copy plain text and merge two sheets into a check',
+  'icon-download': 'Drop an arrow onto a tray and draw a check',
+  'icon-send': 'Launch a paper plane with a short trail',
+  'icon-pin': 'Straighten a pin on impact',
+  'icon-bookmark': 'Fill a saved bookmark with a brief burst',
+  'icon-delete': 'Open and drop a hinged bin lid',
+  'icon-refresh': 'Turn two arrows through a complete cycle',
+  'icon-mute': 'Mute a microphone with a diagonal stroke',
+  'icon-visibility': 'Close an eye and reveal the lashes'
 };
 const groups = {
   Movimento: 'Motion',
@@ -53,7 +85,10 @@ const groups = {
   Conferme: 'Feedback',
   Azioni: 'Actions',
   Controlli: 'Controls',
-  Quantità: 'Quantity inputs'
+  Quantità: 'Quantity inputs',
+  Selettori: 'Switches and ranges',
+  Interfacce: 'Interface blocks',
+  Icone: 'Icon buttons'
 };
 const folder = new URL('../skills/numen-components/', import.meta.url);
 
@@ -101,9 +136,11 @@ export function indexFor(items) {
   const lines = [
     '# Component catalog',
     '',
-    'Choose by task, then read the linked HTML file. All paths are relative to this document. The file stem is the UI Lab fragment ID. Each file is complete and works locally.',
+    'Choose by task, then read the linked HTML file. All paths are relative to this document. The file stem is the Numen Components fragment ID. Each file is complete and works locally.',
     '',
-    'All 42 controls support an optional `accent` in the link. Use six RGB hex digits without a leading hash. See [palette notes](integration.md) for contrast tokens. The table covers motion settings. Omit `--nu-` or `data-` from each property name in the URL and use bare integers. In the source, retain units on CSS lengths and times. Parenthesized units describe numeric values and are never appended in the code.',
+    'All ' +
+      items.length +
+      ' controls support an optional `accent` in the link. Use six RGB hex digits without a leading hash. See [palette notes](integration.md) for contrast tokens. The table covers motion settings. Omit `--nu-` or `data-` from each property name in the URL and use bare integers. In the source, retain units on CSS lengths and times. Parenthesized units describe numeric values and are never appended in the code.',
     '',
     'For example, `#press-down?depth=9&bounce=65&accent=9478ff` sets `--nu-depth: 9px;`, `--nu-bounce: 65;` and `--nu-accent: #9478ff;`.',
     ''

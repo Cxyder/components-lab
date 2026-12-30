@@ -1,4 +1,4 @@
-// The same limits drive the controls in UI Lab and the standalone examples.
+// The same limits drive the gallery controls and the standalone examples.
 // CSS receives lengths/times with units. JavaScript reads numeric data attributes.
 function knob(key, label, value, min, max, step, unit = '', attribute = false) {
   if (!/^[a-z]+$/.test(key) || value < min || value > max || (value - min) % step || (max - min) % step)
@@ -8,7 +8,84 @@ function knob(key, label, value, min, max, step, unit = '', attribute = false) {
 const duration = (key, label, value, min = 200, max = 1000) =>
   knob(key, label, value, min, max, 10, 'ms');
 
+// Duration in milliseconds for each compact SVG action.
+const iconTimings = {
+  menu: 460,
+  play: 380,
+  list: 360,
+  copy: 450,
+  download: 580,
+  send: 640,
+  pin: 480,
+  bookmark: 540,
+  delete: 860,
+  refresh: 760,
+  mute: 370,
+  visibility: 350
+};
 export const tuning = {
+  'toggle-squash': [
+    duration('tempo', 'Durata', 460, 210, 910),
+    knob('stretch', 'Elasticità', 34, 0, 50, 1, '%', true)
+  ],
+  'hold-delete': [
+    knob('dwell', 'Pressione', 1150, 600, 2400, 50, 'ms', true),
+    duration('drain', 'Rientro', 290, 100, 730)
+  ],
+  'magnetic-layers': [
+    knob('pull', 'Attrazione', 31, 5, 39, 1, 'px'),
+    duration('return', 'Ritorno', 490, 200, 950)
+  ],
+  'tab-glide': [
+    duration('glide', 'Scorrimento', 430, 220, 900),
+    duration('lag', 'Ritardo', 90, 0, 170)
+  ],
+  'skeleton-handoff': [
+    duration('dissolve', 'Dissolvenza', 450),
+    knob('delay', 'Attesa', 930, 350, 2400, 10, 'ms', true)
+  ],
+  'button-progress': [
+    duration('morph', 'Passaggio', 420),
+    knob('duration', 'Durata', 1320, 640, 2800, 20, 'ms', true)
+  ],
+  'origin-menu': [duration('pop', 'Apertura', 310, 150, 720)],
+  'search-rail': [duration('expand', 'Apertura', 450, 180, 820)],
+  'velocity-tilt': [
+    knob('tilt', 'Inclinazione', 16, 2, 24, 1, 'deg', true),
+    duration('return', 'Ritorno', 420)
+  ],
+  'liquid-heart': [duration('fill', 'Riempimento', 740, 300, 1400)],
+  'shared-card': [duration('morph', 'Espansione', 520, 270, 920)],
+  'elastic-inbox': [
+    knob('travel', 'Corsa', 74, 28, 92, 1, 'px', true),
+    duration('recoil', 'Ritorno', 540)
+  ],
+  'list-cascade': [
+    knob('lag', 'Tra le righe', 50, 10, 110, 5, 'ms', true),
+    knob('entry', 'Ingresso', 350, 160, 770, 10, 'ms', true)
+  ],
+  'chapter-scrubber': [
+    knob('snaprange', 'Soglia', 3, 0, 8, 1, 's', true),
+    duration('pulse', 'Impulso', 390)
+  ],
+  'directional-tabs': [duration('slide', 'Passaggio', 330, 160, 760)],
+  'toast-stack': [
+    knob('threshold', 'Distanza', 32, 15, 66, 1, '%', true),
+    duration('spring', 'Rientro', 410)
+  ],
+  'accordion-reveal': [duration('open', 'Apertura', 380, 180, 880)],
+  'copy-check': [duration('flip', 'Rotazione', 440)],
+  'parallax-header': [
+    knob('speed', 'Profondità', 32, 0, 80, 1, '%', true),
+    knob('blur', 'Sfocatura', 6, 0, 10, 1, 'px', true)
+  ],
+  'undo-ring': [knob('seconds', 'Scadenza', 5, 3, 15, 1, 's', true)],
+  ...Object.fromEntries(
+    Object.entries(iconTimings).map(([id, ms]) => [
+      'icon-' + id,
+      [duration('tempo', 'Durata', ms, 180, 1400)]
+    ])
+  ),
   'press-down': [
     knob('resistance', 'Resistenza', 42, 0, 100, 1, '%'),
     knob('depth', 'Corsa', 6, 2, 12, 1, 'px'),

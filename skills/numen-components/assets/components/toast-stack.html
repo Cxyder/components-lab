@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Toast Stack</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='toast-stack'] {
+  --nu-spring: 410ms;
+  --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='toast-stack'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='toast-stack'],
+[data-numen='toast-stack'] *,
+[data-numen='toast-stack'] *::after,
+[data-numen='toast-stack'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='toast-stack'] button,
+[data-numen='toast-stack'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='toast-stack'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='toast-stack'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='toast-stack'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='toast-stack'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='toast-stack'] [hidden] {
+  display: none !important;
+}
+[data-numen='toast-stack'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='toast-stack'] .nu-sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-numen='toast-stack'] {
+  width: min(270px, 100%);
+  height: 126px;
+  display: grid;
+  overflow: clip;
+  align-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+[data-numen='toast-stack'] .nu-deck {
+  position: absolute;
+  inset: 20px 10px auto;
+  height: 77px;
+}
+[data-numen='toast-stack'] .nu-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(152deg, #302f33, #1f1f22);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 1px #ffffff20,
+    0 4px 8px #0005;
+  padding: 10px 6px 10px 13px;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+  cursor: grab;
+  z-index: calc(4 - var(--level));
+  transform: translate(var(--nu-x, 0px), calc(12px * var(--level)))
+    scale(calc(1 - var(--level) * 0.077)) rotate(var(--nu-angle, 0deg));
+  transition:
+    transform var(--nu-spring) cubic-bezier(0.16, 1.25, 0.25, 1),
+    opacity 0.26s;
+  opacity: calc(1 - var(--level) * 0.2);
+}
+[data-numen='toast-stack'] .nu-item[data-drag] {
+  cursor: grabbing;
+  transition: none;
+}
+[data-numen='toast-stack'] .nu-item[data-out] {
+  transition:
+    transform 0.28s var(--nu-ease),
+    opacity 0.24s;
+  opacity: 0;
+}
+[data-numen='toast-stack'] small {
+  font-size: 11px;
+  line-height: 1.5;
+  display: block;
+  margin-top: 3px;
+  color: #b9b9be;
+  font-weight: 500;
+}
+[data-numen='toast-stack'] i {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  color: var(--nu-on-dark);
+  background: #161619;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  border-radius: 50%;
+  flex: none;
+}
+[data-numen='toast-stack'] i svg {
+  width: 16px;
+}
+[data-numen='toast-stack'] .nu-item button {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 38px;
+  border-radius: 8px;
+  color: #c5c6cb;
+  flex: none;
+  outline-offset: 1px;
+}
+[data-numen='toast-stack'] .nu-item button:hover {
+  background: #fff1;
+}
+[data-numen='toast-stack'] button svg {
+  width: 15px;
+}
+[data-numen='toast-stack'] .nu-restore {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 18px;
+  font-size: 13px;
+  border-radius: 32px;
+  box-shadow: inset 0 0 0 1px #ffffff38;
+}
+[data-numen='toast-stack'] .nu-restore svg {
+  transform: rotate(-180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='toast-stack'],
+  [data-numen='toast-stack'] *,
+  [data-numen='toast-stack'] *::before,
+  [data-numen='toast-stack'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="toast-stack" data-threshold="32">
+  <div class="nu-deck" aria-label="Notifications" role="group">
+    <div class="nu-item" style="--level: 0">
+      <i>
+        <svg
+          class="nu-icon nu-check"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4.5 12.5 9.5 17.5 20 6.5" />
+        </svg>
+      </i>
+      <span>
+        Changes saved
+        <small>Workspace · Now</small>
+      </span>
+      <button type="button" aria-label="Dismiss Changes saved">
+        <svg
+          class="nu-icon nu-close"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+    <div class="nu-item" style="--level: 1" inert>
+      <i>
+        <svg
+          class="nu-icon nu-sparkle"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 1C13.4 9 15 10.6 23 12c-8 1.4-9.6 3-11 11C10.6 15 9 13.4 1 12 9 10.6 10.6 9 12 1Z"
+          />
+        </svg>
+      </i>
+      <span>
+        Review approved
+        <small>Studio team · 1m</small>
+      </span>
+      <button type="button" aria-label="Dismiss Review approved">
+        <svg
+          class="nu-icon nu-close"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+    <div class="nu-item" style="--level: 2" inert>
+      <i>
+        <svg
+          class="nu-icon nu-mail"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 5h18v14H3ZM3 6l9 7 9-7" />
+        </svg>
+      </i>
+      <span>
+        New invitation
+        <small>Atelier · 2m</small>
+      </span>
+      <button type="button" aria-label="Dismiss New invitation">
+        <svg
+          class="nu-icon nu-close"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <button type="button" class="nu-restore" hidden>
+    <svg
+      class="nu-icon nu-arrow"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 12h17m-7-7 7 7-7 7" />
+    </svg>
+    Replay
+  </button>
+  <span class="nu-sr" role="status"></span>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="toast-stack"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function toast(root) {
+    const deck = root.querySelector('.nu-deck'),
+      cards = Array.from(deck.children),
+      reset = root.querySelector('.nu-restore'),
+      info = root.querySelector('[role=status]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0,
+      hold,
+      frame = 0;
+    const current = () => cards[index];
+    function advance(direction) {
+      const card = current();
+      if (!card) return;
+      const focused = card.contains(document.activeElement);
+      card.inert = true;
+      card.setAttribute('data-out', '');
+      card.style.setProperty('--nu-x', direction * 126 + '%');
+      card.style.setProperty('--nu-angle', direction * 11 + 'deg');
+      index++;
+      cards.slice(index).forEach((item, i) => {
+        item.inert = i !== 0;
+        item.style.setProperty('--level', i);
+      });
+      reset.hidden = index !== cards.length;
+      info.textContent = current()
+        ? current().querySelector('span').firstChild.textContent
+        : 'No more notifications';
+      if (focused && !root.inert)
+        (current()?.querySelector('button') || reset).focus({ preventScroll: true });
+      root.dispatchEvent(
+        new CustomEvent('numen:dismiss', {
+          bubbles: true,
+          detail: { index: index - 1, remaining: cards.length - index }
+        })
+      );
+    }
+    function release(e) {
+      if (!hold || (e.pointerId != null && e.pointerId !== hold.id)) return;
+      const card = hold.card;
+      window.removeEventListener('blur', release);
+      window.removeEventListener('keydown', escape, true);
+      card.removeAttribute('data-drag');
+      cancelAnimationFrame(frame);
+      frame = 0;
+      card.style.removeProperty('--nu-angle');
+      card.style.removeProperty('--nu-x');
+      const dx = e.clientX - hold.start;
+      const fast =
+        Math.abs(dx) > 12 && e.timeStamp - hold.time < 85 && Math.abs(hold.speed) > 0.52;
+      const far = Math.abs(dx) > (hold.width * Number(root.dataset.threshold)) / 100;
+      hold = null;
+      if (e.type === 'pointerup' && (far || fast)) advance(Math.sign(dx));
+    }
+    function escape(e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        release(e);
+      }
+    }
+    deck.addEventListener('pointerdown', (e) => {
+      if (
+        hold ||
+        !e.isPrimary ||
+        e.button !== 0 ||
+        !current()?.contains(e.target) ||
+        e.target.closest('button')
+      )
+        return;
+      const card = current();
+      hold = {
+        card,
+        id: e.pointerId,
+        start: e.clientX,
+        last: e.clientX,
+        speed: 0,
+        time: e.timeStamp,
+        width: card.getBoundingClientRect().width
+      };
+      if (e.isTrusted) card.setPointerCapture(e.pointerId);
+      window.addEventListener('blur', release);
+      window.addEventListener('keydown', escape, true);
+      card.setAttribute('data-drag', '');
+    });
+    deck.addEventListener(
+      'pointermove',
+      (e) => {
+        if (hold?.id !== e.pointerId) return;
+        hold.speed = (e.clientX - hold.last) / Math.max(1, e.timeStamp - hold.time);
+        hold.last = e.clientX;
+        hold.time = e.timeStamp;
+        if (!frame)
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            if (!hold) return;
+            const dx = hold.last - hold.start;
+            hold.card.style.setProperty('--nu-x', dx + 'px');
+            if (!reduce.matches)
+              hold.card.style.setProperty(
+                '--nu-angle',
+                Math.tanh(dx / hold.width) * 9 + 'deg'
+              );
+          });
+      },
+      { passive: true }
+    );
+    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
+      deck.addEventListener(event, release);
+    deck.addEventListener('click', (e) => {
+      if (!hold && current()?.contains(e.target) && e.target.closest('button')) advance(1);
+    });
+    deck.addEventListener('keydown', (e) => {
+      if (!hold && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        e.preventDefault();
+        advance(e.key === 'ArrowRight' ? 1 : -1);
+      }
+    });
+    reset.addEventListener('click', () => {
+      index = 0;
+      reset.hidden = true;
+      cards.forEach((card, i) => {
+        card.style.setProperty('--level', i);
+        card.inert = i !== 0;
+        card.removeAttribute('data-out');
+        card.style.removeProperty('--nu-x');
+        card.style.removeProperty('--nu-angle');
+      });
+      info.textContent = 'Three notifications';
+      if (!root.inert) current().querySelector('button').focus({ preventScroll: true });
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

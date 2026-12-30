@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Shared Element</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='shared-card'] {
+  --nu-morph: 520ms;
+  --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='shared-card'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='shared-card'],
+[data-numen='shared-card'] *,
+[data-numen='shared-card'] *::after,
+[data-numen='shared-card'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='shared-card'] button,
+[data-numen='shared-card'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='shared-card'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='shared-card'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='shared-card'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='shared-card'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='shared-card'] [hidden] {
+  display: none !important;
+}
+[data-numen='shared-card'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='shared-card'] {
+  display: block;
+  place-items: normal;
+  width: min(264px, 100%);
+  min-width: 0;
+  background: linear-gradient(153deg, #252529, #18181b 72%);
+  box-shadow:
+    inset 0 0 0 1px #ffffff16,
+    inset 0 1px #ffffff12,
+    0 8px 18px #0002;
+  border-radius: 17px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.014em;
+  text-align: left;
+  line-height: 1.35;
+  color: #f5f4ee;
+  padding: 14px;
+}
+[data-numen='shared-card'] button:focus-visible {
+  outline-offset: 1px;
+}
+[data-numen='shared-card'] small {
+  font-weight: 500;
+  display: block;
+  color: #b9b9be;
+  font-size: 11px;
+  line-height: 1.45;
+}
+[data-numen='shared-card'] {
+  height: 198px;
+  padding: 0;
+  overflow: hidden;
+}
+[data-numen='shared-card'] button {
+  position: absolute;
+  inset: 12px 12px auto;
+  height: 81px;
+  display: block;
+  text-align: left;
+  border-radius: 11px;
+  background: #ffffff08;
+  box-shadow: inset 0 0 0 1px #fff1;
+  transition:
+    top var(--nu-morph) var(--nu-ease),
+    height var(--nu-morph) var(--nu-ease),
+    opacity 0.24s,
+    transform 0.28s;
+}
+[data-numen='shared-card'] button + button {
+  top: 105px;
+}
+[data-numen='shared-card'] button[inert] {
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+}
+[data-numen='shared-card'] .nu-cover {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: block;
+  width: 65px;
+  height: 65px;
+  overflow: hidden;
+  border-radius: 8px;
+  transition:
+    width var(--nu-morph) var(--nu-ease),
+    height var(--nu-morph) var(--nu-ease);
+  color: var(--nu-accent);
+}
+[data-numen='shared-card'] .nu-cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+[data-numen='shared-card'] .nu-title {
+  position: absolute;
+  display: grid;
+  gap: 4px;
+  left: 86px;
+  top: 20px;
+  transition:
+    left var(--nu-morph) var(--nu-ease),
+    top var(--nu-morph) var(--nu-ease);
+  white-space: nowrap;
+}
+[data-numen='shared-card'] b {
+  font-size: 15px;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+}
+[data-numen='shared-card'] small {
+  text-transform: uppercase;
+  font:
+    550 9px ui-monospace,
+    monospace;
+  letter-spacing: 0.085em;
+}
+[data-numen='shared-card'] i {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  background: #101012aa;
+  top: 14px;
+  right: 14px;
+  border: 1px solid #fff4;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.65);
+  transition:
+    opacity 0.15s,
+    transform 0.25s;
+}
+[data-numen='shared-card'] i svg {
+  width: 15px;
+}
+[data-numen='shared-card'] .nu-detail {
+  position: absolute;
+  inset: auto auto 13px 15px;
+  font-size: 11px;
+  color: #c3c2c7;
+  opacity: 0;
+  transform: translateY(7px);
+  transition:
+    opacity 0.14s,
+    transform 0.18s;
+}
+[data-numen='shared-card'] [aria-expanded='true'] {
+  top: 12px;
+  height: 174px;
+  z-index: 1;
+}
+[data-numen='shared-card'] [aria-expanded='true'] .nu-cover {
+  width: calc(100% - 16px);
+  height: 84px;
+}
+[data-numen='shared-card'] [aria-expanded='true'] .nu-title {
+  top: 101px;
+  left: 15px;
+}
+[data-numen='shared-card'] [aria-expanded='true'] :is(i, .nu-detail) {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--nu-morph) * 0.48);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='shared-card'],
+  [data-numen='shared-card'] *,
+  [data-numen='shared-card'] *::before,
+  [data-numen='shared-card'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="shared-card">
+  <button type="button" aria-expanded="false">
+    <span class="nu-cover">
+      <svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="240" height="110" fill="currentColor" />
+        <circle cx="139" cy="49" r="51" fill="#ffe5c7" />
+        <path d="M0 20C96 29 120 106 240 26V110H0" fill="#71393e" />
+        <path d="M0 43C105 29 114 155 240 51V110H0" fill="#351d32" />
+        <path d="M0 54Q73 43 118 92T240 73V110H0" fill="#181821" />
+      </svg>
+    </span>
+    <span class="nu-title">
+      <small>Electronic</small>
+      <b>Solar Drift</b>
+    </span>
+    <span class="nu-detail">Nova · 04:32</span>
+    <i aria-hidden="true">
+      <svg
+        class="nu-icon nu-close"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </i>
+  </button>
+  <button type="button" aria-expanded="false">
+    <span class="nu-cover">
+      <svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="240" height="110" fill="#19242a" />
+        <circle cx="142" cy="51" r="92" fill="#3c635e" />
+        <circle cx="142" cy="51" r="52" fill="#92afa1" />
+        <circle cx="142" cy="51" r="30" fill="#173737" />
+        <circle cx="142" cy="51" r="7" fill="#e1dec9" />
+      </svg>
+    </span>
+    <span class="nu-title">
+      <small>Ambient</small>
+      <b>Quiet Orbit</b>
+    </span>
+    <span class="nu-detail">Aeon · 03:16</span>
+    <i aria-hidden="true">
+      <svg
+        class="nu-icon nu-close"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </i>
+  </button>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="shared-card"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function shared(root) {
+    const cards = Array.from(root.querySelectorAll('button'));
+    function show(card) {
+      const value = card.getAttribute('aria-expanded') !== 'true';
+      cards.forEach((b) => (b.inert = value && b !== card));
+      card.setAttribute('aria-expanded', String(value));
+      root.dispatchEvent(
+        new CustomEvent('numen:detail', {
+          bubbles: true,
+          detail: { index: cards.indexOf(card), open: value }
+        })
+      );
+    }
+    for (const b of cards) b.addEventListener('click', () => show(b));
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const opened = cards.find((b) => b.getAttribute('aria-expanded') === 'true');
+      if (opened) {
+        e.preventDefault();
+        show(opened);
+      }
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

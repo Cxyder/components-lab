@@ -1,8 +1,8 @@
 # Component catalog
 
-Choose by task, then read the linked HTML file. All paths are relative to this document. The file stem is the UI Lab fragment ID. Each file is complete and works locally.
+Choose by task, then read the linked HTML file. All paths are relative to this document. The file stem is the Numen Components fragment ID. Each file is complete and works locally.
 
-All 42 controls support an optional `accent` in the link. Use six RGB hex digits without a leading hash. See [palette notes](integration.md) for contrast tokens. The table covers motion settings. Omit `--nu-` or `data-` from each property name in the URL and use bare integers. In the source, retain units on CSS lengths and times. Parenthesized units describe numeric values and are never appended in the code.
+All 74 controls support an optional `accent` in the link. Use six RGB hex digits without a leading hash. See [palette notes](integration.md) for contrast tokens. The table covers motion settings. Omit `--nu-` or `data-` from each property name in the URL and use bare integers. In the source, retain units on CSS lengths and times. Parenthesized units describe numeric values and are never appended in the code.
 
 For example, `#press-down?depth=9&bounce=65&accent=9478ff` sets `--nu-depth: 9px;`, `--nu-bounce: 65;` and `--nu-accent: #9478ff;`.
 
@@ -16,6 +16,7 @@ For example, `#press-down?depth=9&bounce=65&accent=9478ff` sets `--nu-depth: 9px
 | [Magnetic](../assets/components/magnetic.html) | A featured CTA that follows a nearby pointer | `--nu-pull` 6–36px, default 24px<br>`--nu-return` 180–950ms, step 10, default 540ms |
 | [3D Tilt](../assets/components/tilt.html) | A dimensional preview with a shifting edge shadow | `--nu-angle` 4–30deg, default 18deg<br>`--nu-return` 180–950ms, step 10, default 520ms |
 | [Echo Ring](../assets/components/echo-ring.html) | Three fading rings for a repeatable pulse | `data-gap` (ms) 50–300, step 5, default 125<br>`data-duration` (ms) 480–1600, step 20, default 1040 |
+| [Magnetic Layers](../assets/components/magnetic-layers.html) | A magnetic button whose label travels further than its surface | `--nu-pull` 5–39px, default 31px<br>`--nu-return` 200–950ms, step 10, default 490ms |
 
 ## Surface
 
@@ -49,6 +50,8 @@ For example, `#press-down?depth=9&bounce=65&accent=9478ff` sets `--nu-depth: 9px
 | [Slide to Unlock](../assets/components/slide-to-unlock.html) | Drag to confirm with keyboard operation | — |
 | [Copied](../assets/components/copied.html) | Copy text to the clipboard with a retry state | — |
 | [Error Shake](../assets/components/error-shake.html) | Short damped motion accompanying a validation message | `--nu-shake` 2–12px, default 7px |
+| [Button to Progress](../assets/components/button-progress.html) | A button that narrows into a progress track | `--nu-morph` 200–1000ms, step 10, default 420ms<br>`data-duration` (ms) 640–2800, step 20, default 1320 |
+| [Copy to Check](../assets/components/copy-check.html) | Copy a visible command and rotate into a check on success | `--nu-flip` 200–1000ms, step 10, default 440ms |
 
 ## Actions
 
@@ -60,6 +63,8 @@ For example, `#press-down?depth=9&bounce=65&accent=9478ff` sets `--nu-depth: 9px
 | [Delete](../assets/components/delete.html) | Letters falling into a bin after deletion | — |
 | [Bell Ring](../assets/components/bell-ring.html) | Notification toggle with a swinging bell and badge | `--nu-swing` 380–1370ms, step 10, default 850ms |
 | [Confetti](../assets/components/confetti.html) | A brief celebration for a milestone | `data-pieces` 6–48, default 27<br>`data-height` (px) 24–76, default 65 |
+| [Hold to Delete](../assets/components/hold-delete.html) | Hold to fill an action or release early to drain it | `data-dwell` (ms) 600–2400, step 50, default 1150<br>`--nu-drain` 100–730ms, step 10, default 290ms |
+| [Liquid Heart](../assets/components/liquid-heart.html) | A filling heart with a reversible count | `--nu-fill` 300–1400ms, step 10, default 740ms |
 
 ## Controls
 
@@ -82,3 +87,45 @@ For example, `#press-down?depth=9&bounce=65&accent=9478ff` sets `--nu-depth: 9px
 | [Direct Entry](../assets/components/direct-entry.html) | Edit a selection, confirm a valid number or restore it | `--nu-unfold` 160–590ms, step 10, default 310ms |
 | [Stock Selector](../assets/components/stock-selector.html) | Preview available units and commit the quantity on release | `--nu-rise` 100–540ms, step 10, default 230ms |
 | [Case & Unit](../assets/components/case-unit.html) | Slide between pieces and cases without changing the order | `--nu-shift` 180–780ms, step 10, default 390ms |
+
+## Switches and ranges
+
+| Component | Use for | Adjustable values |
+| --- | --- | --- |
+| [Toggle Squash](../assets/components/toggle-squash.html) | A native switch with a stretching, spring-loaded thumb | `--nu-tempo` 210–910ms, step 10, default 460ms<br>`data-stretch` (%) 0–50, default 34 |
+| [Velocity Tilt](../assets/components/velocity-tilt.html) | A range with a readout that leans at speed | `data-tilt` (deg) 2–24, default 16<br>`--nu-return` 200–1000ms, step 10, default 420ms |
+| [Chapter Scrubber](../assets/components/chapter-scrubber.html) | Choose a chapter or scrub a timeline with magnetic stops | `data-snaprange` (s) 0–8, default 3<br>`--nu-pulse` 200–1000ms, step 10, default 390ms |
+
+## Interface blocks
+
+| Component | Use for | Adjustable values |
+| --- | --- | --- |
+| [Tab Pill Glide](../assets/components/tab-glide.html) | A segmented choice with a delayed trailing edge | `--nu-glide` 220–900ms, step 10, default 430ms<br>`--nu-lag` 0–170ms, step 10, default 90ms |
+| [Skeleton Handoff](../assets/components/skeleton-handoff.html) | A report whose placeholders match its text and chart | `--nu-dissolve` 200–1000ms, step 10, default 450ms<br>`data-delay` (ms) 350–2400, step 10, default 930 |
+| [Origin Menu](../assets/components/origin-menu.html) | Open a context menu from either corner, with keyboard selection | `--nu-pop` 150–720ms, step 10, default 310ms |
+| [Search Rail](../assets/components/search-rail.html) | Make room for a search input within a navigation row | `--nu-expand` 180–820ms, step 10, default 450ms |
+| [Shared Element](../assets/components/shared-card.html) | Expand a cover and title into an inline detail view | `--nu-morph` 270–920ms, step 10, default 520ms |
+| [Elastic Inbox](../assets/components/elastic-inbox.html) | A scrollable list with a damped pull handle | `data-travel` (px) 28–92, default 74<br>`--nu-recoil` 200–1000ms, step 10, default 540ms |
+| [List Cascade](../assets/components/list-cascade.html) | Filter rows and stagger their entrance in either direction | `data-lag` (ms) 10–110, step 5, default 50<br>`data-entry` (ms) 160–770, step 10, default 350 |
+| [Directional Tabs](../assets/components/directional-tabs.html) | Keyboard tabs with a sliding underline and persistent settings | `--nu-slide` 160–760ms, step 10, default 330ms |
+| [Toast Stack](../assets/components/toast-stack.html) | Dismiss a stack of notices with swipes, buttons or arrows | `data-threshold` (%) 15–66, default 32<br>`--nu-spring` 200–1000ms, step 10, default 410ms |
+| [Accordion Reveal](../assets/components/accordion-reveal.html) | Variable-height answers with staggered text | `--nu-open` 180–880ms, step 10, default 380ms |
+| [Parallax Header](../assets/components/parallax-header.html) | Collapse a landscape and keep its title during native scroll | `data-speed` (%) 0–80, default 32<br>`data-blur` (px) 0–10, default 6 |
+| [Undo Countdown](../assets/components/undo-ring.html) | Undo local removal with a deadline and countdown ring | `data-seconds` (s) 3–15, default 5 |
+
+## Icon buttons
+
+| Component | Use for | Adjustable values |
+| --- | --- | --- |
+| [Menu to Close](../assets/components/icon-menu.html) | Gather three lines at the center to form a close icon | `--nu-tempo` 180–1400ms, step 10, default 460ms |
+| [Play to Pause](../assets/components/icon-play.html) | Split a play triangle into pause bars | `--nu-tempo` 180–1400ms, step 10, default 380ms |
+| [Add to List](../assets/components/icon-list.html) | Turn an add icon into a check | `--nu-tempo` 180–1400ms, step 10, default 360ms |
+| [Copy Icon](../assets/components/icon-copy.html) | Copy plain text and merge two sheets into a check | `--nu-tempo` 180–1400ms, step 10, default 450ms |
+| [Download Icon](../assets/components/icon-download.html) | Drop an arrow onto a tray and draw a check | `--nu-tempo` 180–1400ms, step 10, default 580ms |
+| [Send Icon](../assets/components/icon-send.html) | Launch a paper plane with a short trail | `--nu-tempo` 180–1400ms, step 10, default 640ms |
+| [Pin](../assets/components/icon-pin.html) | Straighten a pin on impact | `--nu-tempo` 180–1400ms, step 10, default 480ms |
+| [Bookmark](../assets/components/icon-bookmark.html) | Fill a saved bookmark with a brief burst | `--nu-tempo` 180–1400ms, step 10, default 540ms |
+| [Delete Icon](../assets/components/icon-delete.html) | Open and drop a hinged bin lid | `--nu-tempo` 180–1400ms, step 10, default 860ms |
+| [Refresh](../assets/components/icon-refresh.html) | Turn two arrows through a complete cycle | `--nu-tempo` 180–1400ms, step 10, default 760ms |
+| [Mute](../assets/components/icon-mute.html) | Mute a microphone with a diagonal stroke | `--nu-tempo` 180–1400ms, step 10, default 370ms |
+| [Show to Hide](../assets/components/icon-visibility.html) | Close an eye and reveal the lashes | `--nu-tempo` 180–1400ms, step 10, default 350ms |

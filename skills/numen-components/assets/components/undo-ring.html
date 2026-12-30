@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Undo Countdown</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='undo-ring'] {
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='undo-ring'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='undo-ring'],
+[data-numen='undo-ring'] *,
+[data-numen='undo-ring'] *::after,
+[data-numen='undo-ring'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='undo-ring'] button,
+[data-numen='undo-ring'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='undo-ring'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='undo-ring'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='undo-ring'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='undo-ring'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='undo-ring'] [hidden] {
+  display: none !important;
+}
+[data-numen='undo-ring'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='undo-ring'] {
+  display: block;
+  place-items: normal;
+  width: min(264px, 100%);
+  min-width: 0;
+  background: linear-gradient(153deg, #252529, #18181b 72%);
+  box-shadow:
+    inset 0 0 0 1px #ffffff16,
+    inset 0 1px #ffffff12,
+    0 8px 18px #0002;
+  border-radius: 17px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.014em;
+  text-align: left;
+  line-height: 1.35;
+  color: #f5f4ee;
+  padding: 14px;
+}
+[data-numen='undo-ring'] button:focus-visible {
+  outline-offset: 1px;
+}
+[data-numen='undo-ring'] small {
+  font-weight: 500;
+  display: block;
+  color: #b9b9be;
+  font-size: 11px;
+  line-height: 1.45;
+}
+[data-numen='undo-ring'] .nu-sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-numen='undo-ring'] {
+  height: 192px;
+  padding: 8px 11px;
+}
+[data-numen='undo-ring'] .nu-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 0 6px;
+  height: 31px;
+}
+[data-numen='undo-ring'] ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-numen='undo-ring'] li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: #1212149c;
+  padding: 0 4px 0 9px;
+  border-radius: 8px;
+  height: 40px;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+[data-numen='undo-ring'] li span {
+  color: var(--nu-on-dark);
+  font:
+    500 10px/1 ui-monospace,
+    monospace;
+}
+[data-numen='undo-ring'] :is(.nu-title, li) button {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  width: 33px;
+  height: 30px;
+  border-radius: 7px;
+  color: #c5c6cb;
+}
+[data-numen='undo-ring'] button:hover {
+  color: var(--nu-on-dark);
+}
+[data-numen='undo-ring'] button svg {
+  grid-area: 1/1;
+  width: 15px;
+  height: 15px;
+}
+[data-numen='undo-ring'] .nu-bar {
+  position: absolute;
+  inset: auto 10px 9px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 7px;
+  background: #101012;
+  border-radius: 11px;
+  font-size: 12px;
+  animation: nu-undo-ring-enter 0.3s var(--nu-ease);
+}
+@keyframes nu-undo-ring-enter {
+  from {
+    transform: translateY(7px);
+    opacity: 0;
+  }
+}
+[data-numen='undo-ring'] .nu-bar span {
+  display: grid;
+  place-items: center;
+}
+[data-numen='undo-ring'] .nu-bar :is(b, svg) {
+  grid-area: 1/1;
+}
+[data-numen='undo-ring'] .nu-bar svg {
+  transform: rotate(-90deg);
+}
+[data-numen='undo-ring'] circle:first-child {
+  color: #39393d;
+}
+[data-numen='undo-ring'] circle + circle {
+  color: var(--nu-on-dark);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+[data-numen='undo-ring'] .nu-bar button {
+  margin-left: auto;
+  background: var(--nu-accent);
+  color: var(--nu-ink);
+  padding: 0 12px;
+  height: 34px;
+  border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='undo-ring'],
+  [data-numen='undo-ring'] *,
+  [data-numen='undo-ring'] *::before,
+  [data-numen='undo-ring'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="undo-ring" data-seconds="5">
+  <div class="nu-title">
+    Recent files
+    <button type="button" aria-label="Restore example files" hidden>
+      <svg
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.85"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4 10a8 8 0 1 1 1.6 7m-2-12v6h6" />
+      </svg>
+    </button>
+  </div>
+  <ul>
+    <li>
+      <span>PDF</span>
+      Session.pdf
+      <button type="button" aria-label="Remove Session.pdf">
+        <svg
+          class="nu-icon nu-bin"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 7h14l-1.2 13.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9ZM10 10.5l.4 6.7m3.6-6.7-.4 6.7"
+          /></svg
+        ><svg
+          class="nu-icon nu-lid"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 5h18M9 5V2h6v3" />
+        </svg>
+      </button>
+    </li>
+    <li>
+      <span>FIG</span>
+      Guidelines.fig
+      <button type="button" aria-label="Remove Guidelines.fig">
+        <svg
+          class="nu-icon nu-bin"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 7h14l-1.2 13.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9ZM10 10.5l.4 6.7m3.6-6.7-.4 6.7"
+          /></svg
+        ><svg
+          class="nu-icon nu-lid"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 5h18M9 5V2h6v3" />
+        </svg>
+      </button>
+    </li>
+    <li>
+      <span>SVG</span>
+      Cover.svg
+      <button type="button" aria-label="Remove Cover.svg">
+        <svg
+          class="nu-icon nu-bin"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 7h14l-1.2 13.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9ZM10 10.5l.4 6.7m3.6-6.7-.4 6.7"
+          /></svg
+        ><svg
+          class="nu-icon nu-lid"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 5h18M9 5V2h6v3" />
+        </svg>
+      </button>
+    </li>
+  </ul>
+  <div class="nu-bar" hidden>
+    <span aria-hidden="true">
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 32 32"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <circle cx="16" cy="16" r="13" />
+        <circle cx="16" cy="16" r="13" pathLength="1" />
+      </svg>
+      <b></b>
+    </span>
+    File removed
+    <button type="button">Undo</button>
+  </div>
+  <span class="nu-sr" role="status"></span>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="undo-ring"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function undo(root) {
+    const files = Array.from(root.querySelectorAll('li')),
+      notice = root.querySelector('[role=status]'),
+      bar = root.querySelector('.nu-bar');
+    const reset = root.querySelector('.nu-title button'),
+      restore = bar.querySelector('button'),
+      digit = bar.querySelector('b'),
+      arc = bar.querySelector('circle+circle');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let pending, alarm;
+    function close(back) {
+      if (!pending) return;
+      const { row, expires, ring } = pending;
+      const undo = back && performance.now() < expires;
+      const focus = bar.contains(document.activeElement);
+      pending = null;
+      clearTimeout(alarm);
+      ring?.cancel();
+      row.hidden = !undo;
+      bar.hidden = true;
+      reset.hidden = files.every((file) => !file.hidden);
+      notice.textContent = undo ? 'File restored' : 'Undo expired';
+      if (undo && !reduced.matches)
+        row.animate(
+          [
+            { opacity: 0, transform: 'translateY(-5px)' },
+            { opacity: 1, transform: 'none' }
+          ],
+          { duration: 280, easing: 'ease-out' }
+        );
+      if (focus && !root.inert)
+        (undo ? row.querySelector('button') : reset).focus({ preventScroll: true });
+    }
+    function update() {
+      if (!pending) return;
+      const remaining = pending.expires - performance.now();
+      if (remaining <= 0) return close(false);
+      const second = Math.ceil(remaining / 1000);
+      digit.textContent = second;
+      if (!pending.ring) arc.style.strokeDashoffset = 1 - remaining / pending.duration;
+      alarm = setTimeout(update, Math.max(1, remaining - (second - 1) * 1000 + 1));
+    }
+    files.forEach((row) =>
+      row.querySelector('button').addEventListener('click', (e) => {
+        if (row.hidden) return;
+        close(false);
+        const duration = Number(root.dataset.seconds) * 1000;
+        const focus = document.activeElement === e.currentTarget;
+        row.hidden = true;
+        bar.hidden = false;
+        const expires = performance.now() + duration;
+        const ring = reduced.matches
+          ? null
+          : arc.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: 1 }], {
+              duration,
+              fill: 'forwards'
+            });
+        pending = { row, expires, ring, duration };
+        notice.textContent =
+          'File removed. Undo available for ' + duration / 1000 + ' seconds.';
+        if (focus && !root.inert) restore.focus({ preventScroll: true });
+        update();
+      })
+    );
+    restore.addEventListener('click', () => close(true));
+    reset.addEventListener('click', () => {
+      close(false);
+      for (const file of files) file.hidden = false;
+      reset.hidden = true;
+      notice.textContent = 'Example files restored';
+      if (!root.inert) files[0].querySelector('button').focus({ preventScroll: true });
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

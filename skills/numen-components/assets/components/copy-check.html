@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Copy to Check</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='copy-check'] {
+  --nu-flip: 440ms;
+  --nu-accent: #ff6037;
+  --nu-ink: #141414;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='copy-check'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='copy-check'],
+[data-numen='copy-check'] *,
+[data-numen='copy-check'] *::after,
+[data-numen='copy-check'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='copy-check'] button,
+[data-numen='copy-check'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='copy-check'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='copy-check'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='copy-check'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='copy-check'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='copy-check'] [hidden] {
+  display: none !important;
+}
+[data-numen='copy-check'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='copy-check'] .nu-sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-numen='copy-check'] {
+  width: min(264px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(145deg, #272729, #171719);
+  box-shadow: inset 0 0 0 1px #ffffff1f;
+  border-radius: 14px;
+  padding: 8px 8px 8px 14px;
+  gap: 6px;
+  min-width: 0;
+}
+[data-numen='copy-check'] code {
+  font:
+    500 clamp(11px, 3.8vw, 13px)/1.3 ui-monospace,
+    monospace;
+  white-space: nowrap;
+  user-select: all;
+}
+[data-numen='copy-check'] code:before {
+  content: '$ ';
+  color: var(--nu-on-dark);
+}
+[data-numen='copy-check'] button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 42px;
+  border-radius: 10px;
+  perspective: 220px;
+}
+[data-numen='copy-check'] button span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  backface-visibility: hidden;
+  border-radius: inherit;
+  background: #39393c;
+  color: #fafaf6;
+  font-size: 12px;
+  transition: transform var(--nu-flip) cubic-bezier(0.19, 0.84, 0.18, 1.05);
+}
+[data-numen='copy-check'] button svg {
+  width: 16px;
+  height: 16px;
+}
+[data-numen='copy-check'] button span + span {
+  transform: rotateX(-180deg);
+  background: var(--nu-accent);
+  color: var(--nu-ink);
+}
+[data-numen='copy-check'][data-copied] button span:first-child {
+  transform: rotateX(180deg);
+}
+[data-numen='copy-check'][data-copied] button span + span {
+  transform: none;
+}
+[data-numen='copy-check'][data-error] [role='status'] {
+  width: 100%;
+  height: auto;
+  clip-path: none;
+  top: calc(100% + 6px);
+  left: 0;
+  text-align: center;
+  color: var(--nu-on-dark);
+  font-size: 11px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='copy-check'],
+  [data-numen='copy-check'] *,
+  [data-numen='copy-check'] *::before,
+  [data-numen='copy-check'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="copy-check">
+  <code>npm run build</code>
+  <button type="button" aria-label="Copy command">
+    <span>
+      <svg
+        class="nu-icon nu-copy"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M9 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM16 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2"
+        />
+      </svg>
+      Copy
+    </span>
+    <span>
+      <svg
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.85"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path class="nu-tick" d="M5.2 12.5 9.5 17 19.3 6.9" pathLength="1" />
+      </svg>
+      Copied
+    </span>
+  </button>
+  <span class="nu-sr" role="status"></span>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="copy-check"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function copy(root) {
+    const key = root.querySelector('button'),
+      label = root.querySelector('[role=status]'),
+      code = root.querySelector('code');
+    let timer;
+    key.addEventListener('click', async () => {
+      if (root.inert || key.hasAttribute('aria-busy')) return;
+      clearTimeout(timer);
+      key.setAttribute('aria-busy', 'true');
+      delete root.dataset.error;
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        root.setAttribute('data-copied', '');
+        label.textContent = 'Command copied';
+      } catch {
+        delete root.dataset.copied;
+        root.setAttribute('data-error', '');
+        label.textContent = 'Select the command to copy';
+      } finally {
+        key.removeAttribute('aria-busy');
+        timer = setTimeout(() => {
+          label.textContent = '';
+          delete root.dataset.copied;
+          delete root.dataset.error;
+        }, 1750);
+      }
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

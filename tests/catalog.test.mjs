@@ -5,14 +5,19 @@ import { components } from '../src/index.mjs';
 import { build } from '../scripts/build.mjs';
 import { paletteFor } from '../src/palette.mjs';
 
-test('The catalogue has 36 buttons, six selectors and unique stable identifiers', () => {
-  assert.equal(components.filter((c) => c.kind === 'button').length, 36);
-  assert.equal(components.filter((c) => c.kind === 'input').length, 6);
-  assert.equal(new Set(components.map((c) => c.id)).size, 42);
+test('The catalogue has 74 controls with unique, stable identifiers', () => {
+  for (const [kind, total] of Object.entries({ button: 41, input: 9, panel: 12, icon: 12 })) {
+    assert.equal(components.filter((c) => c.kind === kind).length, total, kind);
+  }
+  assert.equal(components.filter((c) => c.series === 'motion').length, 32);
+  assert.equal(new Set(components.map((c) => c.id)).size, 74);
+  assert.equal(components[41].id, 'case-unit');
+  assert.equal(components.filter((c) => c.parameters).length, 60);
+  assert.equal(components.flatMap((c) => c.parameters || []).length, 83);
   for (const item of components) {
     assert.ok(item.name && item.tip && item.group);
     assert.equal(item.accent, '#ff6037');
-    if (item.kind === 'input') assert.ok(item.parameters?.length, item.id);
+    if (item.kind === 'input' || item.series === 'motion') assert.ok(item.parameters?.length, item.id);
     // The global focus ring alone is not a custom secondary treatment.
     const styled = (item.css + item.mount).replace(/[^{}]*:focus-visible\s*\{[^{}]*\}/g, '');
     assert.match(styled, /var\(--nu-(?:accent|on-dark|on-light)\)/, item.id);
