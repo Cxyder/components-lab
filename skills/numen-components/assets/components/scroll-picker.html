@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Scroll Picker</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='scroll-picker'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='scroll-picker'],
+[data-numen='scroll-picker'] *,
+[data-numen='scroll-picker'] *::after,
+[data-numen='scroll-picker'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='scroll-picker'] button,
+[data-numen='scroll-picker'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='scroll-picker'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='scroll-picker'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='scroll-picker'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='scroll-picker'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='scroll-picker'] [hidden] {
+  display: none !important;
+}
+[data-numen='scroll-picker'] {
+  display: inline-grid;
+  width: min(240px, 100%);
+  color: var(--nu-light);
+  gap: 10px;
+  font-weight: 550;
+}
+[data-numen='scroll-picker'] .nu-track {
+  background: #0b0b0d;
+  box-shadow: inset 0 0 0 1px #505052;
+  border-radius: 16px;
+  position: relative;
+}
+[data-numen='scroll-picker'] small {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #b5b4b1;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+[data-numen='scroll-picker'] .nu-cap {
+  color: #c6c5c2;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+[data-numen='scroll-picker'] .nu-face {
+  background: linear-gradient(180deg, #f9f8f6, #cbcacb);
+  color: #171719;
+  box-shadow:
+    0 2px 6px #0005,
+    inset 0 1px 0 #fff8;
+}
+[data-numen='scroll-picker'] .nu-track {
+  width: 158px;
+  max-width: 100%;
+  height: 100px;
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-x pinch-zoom;
+  user-select: none;
+}
+[data-numen='scroll-picker'] .nu-track:active {
+  cursor: grabbing;
+}
+[data-numen='scroll-picker'] .nu-track:before {
+  content: '';
+  position: absolute;
+  inset: 33px 6px;
+  background: #353538;
+  box-shadow: inset 0 0 0 1px #ffffff09;
+  border-radius: 8px;
+}
+[data-numen='scroll-picker'] .nu-track div {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(transparent, #0006 14%, #000 38% 62%, #0006 86%, transparent);
+  pointer-events: none;
+}
+[data-numen='scroll-picker'] i {
+  position: absolute;
+  top: calc(50% - 17px);
+  left: 0;
+  right: 0;
+  font: inherit;
+  font-style: normal;
+  text-align: center;
+  line-height: 34px;
+  font-size: 24px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='scroll-picker'],
+  [data-numen='scroll-picker'] *,
+  [data-numen='scroll-picker'] *::before,
+  [data-numen='scroll-picker'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="scroll-picker" data-inertia="235">
+  <span class="nu-cap">Quantity</span>
+  <div
+    class="nu-track"
+    role="spinbutton"
+    aria-label="Quantity"
+    aria-valuenow="2"
+    aria-valuemin="1"
+    aria-valuemax="20"
+    tabindex="0"
+  >
+    <div aria-hidden="true"></div>
+  </div>
+  <small>Swipe to select</small>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="scroll-picker"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function picker(root) {
+    const dial = root.querySelector('[role=spinbutton]'),
+      band = dial.querySelector('div');
+    const min = Number(dial.getAttribute('aria-valuemin')),
+      max = Number(dial.getAttribute('aria-valuemax'));
+    let current = Number(dial.getAttribute('aria-valuenow')),
+      goal = current,
+      active,
+      frame = 0,
+      wheel = 0,
+      lastWheel = 0;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const clamp = (x) => Math.min(max, Math.max(min, x));
+    const digits = Array.from({ length: 5 }, () =>
+      band.appendChild(document.createElement('i'))
+    );
+    function draw() {
+      frame = 0;
+      const nearest = Math.round(current);
+      digits.forEach((element, i) => {
+        const number = nearest - 2 + i,
+          offset = number - current;
+        const glyph = number >= min && number <= max ? String(number) : '';
+        if (element.textContent !== glyph) element.textContent = glyph;
+        element.style.transform =
+          'translateY(' +
+          offset * 32 +
+          'px) scale(' +
+          (1 - Math.min(0.25, Math.abs(offset) * 0.16)) +
+          ')';
+      });
+    }
+    function settle(next) {
+      cancelAnimationFrame(frame);
+      goal = clamp(Math.round(next));
+      const start = current,
+        begin = performance.now();
+      const length =
+        reduced.matches || start === goal
+          ? 0
+          : Math.min(530, 208 + Math.abs(goal - start) * 50);
+      function tick(now) {
+        if (!root.isConnected) return;
+        const t = length ? Math.min(1, Math.max(0, (now - begin) / length)) : 1;
+        current = start + (goal - start) * (1 - Math.pow(1 - t, 3.8));
+        draw();
+        if (t < 1) {
+          frame = requestAnimationFrame(tick);
+          return;
+        }
+        if (Number(dial.getAttribute('aria-valuenow')) !== goal) {
+          dial.setAttribute('aria-valuenow', String(goal));
+          root.dispatchEvent(
+            new CustomEvent('numen:change', { bubbles: true, detail: { value: goal } })
+          );
+        }
+      }
+      tick(begin);
+    }
+    dial.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      wheel = 0;
+      const bounds = dial.getBoundingClientRect();
+      active = {
+        center: bounds.top + bounds.height / 2,
+        stride: Math.max(bounds.height * 0.32, 1),
+        id: e.pointerId,
+        origin: current,
+        y: e.clientY,
+        last: e.clientY,
+        when: e.timeStamp,
+        speed: 0
+      };
+      if (e.isTrusted) dial.setPointerCapture(e.pointerId);
+    });
+    dial.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== active?.id) return;
+      const dt = Math.max(1, e.timeStamp - active.when);
+      const speed = ((active.last - e.clientY) * (32 / active.stride)) / dt;
+      // A time-based filter smooths high-frequency input without frame-rate bias.
+      active.speed += (speed - active.speed) * (1 - Math.exp(-dt / 21));
+      active.last = e.clientY;
+      active.when = e.timeStamp;
+      current = clamp(active.origin + (active.y - e.clientY) / active.stride);
+      if (!frame) frame = requestAnimationFrame(draw);
+    });
+    dial.addEventListener('pointerup', (e) => {
+      if (e.pointerId !== active?.id) return;
+      const tap = Math.abs(e.clientY - active.y) < 4;
+      const speed = e.timeStamp - active.when < 90 ? active.speed : 0;
+      const delta = tap
+        ? Math.round((e.clientY - active.center) / active.stride)
+        : reduced.matches
+          ? 0
+          : Math.min(3, Math.max(-3, (speed * Number(root.dataset.inertia)) / 100));
+      active = null;
+      settle(current + delta);
+    });
+    function cancel(e) {
+      if (active?.id !== e.pointerId) return;
+      active = null;
+      settle(Number(dial.getAttribute('aria-valuenow')));
+    }
+    dial.addEventListener('lostpointercapture', cancel);
+    dial.addEventListener('pointercancel', cancel);
+    dial.addEventListener(
+      'wheel',
+      (e) => {
+        if (e.ctrlKey || active || !e.deltaY) return;
+        const step = Math.sign(e.deltaY);
+        if (clamp(goal + step) === goal) return;
+        e.preventDefault();
+        if (e.timeStamp - lastWheel > 150 || Math.sign(wheel) !== step) wheel = 0;
+        lastWheel = e.timeStamp;
+        wheel += e.deltaY * (e.deltaMode ? 32 : 1);
+        if (Math.abs(wheel) < 24) return;
+        settle(goal + step);
+        wheel = 0;
+      },
+      { passive: false }
+    );
+    dial.addEventListener('keydown', (e) => {
+      const values = {
+        ArrowUp: goal + 1,
+        ArrowDown: goal - 1,
+        PageUp: goal + 5,
+        PageDown: goal - 5,
+        Home: min,
+        End: max
+      };
+      if (!active && Object.hasOwn(values, e.key)) {
+        e.preventDefault();
+        settle(values[e.key]);
+      }
+    });
+    draw();
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

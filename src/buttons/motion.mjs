@@ -7,19 +7,27 @@ export default [
     id: 'press-down',
     name: 'Press Down',
     tip: 'Premi e rilascia. Il pulsante affonda fino alla base, poi torna in posizione.',
-    markup: button('Press'),
+    markup: button('<span>Press</span>'),
     css: [
-      '& {padding-bottom:7px;}',
-      '& .nu-key {background:linear-gradient(180deg,#fff,var(--nu-light));box-shadow:0 7px 0 var(--nu-accent),0 10px 20px #0005;transition:transform .28s cubic-bezier(.15,1.52,.46,1),box-shadow .25s;}',
-      '& .nu-key:active, &[data-down] .nu-key {scale:1;transform:translateY(6px);box-shadow:0 1px var(--nu-accent),0 3px 4px #0003;transition-duration:.085s;}'
+      '& .nu-key{padding:0;min-height:calc(49px + var(--nu-depth));box-shadow:0 10px 24px #0004;background:transparent;}',
+      '& .nu-key:before, & span{position:absolute;inset:0 0 calc(var(--nu-depth) + 1px);border-radius:inherit;}',
+      '& .nu-key:before{content:"";transform:translateY(calc(var(--nu-depth) + 1px));background:var(--nu-accent);}',
+      '& span{display:grid;place-items:center;background:linear-gradient(180deg,#fff,var(--nu-light));box-shadow:inset 0 1px #fff,0 3px 4px #0002;transition:transform calc(250ms + var(--nu-bounce)*3ms) cubic-bezier(.16,calc(1 + var(--nu-bounce)*.01),.32,1);}',
+      '& .nu-key:active{scale:1;}',
+      '& .nu-key:active span,&[data-down] span{transform:translateY(var(--nu-depth));transition:transform calc(42ms + var(--nu-resistance)*1ms) cubic-bezier(.4,0,.7,1);}'
     ].join('\n'),
     init: function press(root) {
       const key = root.querySelector('button');
-      let timer;
-      key.addEventListener('click', () => {
+      let timer,
+        started = 0;
+      key.addEventListener('pointerdown', (e) => {
+        if (e.isPrimary && e.button === 0) started = performance.now();
+      });
+      key.addEventListener('click', (event) => {
+        const elapsed = event.detail ? performance.now() - started : 0;
         root.setAttribute('data-down', '');
         clearTimeout(timer);
-        timer = setTimeout(() => root.removeAttribute('data-down'), 110);
+        timer = setTimeout(() => root.removeAttribute('data-down'), Math.max(0, 142 - elapsed));
       });
     }
   }),
@@ -28,26 +36,53 @@ export default [
     name: 'Ripple',
     theme: 'line',
     tip: 'Tocca un punto del pulsante. L’onda si espande esattamente da lì.',
-    markup: button('<span>Tap</span>'),
+    markup: button('<i aria-hidden="true"></i><span>Tap</span>'),
     css: [
-      '& .nu-key{overflow:hidden;transition:color .2s;}',
-      '& .nu-key::before{content:"";position:absolute;inset:0;background:var(--nu-accent);clip-path:circle(0% at var(--x,50%) var(--y,50%));z-index:-1;}',
-      '&[data-wave] .nu-key:before {animation:NU_wave 930ms var(--nu-ease) both;}',
-      '&[data-wave] .nu-key{animation:NU_ink 930ms both;}',
-      '@keyframes NU_wave{0%{clip-path:circle(0% at var(--x) var(--y));}48%,70%{clip-path:circle(145% at var(--x) var(--y));}100%{clip-path:circle(0% at var(--x) var(--y));}}',
-      '@keyframes NU_ink{18%,70%{color:var(--nu-dark);}}'
+      '& .nu-key{overflow:hidden;}',
+      '& i{position:absolute;left:50%;top:50%;width:228%;aspect-ratio:1;border-radius:50%;background:var(--nu-accent);box-shadow:inset 0 0 0 3px #ffffff38;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;}',
+      '& span{position:relative;}'
     ].join('\n'),
     init: function ripple(root) {
-      const key = root.querySelector('button');
+      const key = root.querySelector('button'),
+        wave = key.querySelector('i'),
+        label = key.querySelector('span');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let fill, ink;
       key.addEventListener('click', (e) => {
-        const box = key.getBoundingClientRect();
-        const x = e.detail ? e.clientX - box.left : box.width / 2;
-        const y = e.detail ? e.clientY - box.top : box.height / 2;
-        root.style.setProperty('--x', x + 'px');
-        root.style.setProperty('--y', y + 'px');
-        root.removeAttribute('data-wave');
-        void key.offsetWidth;
-        root.setAttribute('data-wave', '');
+        const box = e.detail ? key.getBoundingClientRect() : null;
+        // Percentages also work inside a scaled demo or a zoomed container.
+        const position = (p, start, size) => Math.max(0, Math.min(1, (p - start) / size)) * 100 + '%';
+        wave.style.left = box?.width ? position(e.clientX, box.left, box.width) : '50%';
+        wave.style.top = box?.height ? position(e.clientY, box.top, box.height) : '50%';
+        fill?.cancel();
+        ink?.cancel();
+        const timing = {
+          duration: reduced.matches ? 290 : Number(root.dataset.duration),
+          easing: 'linear'
+        };
+        const full = 'translate(-50%,-50%) scale(1)';
+        fill = wave.animate(
+          [
+            {
+              transform: reduced.matches ? full : 'translate(-50%,-50%) scale(.02)',
+              opacity: 1,
+              easing: 'cubic-bezier(.18,.67,.29,1)'
+            },
+            { transform: full, opacity: 1, offset: 0.49 },
+            { transform: full, opacity: 1, offset: 0.65 },
+            { transform: full, opacity: 0 }
+          ],
+          timing
+        );
+        ink = label.animate(
+          [
+            { color: 'var(--nu-light)' },
+            { color: 'var(--nu-dark)', offset: 0.16 },
+            { color: 'var(--nu-dark)', offset: 0.7 },
+            { color: 'var(--nu-light)' }
+          ],
+          timing
+        );
       });
     }
   }),
@@ -56,17 +91,32 @@ export default [
     name: 'Jelly',
     tip: 'Premi per comprimere il pulsante. Il rimbalzo conserva il volume.',
     markup: button('Boing'),
-    css: [
-      '& .nu-key {transform-origin:center; transition:background .28s;}',
-      '&[data-bounce] .nu-key{animation:NU_bounce 800ms ease-out;}',
-      '@keyframes NU_bounce{0%,100%{transform:scale(1);}15%{transform:scale(1.16,.65);background:var(--nu-accent);}35%{transform:scale(.88,1.18);}51%{transform:scale(1.07,.91);}66%{transform:scale(.97,1.045);background:var(--nu-accent);}82%{transform:scale(1.014,.99);}}'
-    ].join('\n'),
+    css: '& .nu-key{transform-origin:50% 62%;}',
     init: function jelly(root) {
       const key = root.querySelector('button');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let bounce;
       key.addEventListener('click', () => {
-        root.removeAttribute('data-bounce');
-        void key.offsetWidth;
-        root.setAttribute('data-bounce', '');
+        bounce?.cancel();
+        const a = Number(root.dataset.elasticity) / 100;
+        const steps = [
+          [0, 1],
+          [0.14, 1 + a],
+          [0.33, 1 - 0.7 * a],
+          [0.51, 1 + 0.37 * a],
+          [0.69, 1 - 0.18 * a],
+          [0.85, 1 + 0.065 * a],
+          [1, 1]
+        ];
+        bounce = key.animate(
+          steps.map(([offset, x]) => ({
+            offset,
+            easing: 'cubic-bezier(.38,0,.32,1)',
+            transform: reduced.matches ? 'none' : 'scale(' + x + ',' + 1 / x + ')',
+            backgroundColor: offset === 0 || offset >= 0.85 ? 'var(--nu-light)' : 'var(--nu-accent)'
+          })),
+          { duration: reduced.matches ? 245 : Number(root.dataset.duration) }
+        );
       });
     }
   }),
@@ -81,39 +131,14 @@ export default [
       '&{padding:21px 24px;}',
       '&:before {content:"";position:absolute;inset:21px 24px;border:1px dashed var(--nu-accent);border-radius:100px;opacity:0;transition:opacity .3s;}',
       '&[data-pull]:before {opacity:.84;}',
-      '& .nu-key {touch-action:none;transform:translate(var(--x,0px),var(--y,0px));transition:transform .62s cubic-bezier(.24,1.7,.26,1);}',
-      '&[data-pull] .nu-key{transition:transform .18s var(--nu-ease);}',
+      '& .nu-key{touch-action:pan-y pinch-zoom;transform:translate(0,0);transition:transform var(--nu-return) cubic-bezier(.19,1.43,.25,1);}',
+      '&[data-pull] .nu-key{transform:translate(calc(var(--nu-pull)*var(--x)),calc(var(--nu-pull)*var(--y)));transition:transform .17s var(--nu-ease);}',
       '& .nu-key:focus-visible {box-shadow:0 0 0 4px #ff60372b;}'
     ].join('\n'),
-    init: function magnet(root) {
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-      function move(event) {
-        if (reduced.matches) return;
-        const r = root.getBoundingClientRect();
-        const dx = (event.clientX - r.left) / r.width - 0.5;
-        const dy = (event.clientY - r.top) / r.height - 0.5;
-        root.style.setProperty('--x', Math.max(-24, Math.min(24, dx * 50)) + 'px');
-        root.style.setProperty('--y', Math.max(-15, Math.min(15, dy * 34)) + 'px');
-        root.setAttribute('data-pull', '');
-      }
-      function release() {
-        root.removeAttribute('data-pull');
-        root.style.removeProperty('--x');
-        root.style.removeProperty('--y');
-      }
-      root.addEventListener('pointermove', move);
-      root.addEventListener('pointerdown', move);
-      root.addEventListener('pointerup', (e) => {
-        if (e.pointerType !== 'mouse') release();
-      });
-      root.addEventListener('pointerleave', release);
-      root.addEventListener('pointercancel', release);
-      root.querySelector('button').addEventListener('click', (e) => {
-        if (e.detail === 0 && !reduced.matches) {
-          root.setAttribute('data-pull', '');
-          root.style.setProperty('--y', '-11px');
-          setTimeout(release, 240);
-        }
+    init: function magnet(root, follow) {
+      follow(root, root, 'data-pull', (x, y) => {
+        root.style.setProperty('--x', Math.tanh(x * 2.35).toFixed(4));
+        root.style.setProperty('--y', (0.625 * Math.tanh(y * 2.4)).toFixed(4));
       });
     }
   }),
@@ -125,40 +150,17 @@ export default [
     markup: button('Tilt'),
     css: [
       '&{perspective:420px; padding:16px;}',
-      '& .nu-key{touch-action:none;transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg)); transition:transform .54s cubic-bezier(.21,1.47,.36,1),box-shadow .34s;box-shadow:0 1px 0 var(--nu-accent);}',
-      '&[data-tilt] .nu-key{box-shadow:var(--side,0px) 7px 0 var(--nu-accent);transition-duration:.16s;transition-timing-function:ease-out;}',
+      '& .nu-key{touch-action:pan-y pinch-zoom;transform:rotateX(0) rotateY(0);transition:transform var(--nu-return) cubic-bezier(.21,1.32,.36,1);}',
+      '& .nu-key:before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 6px var(--nu-accent);opacity:0;transition:opacity .32s,transform .28s;}',
+      '&[data-tilt] .nu-key{transform:rotateX(calc(var(--x) * var(--nu-angle))) rotateY(calc(var(--y) * var(--nu-angle)));transition:transform .18s var(--nu-ease);}',
+      '&[data-tilt] .nu-key:before{opacity:1;transform:translate(var(--side),1px);z-index:-1;}',
       '& .nu-key:focus-visible{box-shadow:0 6px var(--nu-accent);}'
     ].join('\n'),
-    init: function tilt(root) {
-      function track(e) {
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const r = root.getBoundingClientRect();
-        const unit = (p, length) => Math.min(0.5, Math.max(-0.5, p / length - 0.5));
-        const x = unit(e.clientX - r.left, r.width),
-          y = unit(e.clientY - r.top, r.height);
-        root.style.setProperty('--x', -y * 46 + 'deg');
-        root.style.setProperty('--y', x * 40 + 'deg');
-        root.style.setProperty('--side', -x * 12 + 'px');
-        root.setAttribute('data-tilt', '');
-      }
-      function reset() {
-        root.removeAttribute('data-tilt');
-        for (const key of ['--x', '--y', '--side']) root.style.removeProperty(key);
-      }
-      root.addEventListener('pointermove', track);
-      root.addEventListener('pointerdown', track);
-      root.addEventListener('pointerup', (e) => {
-        if (e.pointerType !== 'mouse') reset();
-      });
-      root.addEventListener('pointerleave', reset);
-      root.addEventListener('pointercancel', reset);
-      root.querySelector('button').addEventListener('click', (e) => {
-        if (!e.detail) {
-          root.setAttribute('data-tilt', '');
-          root.style.setProperty('--x', '14deg');
-          root.style.setProperty('--y', '9deg');
-          setTimeout(reset, 360);
-        }
+    init: function tilt(root, follow) {
+      follow(root, root, 'data-tilt', (x, y) => {
+        root.style.setProperty('--x', (-2 * y).toFixed(4));
+        root.style.setProperty('--y', (2 * x).toFixed(4));
+        root.style.setProperty('--side', (-x * 9).toFixed(2) + 'px');
       });
     }
   }),
@@ -170,18 +172,29 @@ export default [
     markup: button('Ping<i></i><i></i><i></i>'),
     css: [
       '& .nu-key{min-width:94px;}',
-      '& i{position:absolute;inset:0;border:1.6px solid var(--nu-accent);border-radius:99px;opacity:0;pointer-events:none;}',
-      '&[data-ping] i{animation:NU_ping 1070ms cubic-bezier(.23,.71,.26,1) both;}',
-      '&[data-ping] i:nth-child(2){animation-delay:.105s;}',
-      '&[data-ping] i:nth-child(3){animation-delay:.21s;}',
-      '@keyframes NU_ping{0%{opacity:0;inset:0}12%{opacity:.94;}100%{opacity:0;inset:-27px;}}'
+      '& i{position:absolute;inset:0;border:1.6px solid var(--nu-accent);border-radius:99px;opacity:0;pointer-events:none;}'
     ].join('\n'),
     init: function echo(root) {
       const key = root.querySelector('button');
+      const rings = [...root.querySelectorAll('i')];
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const waves = [];
       key.addEventListener('click', () => {
-        root.removeAttribute('data-ping');
-        void key.offsetWidth;
-        root.setAttribute('data-ping', '');
+        rings.forEach((element, i) => {
+          waves[i]?.cancel();
+          waves[i] = element.animate(
+            [
+              { opacity: 0, transform: 'scale(1)' },
+              { opacity: 0.85 - i * 0.13, offset: 0.14 },
+              { opacity: 0, transform: reduced.matches ? 'scale(1)' : 'scale(1.48,2.1)' }
+            ],
+            {
+              duration: reduced.matches ? 300 : Number(root.dataset.duration),
+              delay: reduced.matches ? 0 : i * Number(root.dataset.gap),
+              easing: 'cubic-bezier(.24,.63,.3,1)'
+            }
+          );
+        });
       });
     }
   })

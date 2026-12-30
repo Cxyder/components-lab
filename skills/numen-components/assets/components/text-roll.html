@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Text Roll</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='text-roll'] {
+  --nu-roll: 390ms;
+  --nu-delay: 32ms;
+}
+[data-numen='text-roll'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='text-roll'],
+[data-numen='text-roll'] *,
+[data-numen='text-roll'] *::after,
+[data-numen='text-roll'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='text-roll'] button,
+[data-numen='text-roll'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='text-roll'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='text-roll'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='text-roll'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='text-roll'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='text-roll'] [hidden] {
+  display: none !important;
+}
+[data-numen='text-roll'] .nu-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  min-width: 118px;
+  padding: 0 23px;
+  border-radius: 99px;
+  background: var(--nu-light);
+  color: var(--nu-dark);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  isolation: isolate;
+}
+[data-numen='text-roll'] .nu-key:active {
+  scale: 0.973;
+}
+[data-numen='text-roll'] .nu-key {
+  background: var(--nu-dark);
+  color: var(--nu-light);
+  box-shadow: inset 0 0 0 1.2px #848481;
+}
+[data-numen='text-roll'] .nu-key {
+  gap: 0;
+}
+[data-numen='text-roll'] span {
+  display: inline-grid;
+  grid-auto-rows: 1.32em;
+  height: 1.32em;
+  overflow: hidden;
+  white-space: pre;
+  --nu-order: var(--nu-index);
+}
+[data-numen='text-roll'][data-reverse] span {
+  --nu-order: var(--nu-other);
+}
+[data-numen='text-roll'] i {
+  font-style: normal;
+  line-height: 1.32;
+  transition: transform var(--nu-roll) cubic-bezier(0.27, 0.75, 0.22, 1)
+    calc(var(--nu-delay) * var(--nu-order));
+}
+[data-numen='text-roll'] i + i {
+  color: var(--nu-accent);
+}
+[data-numen='text-roll'][data-hot] i {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='text-roll'],
+  [data-numen='text-roll'] *,
+  [data-numen='text-roll'] *::before,
+  [data-numen='text-roll'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="text-roll"><button class="nu-key" type="button">Let’s go</button></div>
+
+<script>
+document.querySelectorAll('[data-numen="text-roll"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function interactive(root) {
+    const button = root.querySelector('button');
+    let reset,
+      inside = false;
+    function show() {
+      clearTimeout(reset);
+      root.setAttribute('data-hot', '');
+    }
+    function hide() {
+      clearTimeout(reset);
+      root.removeAttribute('data-hot');
+    }
+    button.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') {
+        inside = true;
+        show();
+      }
+    });
+    button.addEventListener('pointerleave', (event) => {
+      inside = false;
+      if (event.pointerType !== 'touch' && !button.matches(':focus-visible')) hide();
+    });
+    button.addEventListener('pointercancel', () => {
+      inside = false;
+      hide();
+    });
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) show();
+    });
+    button.addEventListener('blur', () => {
+      if (!inside) hide();
+    });
+    button.addEventListener('click', () => {
+      show();
+      if (!inside && !button.matches(':focus-visible')) reset = setTimeout(hide, 1300);
+    });
+  })(root);
+  (function letters(root) {
+    const key = root.querySelector('button');
+    const label = key.textContent;
+    const letters = Array.from(label);
+    key.addEventListener('pointerenter', (e) => {
+      const box = key.getBoundingClientRect();
+      root.toggleAttribute('data-reverse', e.clientX > box.left + box.width / 2);
+    });
+    key.setAttribute('aria-label', label);
+    key.replaceChildren();
+    letters.forEach((letter, index) => {
+      const frame = document.createElement('span');
+      frame.setAttribute('aria-hidden', 'true');
+      frame.style.setProperty('--nu-index', index);
+      frame.style.setProperty('--nu-other', letters.length - 1 - index);
+      const glyph = document.createElement('i');
+      glyph.textContent = letter;
+      frame.append(glyph, glyph.cloneNode(true));
+      key.append(frame);
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

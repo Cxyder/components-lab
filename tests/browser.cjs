@@ -60,13 +60,24 @@ async function run(engine, items) {
         assert.equal(await attr('data-hot'), null);
         await btn.click();
         assert.equal(await attr('data-hot'), '');
+        if (id === 'text-roll') {
+          const box = await btn.boundingBox();
+          await page.mouse.move(box.x + box.width + 22, box.y);
+          await page.mouse.move(box.x + box.width - 10, box.y + box.height / 2);
+          assert.equal(await attr('data-reverse'), '');
+        }
+        if (id === 'tooltip') {
+          await btn.focus();
+          await page.keyboard.press('Escape');
+          assert.equal(await attr('data-hot'), null);
+        }
       } else if (item.gesture === 'move') {
         await btn.hover();
         await btn.hover({ position: { x: 12, y: 13 } });
-        assert.equal(
-          await attr({ tilt: 'data-tilt', magnetic: 'data-pull', spotlight: 'data-light' }[id]),
-          ''
-        );
+        const active = { tilt: 'data-tilt', magnetic: 'data-pull', spotlight: 'data-light' }[id];
+        await page.locator('[data-numen][' + active + ']').waitFor();
+        await page.mouse.move(8, 8);
+        await page.locator('[data-numen][' + active + ']').waitFor({ state: 'detached' });
       } else {
         if (item.kind === 'button' && !['hold-to-confirm', 'slide-to-unlock'].includes(id))
           await btn.click();
@@ -89,6 +100,22 @@ async function run(engine, items) {
               await btn.click();
               assert.equal(await text('span'), '128');
             }
+            if (id === 'ripple') {
+              const position = await btn.evaluate((b) => {
+                b.parentElement.style.scale = '.72';
+                const r = b.getBoundingClientRect();
+                b.dispatchEvent(
+                  new MouseEvent('click', {
+                    detail: 1,
+                    clientX: r.left + 0.23 * r.width,
+                    clientY: r.top + 0.67 * r.height
+                  })
+                );
+                const i = b.querySelector('i');
+                return [parseFloat(i.style.left), parseFloat(i.style.top)];
+              });
+              assert.ok(Math.abs(position[0] - 23) < 2 && Math.abs(position[1] - 67) < 4);
+            }
             if (id === 'error-shake') assert.equal(await text('span'), 'Nope');
             if (id === 'confetti') assert.equal(await root.locator('i').count(), 27);
             break;
@@ -102,6 +129,12 @@ async function run(engine, items) {
             await has('button[aria-busy=false]');
             break;
           case 'hold-to-confirm':
+            await btn.hover();
+            await page.mouse.down();
+            await page.mouse.move(8, 8);
+            await page.mouse.up();
+            assert.equal(await attr('data-hold'), null);
+            assert.equal(await latest(), undefined);
             await btn.focus();
             await page.keyboard.down('Space');
             await page.keyboard.up('Space');
@@ -113,6 +146,9 @@ async function run(engine, items) {
             break;
           case 'slide-to-unlock': {
             const track = root.locator('input');
+            await track.click({ position: { x: 12, y: 24 } });
+            assert.equal(await attr('data-drag'), null);
+            assert.equal(await track.inputValue(), '0');
             await track.press('ArrowRight');
             assert.equal(await track.inputValue(), '25');
             await track.press('End');
@@ -123,6 +159,14 @@ async function run(engine, items) {
           case 'copied':
             assert.equal(await page.evaluate(() => window.testCopy), 'Numen UI');
             assert.equal(await text('span'), 'Copied');
+            await page.evaluate(() => {
+              navigator.clipboard.writeText = async () => {
+                throw new Error('Denied');
+              };
+            });
+            await btn.click();
+            assert.equal(await text('span'), 'Retry');
+            assert.equal(await attr('data-copied'), null);
             break;
           case 'day-night':
             assert.equal(await btn.getAttribute('aria-checked'), 'true');
@@ -144,6 +188,15 @@ async function run(engine, items) {
           case 'reactions':
             await key('[aria-label=Star]');
             assert.deepEqual(await latest(), ['reaction', { reaction: 'Star' }]);
+            await btn.focus();
+            await page.keyboard.press('ArrowDown');
+            await page.keyboard.press('ArrowRight');
+            assert.equal(
+              await page.evaluate(() => document.activeElement.getAttribute('aria-label')),
+              'Smile'
+            );
+            await page.keyboard.press('Escape');
+            assert.equal(await btn.getAttribute('aria-expanded'), 'false');
             break;
           case 'search-expand': {
             const field = root.locator('input');
@@ -159,6 +212,12 @@ async function run(engine, items) {
             await key('[aria-label=Decrease]');
             await output(1);
             assert.ok(await btn.isDisabled());
+            await root.evaluate((el) => {
+              for (let i = 0; i < 110; i++) el.querySelector('[aria-label=Increase]').click();
+            });
+            await output(99);
+            assert.ok(await root.locator('[aria-label=Increase]').isDisabled());
+            assert.ok((await root.locator('.nu-drum > span').count()) <= 1);
             break;
           case 'scroll-picker': {
             const dial = root.locator('[role=spinbutton]');
@@ -166,6 +225,12 @@ async function run(engine, items) {
             await has('[aria-valuenow="3"]');
             await dial.press('Home');
             await has('[aria-valuenow="1"]');
+            assert.equal(
+              await dial.evaluate((d) =>
+                d.dispatchEvent(new WheelEvent('wheel', { deltaY: -90, cancelable: true }))
+              ),
+              true
+            );
             break;
           }
           case 'quick-presets':
@@ -201,6 +266,29 @@ async function run(engine, items) {
       assert.deepEqual(errors, []);
       assert.deepEqual(requests, []);
     }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const name of ['confetti', 'like-burst', 'tilt', 'magnetic', 'spotlight', 'tactile-stepper']) {
+      id = name;
+      await page.goto(pathToFileURL(path.resolve(__dirname, '../dist/' + id + '.html')).href);
+      const root = page.locator('[data-numen]');
+      const button = root.locator('button').last();
+      await button.hover();
+      await button.click();
+      if (id === 'like-burst') assert.equal(await root.locator('i b').count(), 0);
+      if (id === 'confetti') assert.equal(await root.locator('i').count(), 0);
+      assert.equal(
+        await root.evaluate((e) => e.matches('[data-tilt],[data-pull],[data-light]')),
+        false
+      );
+      assert.equal(
+        await page.evaluate(() =>
+          document.getAnimations().some((a) => a.effect.getComputedTiming().activeDuration > 1)
+        ),
+        false
+      );
+    }
+    assert.deepEqual(errors, []);
+    assert.deepEqual(requests, []);
     // A real tap and a mouse click follow different event paths in WebKit.
     if (engine !== 'firefox') {
       const mobile = await browser.newPage({

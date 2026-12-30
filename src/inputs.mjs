@@ -31,20 +31,24 @@ export default [
       '& button:first-child{background:linear-gradient(#454447,#28282b);box-shadow:inset 0 0 0 1px #ffffff18;}',
       '& button:active{scale:.91;filter:brightness(.85);}',
       '& button:focus-visible{outline-offset:1px;}',
-      '& .nu-drum{display:block;position:relative;overflow:hidden;text-align:center;line-height:37px;font-size:30px;font-weight:530;letter-spacing:-.03em;}',
+      '& .nu-drum{display:block;position:relative;perspective:160px;overflow:hidden;text-align:center;line-height:37px;font-size:30px;font-weight:530;letter-spacing:-.03em;}',
       '& output{display:block;}',
       '& .nu-drum > span{position:absolute;inset:0;}'
     ].join('\n'),
     init: function tactile(root) {
       const [less, more] = root.querySelectorAll('button'),
         value = root.querySelector('output');
-      let count = 1;
+      let count = 1,
+        incoming,
+        outgoing;
       less.disabled = true;
       function change(delta) {
         const previous = count;
         count = Math.max(1, Math.min(99, count + delta));
         if (count === previous) return;
         const drum = value.parentElement;
+        incoming?.cancel();
+        outgoing?.cancel();
         drum.querySelector('span')?.remove();
         value.value = count;
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -52,17 +56,28 @@ export default [
           old.setAttribute('aria-hidden', 'true');
           old.textContent = previous;
           drum.append(old);
-          const timing = { duration: 325, easing: 'cubic-bezier(.15,.83,.26,1)' };
-          value.getAnimations().forEach((animation) => animation.cancel());
-          value.animate(
-            [{ transform: 'translateY(' + 100 * delta + '%)' }, { transform: 'none' }],
+          const timing = { duration: Number(root.dataset.turn), easing: 'cubic-bezier(.18,.79,.27,1)' };
+          incoming = value.animate(
+            [
+              {
+                transform: 'translateY(' + 100 * delta + '%) rotateX(' + -54 * delta + 'deg)',
+                opacity: 0.32
+              },
+              { transform: 'none', opacity: 1 }
+            ],
             timing
           );
-          const exit = old.animate(
-            [{ transform: 'none' }, { transform: 'translateY(' + -100 * delta + '%)' }],
+          outgoing = old.animate(
+            [
+              { transform: 'none', opacity: 1 },
+              {
+                transform: 'translateY(' + -100 * delta + '%) rotateX(' + 54 * delta + 'deg)',
+                opacity: 0.18
+              }
+            ],
             timing
           );
-          exit.onfinish = () => old.remove();
+          outgoing.onfinish = () => old.remove();
         }
         less.disabled = count === 1;
         more.disabled = count === 99;
@@ -96,17 +111,20 @@ export default [
       let current = Number(dial.getAttribute('aria-valuenow')),
         goal = current,
         active,
-        frame,
-        wheel;
+        frame = 0,
+        wheel = 0,
+        lastWheel = 0;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       const clamp = (x) => Math.min(max, Math.max(min, x));
       const digits = Array.from({ length: 5 }, () => band.appendChild(document.createElement('i')));
       function draw() {
+        frame = 0;
         const nearest = Math.round(current);
         digits.forEach((element, i) => {
           const number = nearest - 2 + i,
             offset = number - current;
-          element.textContent = number >= min && number <= max ? String(number) : '';
+          const glyph = number >= min && number <= max ? String(number) : '';
+          if (element.textContent !== glyph) element.textContent = glyph;
           element.style.transform =
             'translateY(' +
             offset * 32 +
@@ -120,8 +138,10 @@ export default [
         goal = clamp(Math.round(next));
         const start = current,
           begin = performance.now();
-        const length = reduced.matches ? 0 : Math.min(530, 208 + Math.abs(goal - start) * 50);
+        const length =
+          reduced.matches || start === goal ? 0 : Math.min(530, 208 + Math.abs(goal - start) * 50);
         function tick(now) {
+          if (!root.isConnected) return;
           const t = length ? Math.min(1, Math.max(0, (now - begin) / length)) : 1;
           current = start + (goal - start) * (1 - Math.pow(1 - t, 3.8));
           draw();
@@ -141,7 +161,12 @@ export default [
       dial.addEventListener('pointerdown', (e) => {
         if (!e.isPrimary || e.button !== 0) return;
         cancelAnimationFrame(frame);
+        frame = 0;
+        wheel = 0;
+        const bounds = dial.getBoundingClientRect();
         active = {
+          center: bounds.top + bounds.height / 2,
+          stride: Math.max(bounds.height * 0.32, 1),
           id: e.pointerId,
           origin: current,
           y: e.clientY,
@@ -153,29 +178,34 @@ export default [
       });
       dial.addEventListener('pointermove', (e) => {
         if (e.pointerId !== active?.id) return;
-        const dt = Math.max(9, e.timeStamp - active.when);
-        active.speed = (active.last - e.clientY) / dt;
+        const dt = Math.max(1, e.timeStamp - active.when);
+        const speed = ((active.last - e.clientY) * (32 / active.stride)) / dt;
+        // A time-based filter smooths high-frequency input without frame-rate bias.
+        active.speed += (speed - active.speed) * (1 - Math.exp(-dt / 21));
         active.last = e.clientY;
         active.when = e.timeStamp;
-        current = clamp(active.origin + (active.y - e.clientY) / 32);
-        draw();
+        current = clamp(active.origin + (active.y - e.clientY) / active.stride);
+        if (!frame) frame = requestAnimationFrame(draw);
       });
       dial.addEventListener('pointerup', (e) => {
         if (e.pointerId !== active?.id) return;
         const tap = Math.abs(e.clientY - active.y) < 4;
         const speed = e.timeStamp - active.when < 90 ? active.speed : 0;
         const delta = tap
-          ? Math.round((e.clientY - dial.getBoundingClientRect().top - 50) / 32)
-          : Math.min(3, Math.max(-3, speed * 2.35));
+          ? Math.round((e.clientY - active.center) / active.stride)
+          : reduced.matches
+            ? 0
+            : Math.min(3, Math.max(-3, (speed * Number(root.dataset.inertia)) / 100));
         active = null;
         settle(current + delta);
       });
-      dial.addEventListener('lostpointercapture', () => {
-        if (active) {
-          active = null;
-          settle(current);
-        }
-      });
+      function cancel(e) {
+        if (active?.id !== e.pointerId) return;
+        active = null;
+        settle(Number(dial.getAttribute('aria-valuenow')));
+      }
+      dial.addEventListener('lostpointercapture', cancel);
+      dial.addEventListener('pointercancel', cancel);
       dial.addEventListener(
         'wheel',
         (e) => {
@@ -183,7 +213,9 @@ export default [
           const step = Math.sign(e.deltaY);
           if (clamp(goal + step) === goal) return;
           e.preventDefault();
-          wheel = (wheel || 0) + e.deltaY * (e.deltaMode ? 20 : 1);
+          if (e.timeStamp - lastWheel > 150 || Math.sign(wheel) !== step) wheel = 0;
+          lastWheel = e.timeStamp;
+          wheel += e.deltaY * (e.deltaMode ? 32 : 1);
           if (Math.abs(wheel) < 24) return;
           settle(goal + step);
           wheel = 0;
@@ -199,7 +231,7 @@ export default [
           Home: min,
           End: max
         };
-        if (Object.hasOwn(values, e.key)) {
+        if (!active && Object.hasOwn(values, e.key)) {
           e.preventDefault();
           settle(values[e.key]);
         }
@@ -222,17 +254,28 @@ export default [
       '& button{border-radius:11px;flex:1;min-width:0;height:49px;transition:color .3s;font-size:18px;}',
       '& button[aria-pressed=true]{color:var(--nu-dark);}',
       '& button:focus-visible{outline-offset:1px;}',
-      '& i{display:block;position:absolute;top:5px;left:5px;bottom:5px;z-index:-1;border-radius:11px;width:calc((100% - 10px) / 4);transform:translateX(calc(var(--choice,1) * 100%));transition:transform .43s cubic-bezier(.22,1.26,.32,1);}'
+      '& i{display:block;position:absolute;top:5px;left:5px;bottom:5px;z-index:-1;border-radius:11px;width:calc((100% - 10px) / 4);transform:translateX(calc(var(--choice,1) * 100%));transition:transform var(--nu-travel) cubic-bezier(.22,1.16,.32,1);}'
     ].join('\n'),
     init: function presets(root) {
       const options = Array.from(root.querySelectorAll('button'));
+      const label = root.querySelector('small');
+      let change;
       options.forEach((key, index) =>
         key.addEventListener('click', () => {
+          if (key.getAttribute('aria-pressed') === 'true') return;
           root.style.setProperty('--choice', index);
           for (const option of options) option.setAttribute('aria-pressed', String(key === option));
           const value = Number(key.textContent);
-          root.querySelector('small').textContent =
-            value + (value === 1 ? ' unit' : ' units') + ' selected';
+          label.textContent = value + (value === 1 ? ' unit' : ' units') + ' selected';
+          change?.cancel();
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+            change = label.animate(
+              [
+                { opacity: 0.55, transform: 'translateY(3px)' },
+                { opacity: 1, transform: 'none' }
+              ],
+              { duration: 225, easing: 'ease-out' }
+            );
           root.dispatchEvent(new CustomEvent('numen:change', { bubbles: true, detail: { value } }));
         })
       );
@@ -271,7 +314,10 @@ export default [
       '& .nu-pad div{min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:31px;}',
       '& button{background:#29292c;border-radius:6px;margin:2px;display:grid;place-items:center;transition:background .16s, color .16s; font-size:14px;}',
       '& button:focus-visible{outline-offset:-2px;}',
-      '& button:hover,& button:active{color:#121214;background:#eee;}',
+      '& button:hover,& button:active{color:#121214;background:#eee;} & button:active{scale:.93;}',
+      '&[data-edit] .nu-pad button{animation:NU_key .28s var(--nu-ease) backwards;}',
+      '&[data-edit] .nu-pad button:nth-child(n+4){animation-delay:35ms;} &[data-edit] .nu-pad button:nth-child(n+7){animation-delay:70ms;} &[data-edit] .nu-pad button:nth-child(n+10){animation-delay:105ms;}',
+      '@keyframes NU_key{from{transform:translateY(-5px);opacity:0;}}',
       '& [data-key="check"]{color:var(--nu-accent);}',
       '&[data-edit] .nu-pad{grid-template-rows:1fr;opacity:1;}',
       '&[data-edit] .nu-track{height:40px;box-shadow:inset 0 0 0 1px var(--nu-light);}',
@@ -335,7 +381,7 @@ export default [
         } else if (field.value.length - (end - start) < 3) field.setRangeText(key, start, end, 'end');
       });
       root.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' || (e.key === 'Enter' && e.target === field)) {
+        if (!e.isComposing && (e.key === 'Escape' || (e.key === 'Enter' && e.target === field))) {
           e.preventDefault();
           finish(e.key === 'Escape');
         }
@@ -355,15 +401,17 @@ export default [
       Array(8).fill('<i></i>').join('') +
       '</div><input type="range" min="1" max="8" value="5" aria-label="Quantity in stock"></div><small>5 selected / 8 available</small>',
     css: [
-      '& .nu-stock{width:220px;max-width:100%;position:relative;padding-top:43px;}',
+      '& .nu-stock{width:220px;max-width:100%;position:relative;padding-top:43px;container-type:inline-size;}',
       '& .nu-stock div{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;}',
       '& i{height:36px;border-radius:6px;background:#28282a;box-shadow:inset 0 0 0 1px #505054;overflow:hidden;position:relative;}',
-      '& i:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff,#c8c8c8);transform:translateY(102%);transition:transform .23s var(--nu-ease);}',
+      '& i:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff,#c8c8c8);transform:translateY(102%);transition:transform var(--nu-rise) var(--nu-ease);}',
       '& i[data-filled]:before{transform:none;}',
-      '& input{position:absolute;bottom:-4px;left:0;width:100%;height:44px;opacity:0;cursor:ew-resize;touch-action:pan-y;}',
+      '& input{appearance:none;position:absolute;bottom:-4px;left:0;width:100%;height:44px;opacity:0;cursor:ew-resize;touch-action:pan-y pinch-zoom;}',
+      '& input::-webkit-slider-thumb{-webkit-appearance:none;width:calc((100cqw - 28px)/8);height:44px;} & input::-moz-range-thumb{width:calc((100cqw - 28px)/8);height:44px;border:0;}',
       '& .nu-stock:focus-within{outline:2px solid var(--nu-accent);outline-offset:6px;border-radius:6px;}',
-      '& output{display:grid;place-items:center;position:absolute;top:0;width:41px;height:31px;border-radius:8px;left:clamp(0px,calc((var(--amount,5) - .5) * 12.5% - 20px),calc(100% - 41px));transition:left .28s cubic-bezier(.15,1.3,.24,1);}',
-      '& output:after{content:"";position:absolute;bottom:-3px;background:#cccccd;transform:rotate(45deg);width:7px;height:7px;}'
+      '& output{display:grid;place-items:center;position:absolute;top:0;width:41px;height:31px;border-radius:8px;left:clamp(0px,calc((var(--amount,5) - .5) * 12.5% - 20px),calc(100% - 41px));transition:transform .24s cubic-bezier(.24,.89,.26,1.08);}',
+      '& output:after{content:"";position:absolute;bottom:-3px;background:#cccccd;transform:rotate(45deg);width:7px;height:7px;}',
+      '@supports(width:1cqw){& output{--nu-center:calc((var(--amount,5) - .5)*(100cqw + 4px)/8 - 2px);left:0;transform:translateX(clamp(0px,calc(var(--nu-center) - 20.5px),calc(100cqw - 41px)));} & output:after{transform:translateX(clamp(-8px,calc(var(--nu-center) - 20.5px),0px)) translateX(clamp(0px,calc(var(--nu-center) - 100cqw + 20.5px),8px)) rotate(45deg);}}'
     ].join('\n'),
     init: function stock(root) {
       const field = root.querySelector('input'),
@@ -406,26 +454,38 @@ export default [
         options = root.querySelectorAll('button');
       const total = Number(row.dataset.items),
         pack = Number(row.dataset.pack);
+      let turn, unit;
       const count = row.querySelector('output'),
         label = row.querySelector('span');
       count.value = String(total);
       root.querySelector('small').textContent = total + ' pieces · ' + pack + ' per case';
       options.forEach((key, i) =>
         key.addEventListener('click', () => {
+          if (key.getAttribute('aria-pressed') === 'true') return;
           const cases = i === 1;
           const value = cases ? total / pack : total;
           root.toggleAttribute('data-cases', cases);
           for (const button of options) button.setAttribute('aria-pressed', String(key === button));
           count.value = String(value);
           label.textContent = cases ? 'cases' : 'pcs';
-          if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-            count.animate(
+          turn?.cancel();
+          unit?.cancel();
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            unit = label.animate(
+              [
+                { transform: 'translateX(' + (cases ? 8 : -8) + 'px)', opacity: 0 },
+                { transform: 'none', opacity: 1 }
+              ],
+              { duration: 260, easing: 'ease-out' }
+            );
+            turn = count.animate(
               [
                 { transform: 'translateY(' + (cases ? 30 : -30) + 'px)', opacity: 0 },
                 { transform: 'none', opacity: 1 }
               ],
               { duration: 330, easing: 'cubic-bezier(.25,.79,.25,1)' }
             );
+          }
           root.dispatchEvent(
             new CustomEvent('numen:change', {
               bubbles: true,

@@ -13,15 +13,15 @@ export default [
       'role="switch" aria-checked="false" aria-label="Night mode"'
     ),
     css: [
-      '& .nu-key{position:relative;width:111px;height:50px;border-radius:99px;background:#efece3;box-shadow:0 0 0 1px #9998;transition:background .52s;overflow:hidden;}',
-      '& .nu-stars{background:#fffcf2;width:3px;height:3px;position:absolute;top:15px;left:19px;border-radius:50%;box-shadow:9px 16px #fff,18px 4px #fff,25px 20px #ddd,34px -3px #fff,-6px 10px #f4e3bf;transform:translateY(-32px);transition:transform .65s var(--nu-ease);}',
-      '& .nu-cloud{position:absolute;background:#cfcbc2;right:-6px;bottom:-12px;width:42px;height:42px;border-radius:50%;box-shadow:-16px 8px #cfcbc2,-33px 15px #cfcbc2;transition:transform .62s var(--nu-ease);}',
-      '& b{position:absolute;display:block;width:38px;height:38px;border-radius:50%;top:6px;left:6px;background:var(--nu-accent);transform:translateX(0);transition:transform .57s cubic-bezier(.36,.02,.1,1.12),background .45s;}',
+      '& .nu-key{position:relative;width:111px;height:50px;border-radius:99px;background:#efece3;box-shadow:0 0 0 1px #9998;transition:background var(--nu-sky);overflow:hidden;}',
+      '& .nu-stars{background:#fffcf2;width:3px;height:3px;position:absolute;top:15px;left:19px;border-radius:50%;box-shadow:9px 16px #fff,18px 4px #fff,25px 20px #ddd,34px -3px #fff,-6px 10px #f4e3bf;transform:translate(5px,-36px);opacity:0;transition:opacity .23s,transform var(--nu-sky) var(--nu-ease);}',
+      '& .nu-cloud{position:absolute;background:#cfcbc2;right:-6px;bottom:-12px;width:42px;height:42px;border-radius:50%;box-shadow:-16px 8px #cfcbc2,-33px 15px #cfcbc2;transition:transform var(--nu-sky) var(--nu-ease);}',
+      '& b{position:absolute;display:block;width:38px;height:38px;border-radius:50%;top:6px;left:6px;background:var(--nu-accent);transform:translateX(0);box-shadow:0 0 0 5px #ff602817,0 0 0 10px #ff60280e;transition:transform var(--nu-sky) cubic-bezier(.36,.02,.14,1.075),background var(--nu-sky);}',
       '& b:before{content:"";display:block;width:9px;height:9px;border-radius:50%;position:absolute;background:#cccac5;left:7px;top:8px;box-shadow:13px 10px #ddd9d2,5px 16px 0 -2px #c5c3c0;opacity:0;transition:opacity .28s;}',
       '& [aria-checked=true]{background:#1b1b20;}',
-      '& [aria-checked=true] .nu-cloud{transform:translateY(38px);}',
-      '& [aria-checked=true] .nu-stars{transform:none;}',
-      '& [aria-checked=true] b{transform:translateX(61px) rotate(110deg);background:#f7f5eb;}',
+      '& [aria-checked=true] .nu-cloud{transform:translate(9px,38px);}',
+      '& [aria-checked=true] .nu-stars{transform:none;opacity:1;transition-delay:60ms;}',
+      '& [aria-checked=true] b{transform:translateX(61px) rotate(110deg);background:#f7f5eb;box-shadow:0 0 0 5px #ffffff0b,0 0 0 10px #ffffff06;}',
       '& [aria-checked=true] b:before{opacity:1;}'
     ].join('\n'),
     init: function dayNight(root) {
@@ -54,13 +54,14 @@ export default [
       '& span{padding-left:17px;transition:opacity .25s,transform .33s;}',
       '& b{position:absolute;right:18px;display:flex;align-items:center;gap:4px;scale:.7;opacity:0;transition:opacity .28s,scale .33s;}',
       '& b i{width:4px;height:22px;border-radius:8px;background:var(--nu-accent);}',
-      '& b i:nth-child(odd){height:13px;animation-delay:-.21s;}',
-      '& b i:nth-child(3n){animation-delay:-.62s;}',
-      '& b i:nth-child(4n){animation-delay:-.33s;}',
+      '& b i:nth-child(1){height:12px;animation-delay:-.17s;} & b i:nth-child(2){height:20px;animation-delay:-.58s;}',
+      '& b i:nth-child(3){height:16px;animation-delay:-.37s;} & b i:nth-child(4){height:26px;animation-delay:-.23s;}',
+      '& b i:nth-child(5){height:22px;animation-delay:-.66s;} & b i:nth-child(6){height:17px;animation-delay:-.34s;} & b i:nth-child(7){height:12px;animation-delay:-.09s;}',
       '& [aria-pressed=true] span{opacity:0;transform:translateY(-6px);}',
       '& [aria-pressed=true] b{opacity:1;scale:1;}',
-      '& [aria-pressed=true] b i{animation-name:NU_sound;animation-duration:.78s;animation-iteration-count:infinite;}',
-      '@keyframes NU_sound{0%,100%{scale:1 .38;}50%{scale:1 1;}}'
+      '& [aria-pressed=true] b i{animation-name:NU_sound;animation-duration:var(--nu-tempo);animation-iteration-count:infinite;animation-timing-function:ease-in-out;}',
+      '&[data-still] b i{animation-play-state:paused;}',
+      '@keyframes NU_sound{0%,100%{scale:1 .3;}34%{scale:1 1;}62%{scale:1 .48;}78%{scale:1 .76;}}'
     ].join('\n'),
     init: function play(root) {
       const key = root.querySelector('button');
@@ -84,11 +85,13 @@ export default [
       icon('plus') +
       '</button></div></div>',
     css: [
-      '& .nu-body{height:50px;width:100px;border-radius:99px;background:#19191b;box-shadow:inset 0 0 0 1px #787874;transition:width .34s var(--nu-ease);overflow:hidden;}',
-      '&[data-open] .nu-body{width:156px;}',
-      '& .nu-add{width:100%;height:100%;}',
+      '& .nu-body{position:relative;height:50px;width:156px;display:grid;place-items:center;}',
+      '& .nu-body:before{content:"";position:absolute;inset:0;z-index:-1;background:#19191b;border:1px solid #787874;border-radius:99px;transform:scaleX(.65);transition:transform .34s cubic-bezier(.2,.94,.33,1.12);}',
+      '&[data-open] .nu-body:before{transform:none;}',
+      '& .nu-add{width:100px;height:100%;animation:NU_restore .28s var(--nu-ease);}',
+      '@keyframes NU_restore{from{opacity:0;transform:translateY(-4px);}}',
       '& .nu-add:focus-visible {outline-offset:-4px;border-radius:99px;}',
-      '& .nu-step{display:flex;justify-content:space-between;align-items:center;height:100%;padding:5px;}',
+      '& .nu-step{display:flex;justify-content:space-between;align-items:center;height:100%;width:100%;padding:5px;}',
       '& .nu-step button{border-radius:50%;background:var(--nu-light);color:var(--nu-dark);height:40px;width:40px;display:grid;place-items:center;transition:scale .18s;}',
       '& .nu-step button:last-child{background:var(--nu-accent);}',
       '& .nu-step button:active{scale:.83;}',
@@ -102,7 +105,8 @@ export default [
         keys = root.querySelector('.nu-step');
       const [minus, plus] = keys.querySelectorAll('button'),
         value = root.querySelector('output');
-      let count = 0;
+      let count = 0,
+        digit;
       function update(next) {
         if (next < 0 || next > 99) return;
         const previous = count;
@@ -114,8 +118,9 @@ export default [
         root.toggleAttribute('data-open', count > 0);
         if (!count) open.focus({ preventScroll: true });
         else if (!previous) plus.focus({ preventScroll: true });
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-          value.animate(
+        digit?.cancel();
+        if (count && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+          digit = value.animate(
             [
               { transform: 'translateY(' + (count > previous ? 10 : -10) + 'px)', opacity: 0.15 },
               { transform: 'none', opacity: 1 }
@@ -153,7 +158,10 @@ export default [
       '& [role=group] button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid #676764;color:var(--nu-accent);background:#181818;transition:background .25s;animation:NU_fan .46s cubic-bezier(.17,1.59,.36,1) both;}',
       '& [role=group] button:first-child{--from:46px;}',
       '& [role=group] button:last-child{--from:-46px;}',
-      '& [role=group] button:hover{background:#333;}',
+      '& [role=group] button:is(:hover,:focus-visible){background:#333;}',
+      '& [role=group] button:active{scale:.91;}',
+      '&[data-return] .nu-key{animation:NU_return .36s var(--nu-ease);}',
+      '@keyframes NU_return{from{transform:scaleX(.56);opacity:.2;}64%{transform:scaleX(1.05);}}',
       '& .nu-icon{width:22px;height:22px;animation:NU_pop .43s .1s both;}',
       '@keyframes NU_fan{from{transform:translateX(var(--from,0px)) scale(.95);}to{transform:none;}}',
       '@keyframes NU_pop{from{opacity:0;scale:.5;}to{opacity:1;scale:1;}}'
@@ -166,6 +174,7 @@ export default [
         clearTimeout(timer);
         group.hidden = true;
         key.hidden = false;
+        root.setAttribute('data-return', '');
         key.textContent = message || 'Share';
         key.setAttribute('aria-expanded', 'false');
         key.focus({ preventScroll: true });
@@ -173,6 +182,7 @@ export default [
       }
       key.addEventListener('click', () => {
         clearTimeout(timer);
+        root.removeAttribute('data-return');
         key.hidden = true;
         key.setAttribute('aria-expanded', 'true');
         group.hidden = false;
@@ -213,15 +223,18 @@ export default [
       button(icon('search'), 'aria-label="Search" aria-expanded="false"') +
       '<input type="search" aria-label="Search text" maxlength="64" autocomplete="off" placeholder="Search" disabled></div>',
     css: [
-      '& [role=search]{display:flex;align-items:center;position:relative;background:var(--nu-light);border-radius:99px;width:48px;height:48px;overflow:hidden;transition:width .46s var(--nu-ease);}',
-      '& .nu-key{width:48px;height:48px;display:grid;place-items:center;flex:none;color:var(--nu-dark);}',
-      '& [role=search]:focus-within{outline:2px solid var(--nu-accent);outline-offset:4px;}',
-      '& :is(.nu-key,input):focus-visible{outline:none;}',
-      '& input {display:block;min-width:0;width:calc(100% - 53px);height:38px;border-radius:90px;background:var(--nu-dark);color:var(--nu-light);padding:0 13px;font-size:16px;opacity:0;caret-color:var(--nu-accent);transition:opacity .26s;}',
+      '&{width:192px;container-type:inline-size;}',
+      '& [role=search]{display:flex;align-items:center;position:relative;width:100%;height:48px;}',
+      '& [role=search]:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:99px;background:var(--nu-light);clip-path:inset(0 calc(50% - 24px) round 24px);transition:clip-path var(--nu-expand) var(--nu-ease);}',
+      '& .nu-key{width:48px;height:48px;display:grid;place-items:center;flex:none;color:var(--nu-dark);border-radius:50%;transform:translateX(72px);transform:translateX(calc(50cqw - 24px));transition:transform var(--nu-expand) var(--nu-ease);}',
+      '& .nu-key:focus-visible{outline:2px solid var(--nu-accent);outline-offset:4px;}',
+      '&[data-open] [role=search]:focus-within{outline:2px solid var(--nu-accent);outline-offset:4px;border-radius:99px;}',
+      '& input:focus-visible{outline:none;} & input:disabled{pointer-events:none;}',
+      '& input {display:block;min-width:0;width:calc(100% - 53px);height:38px;border-radius:90px;background:var(--nu-dark);color:var(--nu-light);padding:0 13px;font-size:16px;opacity:0;caret-color:var(--nu-accent);transform:translateX(-10px);transition:opacity .12s,transform .28s var(--nu-ease);}',
       '& input::placeholder{color:#c0bfbc;}',
-      '&[data-open] [role=search]{width:min(192px,100%);}',
-      '&[data-open] input{opacity:1;}',
-      '&[data-open]{width:192px;}'
+      '&[data-open] [role=search]:before{clip-path:inset(0 0 round 24px);}',
+      '&[data-open] .nu-key{transform:translateX(0);}',
+      '&[data-open] input{opacity:1;transform:none;transition-delay:calc(var(--nu-expand) * .32);}'
     ].join('\n'),
     init: function search(root) {
       const key = root.querySelector('button'),
@@ -247,6 +260,7 @@ export default [
         else commit();
       });
       field.addEventListener('keydown', (e) => {
+        if (e.isComposing) return;
         if (e.key === 'Enter') {
           e.preventDefault();
           commit();
@@ -285,11 +299,13 @@ export default [
       '& [role=group] button:last-child{color:var(--nu-dark);animation-delay:.12s;}',
       '& [role=group] button:focus-visible{outline-offset:-2px;}',
       '& .nu-icon{width:23px;height:23px;transition:scale .23s;}',
-      '& [role=group] button:hover svg{scale:1.26;}',
-      '& .nu-key svg{color:var(--nu-accent);animation:NU_drop .5s var(--nu-ease) both;}',
+      '& [role=group] button:is(:hover,:focus-visible) svg{scale:1.22;transform:translateY(-1px);}',
+      '& .nu-key svg{color:var(--nu-accent);animation:NU_drop .48s cubic-bezier(.3,.06,.24,1) both;}',
+      '& [role=group] button:active svg{scale:.88;}',
+      '& [role=group] button:focus-visible{outline-color:var(--nu-dark);}',
       '@keyframes NU_reveal{from{opacity:0;transform:scale(.7);}to{opacity:1;transform:none;}}',
       '@keyframes NU_show{from{opacity:0;transform:translateY(7px) scale(.4);}to{opacity:1;transform:none;}}',
-      '@keyframes NU_drop{from{opacity:0;transform:translateY(-39px) scale(.63);}60%{transform:translateY(4px) scale(1.13);}to{transform:none;opacity:1;}}'
+      '@keyframes NU_drop{from{opacity:0;transform:translate(var(--nu-from),-39px) scale(.63);}60%{transform:translateY(4px) scale(1.13);}to{transform:none;opacity:1;}}'
     ].join('\n'),
     init: function reactions(root) {
       const key = root.querySelector('.nu-key'),
@@ -307,6 +323,7 @@ export default [
         const choice = e.target.closest('button');
         if (!choice) return;
         const reaction = choice.getAttribute('aria-label');
+        key.style.setProperty('--nu-from', (Array.from(tray.children).indexOf(choice) - 1) * 38 + 'px');
         key.replaceChildren(choice.querySelector('svg').cloneNode(true));
         key.setAttribute('aria-label', 'Reaction: ' + reaction);
         key.focus({ preventScroll: true });
@@ -318,6 +335,21 @@ export default [
           e.preventDefault();
           open(false);
           key.focus({ preventScroll: true });
+        } else if (
+          !tray.hidden &&
+          tray.contains(e.target) &&
+          ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)
+        ) {
+          e.preventDefault();
+          const options = Array.from(tray.children);
+          const step = e.key === 'ArrowRight' ? 1 : -1;
+          const i =
+            e.key === 'Home'
+              ? 0
+              : e.key === 'End'
+                ? options.length - 1
+                : (options.indexOf(e.target) + step + options.length) % options.length;
+          options[i].focus({ preventScroll: true });
         } else if (e.key === 'ArrowDown' && e.target === key) {
           e.preventDefault();
           open(true);

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Direct Entry</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='direct-entry'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='direct-entry'],
+[data-numen='direct-entry'] *,
+[data-numen='direct-entry'] *::after,
+[data-numen='direct-entry'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='direct-entry'] button,
+[data-numen='direct-entry'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='direct-entry'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='direct-entry'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='direct-entry'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='direct-entry'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='direct-entry'] [hidden] {
+  display: none !important;
+}
+[data-numen='direct-entry'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='direct-entry'] {
+  display: inline-grid;
+  width: min(240px, 100%);
+  color: var(--nu-light);
+  gap: 10px;
+  font-weight: 550;
+}
+[data-numen='direct-entry'] .nu-track {
+  background: #0b0b0d;
+  box-shadow: inset 0 0 0 1px #505052;
+  border-radius: 16px;
+  position: relative;
+}
+[data-numen='direct-entry'] small {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #b5b4b1;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+[data-numen='direct-entry'] .nu-cap {
+  color: #c6c5c2;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+[data-numen='direct-entry'] .nu-face {
+  background: linear-gradient(180deg, #f9f8f6, #cbcacb);
+  color: #171719;
+  box-shadow:
+    0 2px 6px #0005,
+    inset 0 1px 0 #fff8;
+}
+[data-numen='direct-entry'] {
+  width: 205px;
+  gap: 0;
+}
+[data-numen='direct-entry'] .nu-track {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+  height: 53px;
+  padding: 0 12px;
+  border-radius: 12px;
+  transition:
+    height 0.3s var(--nu-ease),
+    box-shadow 0.3s;
+}
+[data-numen='direct-entry'] input {
+  width: 100%;
+  height: 100%;
+  font-size: 23px;
+  min-width: 0;
+  outline: 0;
+  caret-color: var(--nu-accent);
+}
+[data-numen='direct-entry'] input:focus-visible {
+  outline: none;
+}
+[data-numen='direct-entry'] input::selection {
+  background: #626267;
+  color: white;
+}
+[data-numen='direct-entry'] .nu-track span {
+  font-size: 13px;
+  color: #b9b8b5;
+}
+[data-numen='direct-entry'] small {
+  height: 25px;
+  padding-top: 10px;
+  overflow: hidden;
+  transition:
+    height 0.3s,
+    padding 0.3s;
+}
+[data-numen='direct-entry'] .nu-pad {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 0.35s var(--nu-ease),
+    opacity 0.26s;
+  opacity: 0;
+  width: 100%;
+}
+[data-numen='direct-entry'] .nu-pad div {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 31px;
+}
+[data-numen='direct-entry'] button {
+  background: #29292c;
+  border-radius: 6px;
+  margin: 2px;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.16s,
+    color 0.16s;
+  font-size: 14px;
+}
+[data-numen='direct-entry'] button:focus-visible {
+  outline-offset: -2px;
+}
+[data-numen='direct-entry'] button:hover,
+[data-numen='direct-entry'] button:active {
+  color: #121214;
+  background: #eee;
+}
+[data-numen='direct-entry'] button:active {
+  scale: 0.93;
+}
+[data-numen='direct-entry'][data-edit] .nu-pad button {
+  animation: nu-direct-entry-key 0.28s var(--nu-ease) backwards;
+}
+[data-numen='direct-entry'][data-edit] .nu-pad button:nth-child(n + 4) {
+  animation-delay: 35ms;
+}
+[data-numen='direct-entry'][data-edit] .nu-pad button:nth-child(n + 7) {
+  animation-delay: 70ms;
+}
+[data-numen='direct-entry'][data-edit] .nu-pad button:nth-child(n + 10) {
+  animation-delay: 105ms;
+}
+@keyframes nu-direct-entry-key {
+  from {
+    transform: translateY(-5px);
+    opacity: 0;
+  }
+}
+[data-numen='direct-entry'] [data-key='check'] {
+  color: var(--nu-accent);
+}
+[data-numen='direct-entry'][data-edit] .nu-pad {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+[data-numen='direct-entry'][data-edit] .nu-track {
+  height: 40px;
+  box-shadow: inset 0 0 0 1px var(--nu-light);
+}
+[data-numen='direct-entry'][data-edit] small {
+  height: 0;
+  padding: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='direct-entry'],
+  [data-numen='direct-entry'] *,
+  [data-numen='direct-entry'] *::before,
+  [data-numen='direct-entry'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="direct-entry">
+  <span class="nu-cap">Quantity</span>
+  <div class="nu-track">
+    <input
+      aria-label="Quantity in pieces"
+      type="text"
+      inputmode="none"
+      autocomplete="off"
+      value="12"
+      maxlength="3"
+    />
+    <span>pcs</span>
+  </div>
+  <div class="nu-pad" role="group" aria-label="Numeric keypad" inert>
+    <div>
+      <button type="button" data-key="1">1</button>
+      <button type="button" data-key="2">2</button>
+      <button type="button" data-key="3">3</button>
+      <button type="button" data-key="4">4</button>
+      <button type="button" data-key="5">5</button>
+      <button type="button" data-key="6">6</button>
+      <button type="button" data-key="7">7</button>
+      <button type="button" data-key="8">8</button>
+      <button type="button" data-key="9">9</button>
+      <button type="button" data-key="erase" aria-label="Backspace">
+        <svg
+          class="nu-icon nu-erase"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 5h12v14H9l-7-7ZM12 9l5 6m0-6-5 6" />
+        </svg>
+      </button>
+      <button type="button" data-key="0">0</button>
+      <button type="button" data-key="check" aria-label="Confirm">
+        <svg
+          class="nu-icon nu-check"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4.5 12.5 9.5 17.5 20 6.5" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <small>Enter exact quantity</small>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="direct-entry"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function direct(root) {
+    const field = root.querySelector('input'),
+      pad = root.querySelector('.nu-pad');
+    let saved = field.value,
+      replaceOnEntry = false;
+    function open() {
+      if (root.hasAttribute('data-edit')) return;
+      root.setAttribute('data-edit', '');
+      pad.inert = false;
+      replaceOnEntry = true;
+      field.select();
+    }
+    function finish(cancel = false) {
+      if (!root.hasAttribute('data-edit')) return;
+      const number = Number(field.value);
+      const next =
+        cancel || !Number.isInteger(number) || number < 1 || number > 999
+          ? saved
+          : String(number);
+      const changed = next !== saved;
+      field.value = saved = next;
+      root.removeAttribute('data-edit');
+      pad.inert = true;
+      if (root.contains(document.activeElement)) document.activeElement.blur();
+      if (changed)
+        root.dispatchEvent(
+          new CustomEvent('numen:change', {
+            bubbles: true,
+            detail: { value: Number(next) }
+          })
+        );
+    }
+    field.addEventListener('focus', open);
+    field.addEventListener('pointerdown', () => {
+      if (root.hasAttribute('data-edit')) replaceOnEntry = false;
+    });
+    field.addEventListener('click', () => {
+      open();
+      if (replaceOnEntry) field.select();
+    });
+    field.addEventListener('keydown', () => {
+      replaceOnEntry = false;
+    });
+    field.addEventListener('input', () => {
+      replaceOnEntry = false;
+      field.value = field.value.replace(/\D/g, '').slice(0, 3);
+    });
+    // Keep focus on the input. Cancelling pointerdown can also suppress
+    // a touchscreen's click in WebKit, losing the digit entirely.
+    pad.addEventListener('mousedown', (e) => e.preventDefault());
+    pad.addEventListener('click', (e) => {
+      const button = e.target.closest('button');
+      if (!button) return;
+      const key = button.dataset.key;
+      if (key === 'check') return finish();
+      const start = replaceOnEntry ? 0 : field.selectionStart;
+      const end = replaceOnEntry ? field.value.length : field.selectionEnd;
+      replaceOnEntry = false;
+      if (key === 'erase') {
+        field.setRangeText('', start === end ? Math.max(0, start - 1) : start, end, 'end');
+      } else if (field.value.length - (end - start) < 3)
+        field.setRangeText(key, start, end, 'end');
+    });
+    root.addEventListener('keydown', (e) => {
+      if (
+        !e.isComposing &&
+        (e.key === 'Escape' || (e.key === 'Enter' && e.target === field))
+      ) {
+        e.preventDefault();
+        finish(e.key === 'Escape');
+      }
+    });
+    root.addEventListener('focusout', (e) => {
+      if (!root.contains(e.relatedTarget)) finish();
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

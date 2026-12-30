@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Like Burst</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='like-burst'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='like-burst'],
+[data-numen='like-burst'] *,
+[data-numen='like-burst'] *::after,
+[data-numen='like-burst'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='like-burst'] button,
+[data-numen='like-burst'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='like-burst'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='like-burst'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='like-burst'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='like-burst'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='like-burst'] [hidden] {
+  display: none !important;
+}
+[data-numen='like-burst'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='like-burst'] .nu-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  min-width: 118px;
+  padding: 0 23px;
+  border-radius: 99px;
+  background: var(--nu-light);
+  color: var(--nu-dark);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  isolation: isolate;
+}
+[data-numen='like-burst'] .nu-key:active {
+  scale: 0.973;
+}
+[data-numen='like-burst'] .nu-key {
+  background: var(--nu-dark);
+  color: var(--nu-light);
+  box-shadow: inset 0 0 0 1.2px #848481;
+}
+[data-numen='like-burst'] .nu-key {
+  min-width: 122px;
+}
+[data-numen='like-burst'] .nu-key i {
+  position: relative;
+}
+[data-numen='like-burst'] span {
+  display: inline-block;
+}
+[data-numen='like-burst'] .nu-key[aria-pressed='true'] i > .nu-heart {
+  fill: var(--nu-accent);
+  color: var(--nu-accent);
+  animation: nu-like-burst-pop 0.55s both;
+}
+[data-numen='like-burst'] .nu-key[aria-pressed='true'] span {
+  animation: nu-like-burst-count 0.41s var(--nu-ease);
+}
+[data-numen='like-burst'] .nu-key i b {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: nu-like-burst-fly 0.87s var(--nu-ease) both;
+}
+[data-numen='like-burst'] .nu-key i b .nu-icon {
+  animation: none;
+  width: 9px;
+  height: 9px;
+  fill: currentColor;
+  color: var(--nu-accent);
+}
+[data-numen='like-burst'] .nu-key i b:nth-child(3n) {
+  color: var(--nu-light);
+  transform-origin: 45% 45%;
+}
+[data-numen='like-burst'] .nu-key i b:nth-child(3n) svg {
+  color: inherit;
+  width: 6px;
+  height: 6px;
+}
+@keyframes nu-like-burst-pop {
+  0% {
+    scale: 1;
+  }
+  26% {
+    scale: 0.62;
+  }
+  54% {
+    scale: 1.55;
+    rotate: -13deg;
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes nu-like-burst-count {
+  from {
+    transform: translateY(35%);
+    opacity: 0.2;
+  }
+}
+@keyframes nu-like-burst-fly {
+  0% {
+    opacity: 0;
+    scale: 0.16;
+  }
+  22%,
+  52% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate(calc(var(--x) * 0.95), calc(var(--y) - 5px)) rotate(var(--angle));
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(var(--angle));
+    scale: 0.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='like-burst'],
+  [data-numen='like-burst'] *,
+  [data-numen='like-burst'] *::before,
+  [data-numen='like-burst'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="like-burst" data-radius="40">
+  <button class="nu-key" type="button" aria-label="Like" aria-pressed="false">
+    <i>
+      <svg
+        class="nu-icon nu-heart"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M20.5 5.4a5.1 5.1 0 0 0-7.3 0L12 6.6l-1.2-1.2a5.15 5.15 0 0 0-7.3 7.3L12 21l8.5-8.3a5.15 5.15 0 0 0 0-7.3Z"
+        />
+      </svg>
+    </i>
+    <span aria-live="polite">128</span>
+  </button>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="like-burst"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function like(root) {
+    const key = root.querySelector('button'),
+      holder = key.querySelector('i'),
+      count = key.querySelector('span');
+    const heart = holder.querySelector('svg');
+    let cleanup;
+    key.addEventListener('click', () => {
+      const liked = key.getAttribute('aria-pressed') !== 'true';
+      key.setAttribute('aria-pressed', String(liked));
+      count.textContent = String(Number(count.textContent) + (liked ? 1 : -1));
+      clearTimeout(cleanup);
+      holder.replaceChildren(heart);
+      if (!liked || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const burst = document.createDocumentFragment();
+      const distance = Number(root.dataset.radius);
+      for (let i = 0; i < 11; i++) {
+        const dot = document.createElement('b');
+        const theta = (i / 11) * Math.PI * 2;
+        const length = distance * (0.76 + ((i * 17) % 19) / 36);
+        dot.style.setProperty('--x', Math.cos(theta) * length + 'px');
+        dot.style.setProperty('--y', Math.sin(theta) * length - 13 + 'px');
+        dot.style.setProperty('--angle', Math.round(Math.cos(theta) * 57) + 'deg');
+        dot.style.animationDelay = (i % 4) * 32 + 'ms';
+        dot.append(heart.cloneNode(true));
+        burst.append(dot);
+      }
+      holder.append(burst);
+      cleanup = setTimeout(() => holder.replaceChildren(heart), 1050);
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

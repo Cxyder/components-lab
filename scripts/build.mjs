@@ -41,7 +41,7 @@ export async function build() {
   // Embed one copy of the license for the catalogue. Each exported file
   // or clipboard fragment is also self-contained when used on its own.
   const module = [
-    '// Generated from numen-ui. Rebuild with npm run build.',
+    '// Generated from components-lab. Rebuild with npm run build.',
     'export const license = ' + JSON.stringify(license) + ';',
     'export const collection = [\n' + specs.join(',\n') + '\n];',
     'export const { scriptFor, parts, fileFor } = (' +

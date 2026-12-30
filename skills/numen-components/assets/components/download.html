@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Download</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='download'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='download'],
+[data-numen='download'] *,
+[data-numen='download'] *::after,
+[data-numen='download'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='download'] button,
+[data-numen='download'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='download'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='download'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='download'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='download'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='download'] [hidden] {
+  display: none !important;
+}
+[data-numen='download'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='download'] .nu-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  min-width: 118px;
+  padding: 0 23px;
+  border-radius: 99px;
+  background: var(--nu-light);
+  color: var(--nu-dark);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  isolation: isolate;
+}
+[data-numen='download'] .nu-key:active {
+  scale: 0.973;
+}
+[data-numen='download'] .nu-key {
+  background: var(--nu-dark);
+  color: var(--nu-light);
+  box-shadow: inset 0 0 0 1.2px #848481;
+}
+[data-numen='download'] .nu-key {
+  width: 126px;
+  overflow: hidden;
+  transition:
+    color 0.25s,
+    scale 0.2s;
+}
+[data-numen='download'] .nu-key:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--nu-accent);
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+}
+[data-numen='download'] .nu-key span {
+  min-width: 54px;
+  padding: 3px 4px;
+  position: relative;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+[data-numen='download'][data-busy]:not([data-done]) .nu-key span {
+  background: #17171a;
+  color: var(--nu-light);
+}
+[data-numen='download'] .nu-check,
+[data-numen='download'][data-done] .nu-download {
+  display: none;
+}
+[data-numen='download'][data-done] .nu-check {
+  display: block;
+  animation: nu-download-appear 0.43s cubic-bezier(0.22, 1.56, 0.36, 1);
+}
+[data-numen='download'][data-busy]:not([data-done]) .nu-download {
+  animation: nu-download-sink 0.63s ease-in-out alternate infinite;
+  color: var(--nu-light);
+}
+[data-numen='download'][data-filled] .nu-download {
+  color: var(--nu-dark);
+}
+@keyframes nu-download-appear {
+  from {
+    transform: translateY(4px) scale(0.5);
+    opacity: 0;
+  }
+}
+@keyframes nu-download-sink {
+  to {
+    transform: translateY(2px);
+  }
+}
+[data-numen='download'][data-done] .nu-key {
+  color: var(--nu-dark);
+}
+[data-numen='download']:not([data-busy]) .nu-key:before {
+  transition: transform 0.32s var(--nu-ease);
+  transform-origin: right;
+}
+[data-numen='download'] .nu-live {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='download'],
+  [data-numen='download'] *,
+  [data-numen='download'] *::before,
+  [data-numen='download'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="download">
+  <button class="nu-key" type="button" aria-label="Simulate download">
+    <svg
+      class="nu-icon nu-download"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+    ><svg
+      class="nu-icon nu-check"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4.5 12.5 9.5 17.5 20 6.5" />
+    </svg>
+    <span>Get</span>
+  </button>
+  <span class="nu-live" role="status"></span>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="download"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function download(root) {
+    const key = root.querySelector('button'),
+      title = key.querySelector('span');
+    const status = root.querySelector('[role=status]');
+    key.addEventListener('click', () => {
+      if (root.hasAttribute('data-busy')) return;
+      root.setAttribute('data-busy', '');
+      key.setAttribute('aria-busy', 'true');
+      status.textContent = 'Downloading';
+      const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const start = performance.now();
+      let last = -1;
+      function update(time) {
+        if (!root.isConnected) return;
+        const value = Math.min(1, Math.max(0, (time - start) / 1560));
+        const percent = Math.floor(value * 100);
+        if (percent >= 26 && last < 26 && !quiet) root.setAttribute('data-filled', '');
+        if (percent !== last) title.textContent = (last = percent) + '%';
+        if (!quiet || value === 1) key.style.setProperty('--progress', value.toFixed(4));
+        if (value < 1) return requestAnimationFrame(update);
+        key.setAttribute('aria-busy', 'false');
+        root.setAttribute('data-done', '');
+        title.textContent = 'Got it';
+        status.textContent = 'Download complete';
+        setTimeout(() => {
+          root.removeAttribute('data-busy');
+          root.removeAttribute('data-filled');
+          root.removeAttribute('data-done');
+          key.style.removeProperty('--progress');
+          title.textContent = 'Get';
+          status.textContent = '';
+        }, 1250);
+      }
+      requestAnimationFrame(update);
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

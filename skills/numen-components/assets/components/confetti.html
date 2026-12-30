@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Confetti</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='confetti'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='confetti'],
+[data-numen='confetti'] *,
+[data-numen='confetti'] *::after,
+[data-numen='confetti'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='confetti'] button,
+[data-numen='confetti'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='confetti'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='confetti'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='confetti'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='confetti'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='confetti'] [hidden] {
+  display: none !important;
+}
+[data-numen='confetti'] .nu-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  min-width: 118px;
+  padding: 0 23px;
+  border-radius: 99px;
+  background: var(--nu-light);
+  color: var(--nu-dark);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  isolation: isolate;
+}
+[data-numen='confetti'] .nu-key:active {
+  scale: 0.973;
+}
+[data-numen='confetti'] .nu-key {
+  background: var(--nu-dark);
+  color: var(--nu-light);
+  box-shadow: inset 0 0 0 1.2px #848481;
+}
+[data-numen='confetti'] i {
+  pointer-events: none;
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 5px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--nu-accent);
+  animation: nu-confetti-launch var(--time) linear both;
+}
+[data-numen='confetti'] i:nth-child(3n) {
+  background: #ffc1a8;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+}
+[data-numen='confetti'] i:nth-child(3n + 1) {
+  background: var(--nu-light);
+}
+[data-numen='confetti'][data-party] span {
+  animation: nu-confetti-yay 0.42s var(--nu-ease);
+}
+@keyframes nu-confetti-launch {
+  0% {
+    transform: translate(0, 0) scale(0.25);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.05, 0.67, 0.46, 1);
+  }
+  44% {
+    transform: translate(calc(var(--dx) * 0.68), var(--h)) rotate(190deg);
+    animation-timing-function: cubic-bezier(0.35, 0.03, 0.87, 0.58);
+  }
+  68% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), 24px) rotate(var(--spin)) rotateY(290deg);
+    opacity: 0;
+  }
+}
+@keyframes nu-confetti-yay {
+  from {
+    opacity: 0;
+    scale: 0.44;
+  }
+  65% {
+    scale: 1.32;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='confetti'],
+  [data-numen='confetti'] *,
+  [data-numen='confetti'] *::before,
+  [data-numen='confetti'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="confetti" data-pieces="27" data-height="65">
+  <button class="nu-key" type="button"><span aria-live="polite">Claim</span></button>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="confetti"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function celebrate(root) {
+    const key = root.querySelector('button'),
+      label = key.querySelector('span');
+    key.addEventListener('click', () => {
+      if (root.hasAttribute('data-party')) return;
+      root.setAttribute('data-party', '');
+      label.textContent = 'Yay!';
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const pieces = document.createDocumentFragment();
+        const total = Number(root.dataset.pieces);
+        const height = Number(root.dataset.height);
+        for (let n = 0; n < total; n++) {
+          const piece = document.createElement('i');
+          // Spread the particles across the fan before jittering each path.
+          const side = ((n + Math.random()) / total) * 2 - 1;
+          piece.style.setProperty('--dx', Math.round(side * 84) + 'px');
+          piece.style.setProperty(
+            '--h',
+            Math.round(-height * (0.7 + Math.random() * 0.3 - 0.29 * side * side)) + 'px'
+          );
+          piece.style.setProperty(
+            '--spin',
+            Math.round((n % 2 ? 1 : -1) * (320 + Math.random() * 490)) + 'deg'
+          );
+          piece.style.animationDelay = (n % 5) * 13 + 'ms';
+          piece.style.setProperty('--time', Math.round(880 + Math.random() * 590) + 'ms');
+          pieces.append(piece);
+        }
+        key.append(pieces);
+      }
+      setTimeout(() => {
+        key.querySelectorAll('i').forEach((el) => el.remove());
+        label.textContent = 'Claim';
+        root.removeAttribute('data-party');
+      }, 1700);
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Fill Sweep</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='fill-sweep'] {
+  --nu-sweep: 520ms;
+}
+[data-numen='fill-sweep'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='fill-sweep'],
+[data-numen='fill-sweep'] *,
+[data-numen='fill-sweep'] *::after,
+[data-numen='fill-sweep'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='fill-sweep'] button,
+[data-numen='fill-sweep'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='fill-sweep'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='fill-sweep'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='fill-sweep'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='fill-sweep'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='fill-sweep'] [hidden] {
+  display: none !important;
+}
+[data-numen='fill-sweep'] .nu-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  min-width: 118px;
+  padding: 0 23px;
+  border-radius: 99px;
+  background: var(--nu-light);
+  color: var(--nu-dark);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  isolation: isolate;
+}
+[data-numen='fill-sweep'] .nu-key:active {
+  scale: 0.973;
+}
+[data-numen='fill-sweep'] .nu-key {
+  background: var(--nu-dark);
+  color: var(--nu-light);
+  box-shadow: inset 0 0 0 1.2px #848481;
+}
+[data-numen='fill-sweep'] .nu-key {
+  overflow: hidden;
+  transition:
+    color 0.2s 0.055s,
+    scale 0.2s;
+}
+[data-numen='fill-sweep'] .nu-key::before {
+  content: '';
+  position: absolute;
+  inset: 0 -18%;
+  border-radius: 100px;
+  background: var(--nu-accent);
+  transform: translateX(107%);
+  transition: transform calc(var(--nu-sweep) * 0.88) cubic-bezier(0.36, 0.03, 0.18, 1);
+  z-index: -1;
+}
+[data-numen='fill-sweep'][data-hot] .nu-key {
+  color: var(--nu-dark);
+}
+[data-numen='fill-sweep'][data-hot] .nu-key::before {
+  transform: none;
+  animation: nu-fill-sweep-enter var(--nu-sweep) cubic-bezier(0.23, 0.71, 0.18, 1);
+}
+@keyframes nu-fill-sweep-enter {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='fill-sweep'],
+  [data-numen='fill-sweep'] *,
+  [data-numen='fill-sweep'] *::before,
+  [data-numen='fill-sweep'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="fill-sweep"><button class="nu-key" type="button">Hover</button></div>
+
+<script>
+document.querySelectorAll('[data-numen="fill-sweep"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function interactive(root) {
+    const button = root.querySelector('button');
+    let reset,
+      inside = false;
+    function show() {
+      clearTimeout(reset);
+      root.setAttribute('data-hot', '');
+    }
+    function hide() {
+      clearTimeout(reset);
+      root.removeAttribute('data-hot');
+    }
+    button.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') {
+        inside = true;
+        show();
+      }
+    });
+    button.addEventListener('pointerleave', (event) => {
+      inside = false;
+      if (event.pointerType !== 'touch' && !button.matches(':focus-visible')) hide();
+    });
+    button.addEventListener('pointercancel', () => {
+      inside = false;
+      hide();
+    });
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) show();
+    });
+    button.addEventListener('blur', () => {
+      if (!inside) hide();
+    });
+    button.addEventListener('click', () => {
+      show();
+      if (!inside && !button.matches(':focus-visible')) reset = setTimeout(hide, 1300);
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Shine</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='shine'] {
+  --nu-glint: 770ms;
+}
+[data-numen='shine'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='shine'],
+[data-numen='shine'] *,
+[data-numen='shine'] *::after,
+[data-numen='shine'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='shine'] button,
+[data-numen='shine'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='shine'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='shine'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='shine'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='shine'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='shine'] [hidden] {
+  display: none !important;
+}
+[data-numen='shine'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='shine'] .nu-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  min-width: 118px;
+  padding: 0 23px;
+  border-radius: 99px;
+  background: var(--nu-light);
+  color: var(--nu-dark);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  isolation: isolate;
+}
+[data-numen='shine'] .nu-key:active {
+  scale: 0.973;
+}
+[data-numen='shine'] i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+}
+[data-numen='shine'] i:before {
+  content: '';
+  position: absolute;
+  width: 60%;
+  inset: -1px auto -1px 0;
+  background: linear-gradient(
+    90deg,
+    transparent 3%,
+    #ffb29477 17%,
+    #fff 22% 26%,
+    transparent 29% 33%,
+    var(--nu-accent) 52%,
+    #ffd1bd 65%,
+    transparent
+  );
+  transform: translateX(-130%) skew(-19deg);
+}
+[data-numen='shine'][data-hot] i:before {
+  animation: nu-shine-light var(--nu-glint) cubic-bezier(0.28, 0.65, 0.38, 1) both;
+}
+[data-numen='shine'] svg {
+  position: absolute;
+  color: var(--nu-accent);
+  width: 18px;
+  height: 18px;
+  top: -10px;
+  left: -4px;
+  scale: 0;
+}
+[data-numen='shine'] svg + svg {
+  left: auto;
+  top: auto;
+  bottom: -6px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
+}
+[data-numen='shine'][data-hot] svg {
+  animation: nu-shine-glint 0.71s 0.08s ease-out both;
+}
+[data-numen='shine'][data-hot] svg + svg {
+  animation-delay: calc(var(--nu-glint) * 0.505);
+}
+@keyframes nu-shine-light {
+  to {
+    transform: translateX(201%) skew(-19deg);
+  }
+}
+@keyframes nu-shine-glint {
+  0% {
+    scale: 0.1;
+    opacity: 0;
+    rotate: -18deg;
+  }
+  38% {
+    scale: 1;
+    opacity: 1;
+    rotate: 34deg;
+  }
+  100% {
+    scale: 0.15;
+    opacity: 0;
+    rotate: 119deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='shine'],
+  [data-numen='shine'] *,
+  [data-numen='shine'] *::before,
+  [data-numen='shine'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="shine">
+  <button class="nu-key" type="button">
+    <i></i>
+    Go Pro
+    <svg
+      class="nu-icon nu-sparkle"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      stroke="currentColor"
+      stroke-width="1.3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path
+        d="M12 1C13.4 9 15 10.6 23 12c-8 1.4-9.6 3-11 11C10.6 15 9 13.4 1 12 9 10.6 10.6 9 12 1Z"
+      /></svg
+    ><svg
+      class="nu-icon nu-sparkle"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      stroke="currentColor"
+      stroke-width="1.3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path
+        d="M12 1C13.4 9 15 10.6 23 12c-8 1.4-9.6 3-11 11C10.6 15 9 13.4 1 12 9 10.6 10.6 9 12 1Z"
+      />
+    </svg>
+  </button>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="shine"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function interactive(root) {
+    const button = root.querySelector('button');
+    let reset,
+      inside = false;
+    function show() {
+      clearTimeout(reset);
+      root.setAttribute('data-hot', '');
+    }
+    function hide() {
+      clearTimeout(reset);
+      root.removeAttribute('data-hot');
+    }
+    button.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') {
+        inside = true;
+        show();
+      }
+    });
+    button.addEventListener('pointerleave', (event) => {
+      inside = false;
+      if (event.pointerType !== 'touch' && !button.matches(':focus-visible')) hide();
+    });
+    button.addEventListener('pointercancel', () => {
+      inside = false;
+      hide();
+    });
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) show();
+    });
+    button.addEventListener('blur', () => {
+      if (!inside) hide();
+    });
+    button.addEventListener('click', () => {
+      show();
+      if (!inside && !button.matches(':focus-visible')) reset = setTimeout(hide, 1300);
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

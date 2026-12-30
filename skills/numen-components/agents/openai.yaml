@@ -1,0 +1,4 @@
+interface:
+  display_name: "Numen Components"
+  short_description: "Use polished buttons and quantity controls on the web"
+  default_prompt: "Use $numen-components to choose and adapt suitable interactions for this website."

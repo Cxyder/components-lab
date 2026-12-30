@@ -41,3 +41,50 @@ test('Published code and downloaded examples use identical markup, styles and be
     assert.equal(typeof item.mount, 'function');
   }
 });
+
+test('The installable skill includes the exact downloadable file for each control', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const { indexFor } = await import('../scripts/sync-skill.mjs');
+  const { collection, fileFor, license } = await import('../dist/collection.mjs');
+  const home = new URL('../skills/numen-components/', import.meta.url);
+  const local = (path) => readFile(new URL(path, home), 'utf8');
+  assert.match(await local('SKILL.md'), /^---\r?\nname: numen-components\r?\ndescription: /);
+  assert.match(await local('agents/openai.yaml'), /\$numen-components/);
+  assert.equal((await local('LICENSE')).trim(), license);
+  for (const name of ['SKILL.md', 'references/catalog.md', 'references/integration.md']) {
+    const text = await local(name);
+    assert.doesNotMatch(text, /\bTODO\b/);
+    for (const [, url] of text.matchAll(/\]\(([^)]+)\)/g)) {
+      const dest = new URL(url, new URL(name, home));
+      assert.ok(dest.href.startsWith(home.href));
+      assert.ok((await readFile(dest)).length > 0);
+    }
+  }
+  assert.equal(
+    await local('references/catalog.md'),
+    indexFor(collection),
+    'Update skill index with npm run sync:skill'
+  );
+  const inventory = await readdir(new URL('assets/components/', home));
+  assert.deepEqual(inventory.sort(), collection.map((item) => item.id + '.html').sort());
+  for (const item of collection) {
+    assert.equal(
+      await local('assets/components/' + item.id + '.html'),
+      fileFor(item),
+      'Update ' + item.id + ' with npm run sync:skill'
+    );
+    for (const k of item.parameters || []) {
+      const suffix = k.unit === '%' ? '' : k.unit;
+      if (k.attribute) {
+        assert.ok(item.html.includes('data-' + k.key + '="' + k.value + '"'), item.id);
+        assert.ok(item.mount.toString().includes('dataset.' + k.key), item.id + ' must use ' + k.key);
+      } else {
+        assert.ok(item.css.includes('--nu-' + k.key + ': ' + k.value + suffix + ';'), item.id);
+        assert.ok(
+          (item.css + item.mount).includes('var(--nu-' + k.key + ')'),
+          item.id + ' must use ' + k.key
+        );
+      }
+    }
+  }
+});

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Load to Check</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='load-to-check'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='load-to-check'],
+[data-numen='load-to-check'] *,
+[data-numen='load-to-check'] *::after,
+[data-numen='load-to-check'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='load-to-check'] button,
+[data-numen='load-to-check'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='load-to-check'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='load-to-check'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='load-to-check'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='load-to-check'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='load-to-check'] [hidden] {
+  display: none !important;
+}
+[data-numen='load-to-check'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='load-to-check'] .nu-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  min-width: 118px;
+  padding: 0 23px;
+  border-radius: 99px;
+  background: var(--nu-light);
+  color: var(--nu-dark);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  isolation: isolate;
+}
+[data-numen='load-to-check'] .nu-key:active {
+  scale: 0.973;
+}
+[data-numen='load-to-check'] .nu-key {
+  width: 126px;
+  padding: 0;
+  background: transparent;
+}
+[data-numen='load-to-check'] .nu-key:before {
+  content: '';
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background: var(--nu-light);
+  clip-path: inset(0 0 round 24px);
+  transition:
+    clip-path 0.4s cubic-bezier(0.27, 0.75, 0.22, 1),
+    background-color 0.24s;
+}
+[data-numen='load-to-check'] span {
+  transition:
+    opacity 0.16s 0.09s,
+    transform 0.33s 0.08s var(--nu-ease);
+}
+[data-numen='load-to-check'] i {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  opacity: 0;
+  border-radius: 50%;
+  border: 3px solid #0002;
+  border-top-color: var(--nu-accent);
+  border-right-color: var(--nu-accent);
+  transition: opacity 0.19s;
+}
+[data-numen='load-to-check'] .nu-check {
+  position: absolute;
+  scale: 0;
+  width: 27px;
+  height: 27px;
+  stroke-width: 2.6;
+  transition: scale 0.34s cubic-bezier(0.15, 1.66, 0.35, 1);
+}
+[data-numen='load-to-check'][data-status] .nu-key:before {
+  clip-path: inset(0 39px round 24px);
+}
+[data-numen='load-to-check'][data-status] span {
+  opacity: 0;
+  transform: scale(0.76);
+  transition-delay: 0s;
+}
+[data-numen='load-to-check'][data-status='busy'] i {
+  opacity: 1;
+  transition-delay: 0.09s;
+  animation: nu-load-to-check-turn 0.72s linear infinite;
+}
+[data-numen='load-to-check'][data-status='done'] .nu-key:before {
+  background: var(--nu-accent);
+}
+[data-numen='load-to-check'][data-status='done'] .nu-check {
+  scale: 1;
+  transition-delay: 35ms;
+}
+[data-numen='load-to-check'][data-status='done'] .nu-check path {
+  stroke-dasharray: 30;
+  animation: nu-load-to-check-draw 0.36s 0.08s var(--nu-ease) backwards;
+}
+@keyframes nu-load-to-check-draw {
+  from {
+    stroke-dashoffset: 30;
+  }
+}
+@keyframes nu-load-to-check-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='load-to-check'],
+  [data-numen='load-to-check'] *,
+  [data-numen='load-to-check'] *::before,
+  [data-numen='load-to-check'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="load-to-check">
+  <button class="nu-key" type="button" aria-label="Submit">
+    <span>Submit</span>
+    <i></i>
+    <svg
+      class="nu-icon nu-check"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4.5 12.5 9.5 17.5 20 6.5" />
+    </svg>
+  </button>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="load-to-check"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function submit(root) {
+    const key = root.querySelector('button');
+    key.addEventListener('click', () => {
+      if (root.dataset.status) return;
+      key.setAttribute('aria-busy', 'true');
+      root.dataset.status = 'busy';
+      setTimeout(() => {
+        root.dataset.status = 'done';
+        key.setAttribute('aria-busy', 'false');
+        key.setAttribute('aria-label', 'Done');
+      }, 1120);
+      setTimeout(() => {
+        delete root.dataset.status;
+        key.setAttribute('aria-label', 'Submit');
+      }, 2280);
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

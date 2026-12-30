@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Stock Selector</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='stock-selector'] {
+  --nu-rise: 230ms;
+}
+[data-numen='stock-selector'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='stock-selector'],
+[data-numen='stock-selector'] *,
+[data-numen='stock-selector'] *::after,
+[data-numen='stock-selector'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='stock-selector'] button,
+[data-numen='stock-selector'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='stock-selector'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='stock-selector'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='stock-selector'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='stock-selector'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='stock-selector'] [hidden] {
+  display: none !important;
+}
+[data-numen='stock-selector'] {
+  display: inline-grid;
+  width: min(240px, 100%);
+  color: var(--nu-light);
+  gap: 10px;
+  font-weight: 550;
+}
+[data-numen='stock-selector'] .nu-track {
+  background: #0b0b0d;
+  box-shadow: inset 0 0 0 1px #505052;
+  border-radius: 16px;
+  position: relative;
+}
+[data-numen='stock-selector'] small {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #b5b4b1;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+[data-numen='stock-selector'] .nu-cap {
+  color: #c6c5c2;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+[data-numen='stock-selector'] .nu-face {
+  background: linear-gradient(180deg, #f9f8f6, #cbcacb);
+  color: #171719;
+  box-shadow:
+    0 2px 6px #0005,
+    inset 0 1px 0 #fff8;
+}
+[data-numen='stock-selector'] .nu-stock {
+  width: 220px;
+  max-width: 100%;
+  position: relative;
+  padding-top: 43px;
+  container-type: inline-size;
+}
+[data-numen='stock-selector'] .nu-stock div {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+}
+[data-numen='stock-selector'] i {
+  height: 36px;
+  border-radius: 6px;
+  background: #28282a;
+  box-shadow: inset 0 0 0 1px #505054;
+  overflow: hidden;
+  position: relative;
+}
+[data-numen='stock-selector'] i:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fff, #c8c8c8);
+  transform: translateY(102%);
+  transition: transform var(--nu-rise) var(--nu-ease);
+}
+[data-numen='stock-selector'] i[data-filled]:before {
+  transform: none;
+}
+[data-numen='stock-selector'] input {
+  appearance: none;
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 44px;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+}
+[data-numen='stock-selector'] input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: calc((100cqw - 28px) / 8);
+  height: 44px;
+}
+[data-numen='stock-selector'] input::-moz-range-thumb {
+  width: calc((100cqw - 28px) / 8);
+  height: 44px;
+  border: 0;
+}
+[data-numen='stock-selector'] .nu-stock:focus-within {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+[data-numen='stock-selector'] output {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 0;
+  width: 41px;
+  height: 31px;
+  border-radius: 8px;
+  left: clamp(0px, calc((var(--amount, 5) - 0.5) * 12.5% - 20px), calc(100% - 41px));
+  transition: transform 0.24s cubic-bezier(0.24, 0.89, 0.26, 1.08);
+}
+[data-numen='stock-selector'] output:after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  background: #cccccd;
+  transform: rotate(45deg);
+  width: 7px;
+  height: 7px;
+}
+@supports (width: 1cqw) {
+  [data-numen='stock-selector'] output {
+    --nu-center: calc((var(--amount, 5) - 0.5) * (100cqw + 4px) / 8 - 2px);
+    left: 0;
+    transform: translateX(clamp(0px, calc(var(--nu-center) - 20.5px), calc(100cqw - 41px)));
+  }
+  [data-numen='stock-selector'] output:after {
+    transform: translateX(clamp(-8px, calc(var(--nu-center) - 20.5px), 0px))
+      translateX(clamp(0px, calc(var(--nu-center) - 100cqw + 20.5px), 8px)) rotate(45deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='stock-selector'],
+  [data-numen='stock-selector'] *,
+  [data-numen='stock-selector'] *::before,
+  [data-numen='stock-selector'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="stock-selector">
+  <span class="nu-cap">8 available</span>
+  <div class="nu-stock">
+    <output class="nu-face">5</output>
+    <div aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+    <input type="range" min="1" max="8" value="5" aria-label="Quantity in stock" />
+  </div>
+  <small>5 selected / 8 available</small>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="stock-selector"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function stock(root) {
+    const field = root.querySelector('input'),
+      bars = root.querySelectorAll('i');
+    function update() {
+      const value = field.valueAsNumber;
+      root.style.setProperty('--amount', value);
+      bars.forEach((bar, i) => bar.toggleAttribute('data-filled', i < value));
+      root.querySelector('output').value = String(value);
+      root.querySelector('small').textContent =
+        value + ' selected / ' + field.max + ' available';
+    }
+    field.addEventListener('input', update);
+    field.addEventListener('change', () =>
+      root.dispatchEvent(
+        new CustomEvent('numen:change', {
+          bubbles: true,
+          detail: { value: field.valueAsNumber }
+        })
+      )
+    );
+    update();
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

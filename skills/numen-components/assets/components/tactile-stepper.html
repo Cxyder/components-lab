@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Tactile Stepper</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='tactile-stepper'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='tactile-stepper'],
+[data-numen='tactile-stepper'] *,
+[data-numen='tactile-stepper'] *::after,
+[data-numen='tactile-stepper'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='tactile-stepper'] button,
+[data-numen='tactile-stepper'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='tactile-stepper'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='tactile-stepper'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='tactile-stepper'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='tactile-stepper'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='tactile-stepper'] [hidden] {
+  display: none !important;
+}
+[data-numen='tactile-stepper'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='tactile-stepper'] {
+  display: inline-grid;
+  width: min(240px, 100%);
+  color: var(--nu-light);
+  gap: 10px;
+  font-weight: 550;
+}
+[data-numen='tactile-stepper'] .nu-track {
+  background: #0b0b0d;
+  box-shadow: inset 0 0 0 1px #505052;
+  border-radius: 16px;
+  position: relative;
+}
+[data-numen='tactile-stepper'] small {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #b5b4b1;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+[data-numen='tactile-stepper'] .nu-cap {
+  color: #c6c5c2;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+[data-numen='tactile-stepper'] .nu-face {
+  background: linear-gradient(180deg, #f9f8f6, #cbcacb);
+  color: #171719;
+  box-shadow:
+    0 2px 6px #0005,
+    inset 0 1px 0 #fff8;
+}
+[data-numen='tactile-stepper'] .nu-track {
+  width: 218px;
+  max-width: 100%;
+  padding: 7px;
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+}
+[data-numen='tactile-stepper'] button {
+  height: 48px;
+  display: grid;
+  place-items: center;
+  transition:
+    scale 0.18s,
+    filter 0.2s;
+  border-radius: 11px;
+}
+[data-numen='tactile-stepper'] button:first-child {
+  background: linear-gradient(#454447, #28282b);
+  box-shadow: inset 0 0 0 1px #ffffff18;
+}
+[data-numen='tactile-stepper'] button:active {
+  scale: 0.91;
+  filter: brightness(0.85);
+}
+[data-numen='tactile-stepper'] button:focus-visible {
+  outline-offset: 1px;
+}
+[data-numen='tactile-stepper'] .nu-drum {
+  display: block;
+  position: relative;
+  perspective: 160px;
+  overflow: hidden;
+  text-align: center;
+  line-height: 37px;
+  font-size: 30px;
+  font-weight: 530;
+  letter-spacing: -0.03em;
+}
+[data-numen='tactile-stepper'] output {
+  display: block;
+}
+[data-numen='tactile-stepper'] .nu-drum > span {
+  position: absolute;
+  inset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='tactile-stepper'],
+  [data-numen='tactile-stepper'] *,
+  [data-numen='tactile-stepper'] *::before,
+  [data-numen='tactile-stepper'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="tactile-stepper" data-turn="325">
+  <span class="nu-cap">Quantity</span>
+  <div class="nu-track" role="group" aria-label="Quantity">
+    <button type="button" aria-label="Decrease">
+      <svg
+        class="nu-icon nu-minus"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14" />
+      </svg>
+    </button>
+    <span class="nu-drum"><output>1</output></span>
+    <button type="button" aria-label="Increase" class="nu-face">
+      <svg
+        class="nu-icon nu-plus"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14M12 5v14" />
+      </svg>
+    </button>
+  </div>
+  <small>Tap to adjust</small>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="tactile-stepper"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function tactile(root) {
+    const [less, more] = root.querySelectorAll('button'),
+      value = root.querySelector('output');
+    let count = 1,
+      incoming,
+      outgoing;
+    less.disabled = true;
+    function change(delta) {
+      const previous = count;
+      count = Math.max(1, Math.min(99, count + delta));
+      if (count === previous) return;
+      const drum = value.parentElement;
+      incoming?.cancel();
+      outgoing?.cancel();
+      drum.querySelector('span')?.remove();
+      value.value = count;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const old = document.createElement('span');
+        old.setAttribute('aria-hidden', 'true');
+        old.textContent = previous;
+        drum.append(old);
+        const timing = {
+          duration: Number(root.dataset.turn),
+          easing: 'cubic-bezier(.18,.79,.27,1)'
+        };
+        incoming = value.animate(
+          [
+            {
+              transform: 'translateY(' + 100 * delta + '%) rotateX(' + -54 * delta + 'deg)',
+              opacity: 0.32
+            },
+            { transform: 'none', opacity: 1 }
+          ],
+          timing
+        );
+        outgoing = old.animate(
+          [
+            { transform: 'none', opacity: 1 },
+            {
+              transform: 'translateY(' + -100 * delta + '%) rotateX(' + 54 * delta + 'deg)',
+              opacity: 0.18
+            }
+          ],
+          timing
+        );
+        outgoing.onfinish = () => old.remove();
+      }
+      less.disabled = count === 1;
+      more.disabled = count === 99;
+      root.dispatchEvent(
+        new CustomEvent('numen:change', { bubbles: true, detail: { value: count } })
+      );
+    }
+    less.addEventListener('click', () => change(-1));
+    more.addEventListener('click', () => change(1));
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

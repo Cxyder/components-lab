@@ -1,14 +1,58 @@
-# Numen UI
+<a href="https://numenatelier.it/ui-lab">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/components-lab.png">
+    <img src="docs/components-lab.gif" width="100%" alt="Components Lab by Numen. Eight interactive examples, including a spring button, peeling label, theme switch and pack selector. Open the live collection.">
+  </picture>
+</a>
 
-[Open UI Lab](https://numenatelier.it/ui-lab) · [Try the quantity dial](https://numenatelier.it/ui-lab#scroll-picker) · [Try the peel effect](https://numenatelier.it/ui-lab#peel) · [MIT license](LICENSE)
+<p align="center">
+  <a href="https://numenatelier.it/ui-lab"><strong>All 42 live</strong></a>
+  &nbsp; ·
+  <a href="skills/numen-components/references/catalog.md">Source</a>
+  &nbsp; ·
+  <a href="#install-the-agent-skill">Agent skill</a>
+  &nbsp; ·
+  <a href="LICENSE">MIT</a>
+</p>
 
-A collection of 36 buttons and six quantity controls by [Tommaso Marrocco](https://github.com/Cxyder). Each example runs in a single HTML file with scoped CSS and JavaScript. No framework, external assets or runtime dependencies are required.
+**Components Lab** is a collection of 36 buttons and six quantity controls by [Tommaso Marrocco](https://github.com/Cxyder). Each one runs in a single HTML file with scoped CSS and plain JavaScript. No build step or runtime dependencies are required to use it.
 
-## Try a control
+## Try it in the browser
 
-Open a component on UI Lab. Use **Copia tutto** to paste the whole example into the body of an HTML document. Alternatively, download the HTML file and open it locally. If the host application requires separate files, copy the HTML, CSS and JS tabs and run the script after the markup exists.
+1. Open [Numen Components](https://numenatelier.it/ui-lab). Press, drag, hover or use your keyboard.
+2. Select a component name to see its code. The sliders icon opens motion controls on 26 examples.
+3. Choose **Copia tutto** to paste the whole example into a page, or download a standalone HTML file. The code, download and share link include your adjustments.
 
-For example, [Direct Entry](https://numenatelier.it/ui-lab#direct-entry) accepts a quantity by keyboard or keypad. The check mark commits the value. Escape restores the previous quantity.
+| Try a live example                                                                       | What to look for                                                              | Source                                                               |
+| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [Press Down](https://numenatelier.it/ui-lab#press-down?resistance=78&depth=11&bounce=82) | A deeper press and a springier return. Adjust resistance, travel and rebound. | [HTML](skills/numen-components/assets/components/press-down.html)    |
+| [Peel](https://numenatelier.it/ui-lab#peel)                                              | Lift a folded corner to reveal a heart.                                       | [HTML](skills/numen-components/assets/components/peel.html)          |
+| [Confetti](https://numenatelier.it/ui-lab#confetti?pieces=16&height=42)                  | Start with a small burst. Change its height and particle count.               | [HTML](skills/numen-components/assets/components/confetti.html)      |
+| [Scroll Picker](https://numenatelier.it/ui-lab#scroll-picker)                            | Flick the wheel, then fine-tune the stopping distance.                        | [HTML](skills/numen-components/assets/components/scroll-picker.html) |
+
+## Install the agent skill
+
+From your project directory, run the [Skills CLI](https://github.com/vercel-labs/skills) and choose your coding agent.
+
+```sh
+npx skills add Cxyder/components-lab --skill numen-components
+```
+
+For a project with both Codex and Claude Code, you can select them explicitly.
+
+```sh
+npx skills add Cxyder/components-lab --skill numen-components --agent codex claude-code --project
+```
+
+The [skill](skills/numen-components/SKILL.md) includes all 42 examples. It asks compatible agents to prefer suitable controls, adapt them to your design system and preserve your application logic. Once installed, the examples are available offline.
+
+Try this in Codex. In Claude Code, start with `/numen-components`.
+
+> $numen-components Give the checkout button a short, firm press. Keep our color tokens and existing submit handler. Show success only when the order is confirmed.
+
+## Wire it to your app
+
+The examples emit [custom events](skills/numen-components/references/integration.md) for value changes, search, sharing, playback and other actions. For [Direct Entry](https://numenatelier.it/ui-lab#direct-entry), listen for a committed quantity.
 
 ```js
 const quantity = document.querySelector('[data-numen="direct-entry"]');
@@ -17,56 +61,12 @@ quantity.addEventListener('numen:change', ({ detail }) => {
 });
 ```
 
-All examples use a dark demonstration surface. Edit the root variables `--nu-accent`, `--nu-light`, `--nu-dark` and `--nu-ease` in the copied CSS to tune the palette and easing. Keep the scope of each component when editing the selectors.
+Cart, send, loading and delete states demonstrate motion. Connect those states to real outcomes in your application. The Copy component uses the browser clipboard when pressed.
 
-## Events
+[Build and contribute](docs/development.md) · [Event reference](skills/numen-components/references/integration.md) · [All standalone files](skills/numen-components/assets/components)
 
-These custom events bubble from the component root. Every copy keeps its own state.
+## Credits and license
 
-| Component                   | Event            | Detail                                                               |
-| --------------------------- | ---------------- | -------------------------------------------------------------------- |
-| Quantity inputs and Stepper | `numen:change`   | Numeric `value`. Case & Unit also supplies `unit` and total `items`. |
-| Hold to Confirm             | `numen:confirm`  | Fires after 1.2 seconds of uninterrupted input.                      |
-| Slide to Unlock             | `numen:unlock`   | Fires when the handle reaches the end.                               |
-| Search Expand               | `numen:search`   | `query`                                                              |
-| Share Split                 | `numen:share`    | `channel`                                                            |
-| Reactions                   | `numen:reaction` | `reaction`                                                           |
-| Day / Night                 | `numen:theme`    | `night`                                                              |
-| Play / Pause                | `numen:play`     | `playing`                                                            |
+Interaction studies inspired by _6 Creative Quantity Selectors_ by Faros Agency and _36 Ways to Press a Button_ by @awe0_io. Implementation by Numen Atelier.
 
-Actions such as submitting, deleting, purchasing and sending are visual demonstrations. Scripts make no network requests. Connect application behaviour through the public events or your own button handlers. The Copy example writes its `data-text` to the clipboard on click and requires the browser's clipboard permission.
-
-## Develop
-
-Use Node.js 20 or newer. The build uses Prettier to format the code people see. Playwright is a development dependency.
-
-```sh
-npm ci
-npm test
-npx playwright install chromium firefox webkit
-npm run test:browser
-```
-
-- `npm run build` writes one standalone HTML file per example and a portable ES module at `dist/collection.mjs`.
-- `npm test` rebuilds the catalogue and checks unique identifiers, scoped markup, motion preferences, standalone files and the code displayed in the lab.
-- `npm run test:browser` tries all 42 files in Chromium, Firefox and WebKit. It also checks touchscreen interactions in Chromium and WebKit. Run a single engine with `npm run test:browser -- webkit`.
-
-## Add a component
-
-1. Place button definitions in the appropriate interaction family in `src/buttons/`. Quantity selectors live in `src/inputs.mjs`.
-2. Assign a unique, stable `id`. It becomes both the public URL fragment and the style scope.
-3. Put markup, local styles and a self-contained `init(root)` in the definition. Use `&` for the root selector and `NU_` for keyframe prefixes. The build replaces both. Keep setup functions free of module-level dependencies so the copied script also works offline.
-4. Include keyboard, touch and reduced-motion behaviour. Add a test for the new interaction and update the catalogue counts.
-5. Run both test commands. Copy the generated `dist/collection.mjs` into the website's `public/ui-lab/` directory. The website imports this exact module for the live examples, source viewer and HTML downloads. Its layout, routes and branding stay in the website repository.
-
-## Visual references
-
-Interaction studies based on _6 Creative Quantity Selectors_ by Faros Agency and _36 Ways to Press a Button_ by @awe0_io. Implementation by Numen Atelier. The reference videos are excluded.
-
-## License
-
-Copyright (c) 2026 Tommaso Marrocco. The component collection, build scripts, tests and documentation are available under the [MIT License](LICENSE).
-
-You can use the examples in commercial and personal projects. Keep the copyright and license notice with copies or substantial portions of the software. UI Lab includes the notice once at the end of each copied block and in every HTML download.
-
-The Numen name, logos, website and reference videos are outside this repository's license. The `private` flag in `package.json` prevents accidental publication to npm. Use the examples directly or build them locally.
+Copyright (c) 2026 Tommaso Marrocco. The code, skill and documentation use the [MIT License](LICENSE). Keep the copyright and license notice with copies or substantial portions of the software. Numen branding, the showcase website and reference videos are excluded.

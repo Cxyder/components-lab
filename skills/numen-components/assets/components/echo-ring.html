@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Echo Ring</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='echo-ring'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='echo-ring'],
+[data-numen='echo-ring'] *,
+[data-numen='echo-ring'] *::after,
+[data-numen='echo-ring'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='echo-ring'] button,
+[data-numen='echo-ring'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='echo-ring'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='echo-ring'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='echo-ring'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='echo-ring'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='echo-ring'] [hidden] {
+  display: none !important;
+}
+[data-numen='echo-ring'] .nu-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  min-width: 118px;
+  padding: 0 23px;
+  border-radius: 99px;
+  background: var(--nu-light);
+  color: var(--nu-dark);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  isolation: isolate;
+}
+[data-numen='echo-ring'] .nu-key:active {
+  scale: 0.973;
+}
+[data-numen='echo-ring'] .nu-key {
+  background: var(--nu-dark);
+  color: var(--nu-light);
+  box-shadow: inset 0 0 0 1.2px #848481;
+}
+[data-numen='echo-ring'] .nu-key {
+  min-width: 94px;
+}
+[data-numen='echo-ring'] i {
+  position: absolute;
+  inset: 0;
+  border: 1.6px solid var(--nu-accent);
+  border-radius: 99px;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='echo-ring'],
+  [data-numen='echo-ring'] *,
+  [data-numen='echo-ring'] *::before,
+  [data-numen='echo-ring'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="echo-ring" data-gap="125" data-duration="1040">
+  <button class="nu-key" type="button">
+    Ping
+    <i></i>
+    <i></i>
+    <i></i>
+  </button>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="echo-ring"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function echo(root) {
+    const key = root.querySelector('button');
+    const rings = [...root.querySelectorAll('i')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const waves = [];
+    key.addEventListener('click', () => {
+      rings.forEach((element, i) => {
+        waves[i]?.cancel();
+        waves[i] = element.animate(
+          [
+            { opacity: 0, transform: 'scale(1)' },
+            { opacity: 0.85 - i * 0.13, offset: 0.14 },
+            { opacity: 0, transform: reduced.matches ? 'scale(1)' : 'scale(1.48,2.1)' }
+          ],
+          {
+            duration: reduced.matches ? 300 : Number(root.dataset.duration),
+            delay: reduced.matches ? 0 : i * Number(root.dataset.gap),
+            easing: 'cubic-bezier(.24,.63,.3,1)'
+          }
+        );
+      });
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

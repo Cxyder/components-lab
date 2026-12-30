@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · 3D Tilt</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='tilt'] {
+  --nu-angle: 18deg;
+  --nu-return: 520ms;
+}
+[data-numen='tilt'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='tilt'],
+[data-numen='tilt'] *,
+[data-numen='tilt'] *::after,
+[data-numen='tilt'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='tilt'] button,
+[data-numen='tilt'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='tilt'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='tilt'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='tilt'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='tilt'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='tilt'] [hidden] {
+  display: none !important;
+}
+[data-numen='tilt'] .nu-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  min-width: 118px;
+  padding: 0 23px;
+  border-radius: 99px;
+  background: var(--nu-light);
+  color: var(--nu-dark);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  isolation: isolate;
+}
+[data-numen='tilt'] .nu-key:active {
+  scale: 0.973;
+}
+[data-numen='tilt'] {
+  perspective: 420px;
+  padding: 16px;
+}
+[data-numen='tilt'] .nu-key {
+  touch-action: pan-y pinch-zoom;
+  transform: rotateX(0) rotateY(0);
+  transition: transform var(--nu-return) cubic-bezier(0.21, 1.32, 0.36, 1);
+}
+[data-numen='tilt'] .nu-key:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 6px var(--nu-accent);
+  opacity: 0;
+  transition:
+    opacity 0.32s,
+    transform 0.28s;
+}
+[data-numen='tilt'][data-tilt] .nu-key {
+  transform: rotateX(calc(var(--x) * var(--nu-angle)))
+    rotateY(calc(var(--y) * var(--nu-angle)));
+  transition: transform 0.18s var(--nu-ease);
+}
+[data-numen='tilt'][data-tilt] .nu-key:before {
+  opacity: 1;
+  transform: translate(var(--side), 1px);
+  z-index: -1;
+}
+[data-numen='tilt'] .nu-key:focus-visible {
+  box-shadow: 0 6px var(--nu-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='tilt'],
+  [data-numen='tilt'] *,
+  [data-numen='tilt'] *::before,
+  [data-numen='tilt'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="tilt"><button class="nu-key" type="button">Tilt</button></div>
+
+<script>
+document.querySelectorAll('[data-numen="tilt"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  function followPointer(root, surface, active, draw) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0,
+      release,
+      px,
+      py;
+    function reset() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      clearTimeout(release);
+      root.removeAttribute(active);
+    }
+    function apply() {
+      frame = 0;
+      if (!root.isConnected) return reset();
+      const box = surface.getBoundingClientRect();
+      const relative = (v, start, size) =>
+        Math.max(-0.5, Math.min(0.5, (v - start) / Math.max(size, 1) - 0.5));
+      draw(relative(px, box.left, box.width), relative(py, box.top, box.height));
+      if (!root.hasAttribute(active)) root.setAttribute(active, '');
+    }
+    function sample(event) {
+      if (reduced.matches) return reset();
+      if (event.isPrimary === false) return;
+      clearTimeout(release);
+      px = event.clientX;
+      py = event.clientY;
+      if (!frame) frame = requestAnimationFrame(apply);
+    }
+    surface.addEventListener('pointerdown', sample, { passive: true });
+    surface.addEventListener('pointermove', sample, { passive: true });
+    surface.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'touch') reset();
+    });
+    surface.addEventListener('pointercancel', reset);
+    surface.addEventListener('pointerup', (e) => {
+      if (e.pointerType !== 'mouse') {
+        clearTimeout(release);
+        release = setTimeout(reset, 360);
+      }
+    });
+    root.querySelector('button').addEventListener('click', (e) => {
+      if (e.detail || reduced.matches) return;
+      reset();
+      draw(0.29, -0.25);
+      root.setAttribute(active, '');
+      release = setTimeout(reset, 430);
+    });
+  }
+  (function tilt(root, follow) {
+    follow(root, root, 'data-tilt', (x, y) => {
+      root.style.setProperty('--x', (-2 * y).toFixed(4));
+      root.style.setProperty('--y', (2 * x).toFixed(4));
+      root.style.setProperty('--side', (-x * 9).toFixed(2) + 'px');
+    });
+  })(root, followPointer);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

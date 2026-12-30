@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Play / Pause</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='play-pause'] {
+  --nu-tempo: 780ms;
+}
+[data-numen='play-pause'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='play-pause'],
+[data-numen='play-pause'] *,
+[data-numen='play-pause'] *::after,
+[data-numen='play-pause'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='play-pause'] button,
+[data-numen='play-pause'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='play-pause'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='play-pause'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='play-pause'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='play-pause'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='play-pause'] [hidden] {
+  display: none !important;
+}
+[data-numen='play-pause'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='play-pause'] .nu-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  min-width: 118px;
+  padding: 0 23px;
+  border-radius: 99px;
+  background: var(--nu-light);
+  color: var(--nu-dark);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  isolation: isolate;
+}
+[data-numen='play-pause'] .nu-key:active {
+  scale: 0.973;
+}
+[data-numen='play-pause'] .nu-key {
+  background: var(--nu-dark);
+  color: var(--nu-light);
+  box-shadow: inset 0 0 0 1.2px #848481;
+}
+[data-numen='play-pause'] .nu-key {
+  width: 133px;
+}
+[data-numen='play-pause'] .nu-key > i {
+  position: absolute;
+  left: 18px;
+  display: grid;
+  place-items: center;
+}
+[data-numen='play-pause'] .nu-icon {
+  grid-area: 1/1;
+  transition:
+    transform 0.34s var(--nu-ease),
+    opacity 0.26s;
+}
+[data-numen='play-pause'] .nu-pause,
+[data-numen='play-pause'] [aria-pressed='true'] .nu-play {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.3);
+}
+[data-numen='play-pause'] [aria-pressed='true'] .nu-pause {
+  opacity: 1;
+  transform: none;
+}
+[data-numen='play-pause'] span {
+  padding-left: 17px;
+  transition:
+    opacity 0.25s,
+    transform 0.33s;
+}
+[data-numen='play-pause'] b {
+  position: absolute;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  scale: 0.7;
+  opacity: 0;
+  transition:
+    opacity 0.28s,
+    scale 0.33s;
+}
+[data-numen='play-pause'] b i {
+  width: 4px;
+  height: 22px;
+  border-radius: 8px;
+  background: var(--nu-accent);
+}
+[data-numen='play-pause'] b i:nth-child(1) {
+  height: 12px;
+  animation-delay: -0.17s;
+}
+[data-numen='play-pause'] b i:nth-child(2) {
+  height: 20px;
+  animation-delay: -0.58s;
+}
+[data-numen='play-pause'] b i:nth-child(3) {
+  height: 16px;
+  animation-delay: -0.37s;
+}
+[data-numen='play-pause'] b i:nth-child(4) {
+  height: 26px;
+  animation-delay: -0.23s;
+}
+[data-numen='play-pause'] b i:nth-child(5) {
+  height: 22px;
+  animation-delay: -0.66s;
+}
+[data-numen='play-pause'] b i:nth-child(6) {
+  height: 17px;
+  animation-delay: -0.34s;
+}
+[data-numen='play-pause'] b i:nth-child(7) {
+  height: 12px;
+  animation-delay: -0.09s;
+}
+[data-numen='play-pause'] [aria-pressed='true'] span {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+[data-numen='play-pause'] [aria-pressed='true'] b {
+  opacity: 1;
+  scale: 1;
+}
+[data-numen='play-pause'] [aria-pressed='true'] b i {
+  animation-name: nu-play-pause-sound;
+  animation-duration: var(--nu-tempo);
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+[data-numen='play-pause'][data-still] b i {
+  animation-play-state: paused;
+}
+@keyframes nu-play-pause-sound {
+  0%,
+  100% {
+    scale: 1 0.3;
+  }
+  34% {
+    scale: 1 1;
+  }
+  62% {
+    scale: 1 0.48;
+  }
+  78% {
+    scale: 1 0.76;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='play-pause'],
+  [data-numen='play-pause'] *,
+  [data-numen='play-pause'] *::before,
+  [data-numen='play-pause'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="play-pause">
+  <button class="nu-key" type="button" aria-label="Play" aria-pressed="false">
+    <i>
+      <svg
+        class="nu-icon nu-play"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        stroke="currentColor"
+        stroke-width="1.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M6 3.5v17L20 12Z" /></svg
+      ><svg
+        class="nu-icon nu-pause"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        stroke="currentColor"
+        stroke-width="1.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M6 4h3v16H6zM15 4h3v16h-3z" />
+      </svg>
+    </i>
+    <span>Play</span>
+    <b aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+    </b>
+  </button>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="play-pause"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function play(root) {
+    const key = root.querySelector('button');
+    key.addEventListener('click', () => {
+      const playing = key.getAttribute('aria-pressed') === 'false';
+      key.setAttribute('aria-pressed', String(playing));
+      key.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      root.dispatchEvent(
+        new CustomEvent('numen:play', { bubbles: true, detail: { playing } })
+      );
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

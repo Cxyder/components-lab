@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Slide to Unlock</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='slide-to-unlock'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='slide-to-unlock'],
+[data-numen='slide-to-unlock'] *,
+[data-numen='slide-to-unlock'] *::after,
+[data-numen='slide-to-unlock'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='slide-to-unlock'] button,
+[data-numen='slide-to-unlock'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='slide-to-unlock'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='slide-to-unlock'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='slide-to-unlock'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='slide-to-unlock'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='slide-to-unlock'] [hidden] {
+  display: none !important;
+}
+[data-numen='slide-to-unlock'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='slide-to-unlock'] label {
+  display: block;
+  width: 151px;
+  height: 52px;
+  border-radius: 99px;
+  background: #1a1a1b;
+  box-shadow: inset 0 0 0 1px #5e5e5f;
+  overflow: hidden;
+  position: relative;
+}
+[data-numen='slide-to-unlock'] label:focus-within {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='slide-to-unlock'] label:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 26px;
+  background: var(--nu-accent);
+  width: 100%;
+  transform: translateX(calc(99px * (var(--p, 0) - 1)));
+  opacity: clamp(0, var(--p, 0) * 5, 1);
+}
+[data-numen='slide-to-unlock'] i {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--nu-light);
+  color: var(--nu-dark);
+  transform: translateX(calc(99px * var(--p, 0)));
+}
+[data-numen='slide-to-unlock'] span,
+[data-numen='slide-to-unlock'] b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+[data-numen='slide-to-unlock'] span {
+  padding-left: 36px;
+  opacity: calc(1 - var(--p, 0) * 2.4);
+}
+[data-numen='slide-to-unlock'] b {
+  padding-right: 36px;
+  color: var(--nu-dark);
+  opacity: calc(var(--p, 0) * 2.5 - 1.5);
+}
+[data-numen='slide-to-unlock'] input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+[data-numen='slide-to-unlock'] input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 48px;
+  height: 48px;
+}
+[data-numen='slide-to-unlock'] input::-moz-range-thumb {
+  width: 48px;
+  height: 48px;
+}
+[data-numen='slide-to-unlock'] input {
+  appearance: none;
+}
+[data-numen='slide-to-unlock'] .nu-unlock,
+[data-numen='slide-to-unlock'][data-open] .nu-lock {
+  display: none;
+}
+[data-numen='slide-to-unlock'][data-open] .nu-unlock {
+  display: block;
+  animation: nu-slide-to-unlock-unlatch 0.41s cubic-bezier(0.25, 1.45, 0.32, 1);
+}
+@keyframes nu-slide-to-unlock-unlatch {
+  from {
+    transform: scale(0.64) rotate(-23deg);
+  }
+}
+[data-numen='slide-to-unlock']:not([data-drag]) :is(i, b, span),
+[data-numen='slide-to-unlock']:not([data-drag]) label:before {
+  transition:
+    transform 0.37s cubic-bezier(0.2, 0.88, 0.24, 1.055),
+    opacity 0.22s;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='slide-to-unlock'],
+  [data-numen='slide-to-unlock'] *,
+  [data-numen='slide-to-unlock'] *::before,
+  [data-numen='slide-to-unlock'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="slide-to-unlock">
+  <label>
+    <span>Slide</span>
+    <b>Open</b>
+    <i>
+      <svg
+        class="nu-icon nu-lock"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M5.5 10.5h13a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM8 10.5V7a4 4 0 0 1 8 0v3.5M12 14.5v2"
+        /></svg
+      ><svg
+        class="nu-icon nu-unlock"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M5.5 10.5h13a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM8 10.5V7a4 4 0 0 1 8 0M12 14.5v2"
+        />
+      </svg>
+    </i>
+    <input
+      aria-label="Slide to unlock"
+      type="range"
+      min="0"
+      max="100"
+      step="1"
+      value="0"
+      aria-valuetext="Locked"
+    />
+  </label>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="slide-to-unlock"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function slider(root) {
+    const range = root.querySelector('input');
+    function render(n) {
+      range.value = n;
+      root.style.setProperty('--p', n / 100);
+      range.setAttribute('aria-valuetext', n === 100 ? 'Open' : n ? n + '%' : 'Locked');
+    }
+    function finish() {
+      root.removeAttribute('data-drag');
+      if (root.hasAttribute('data-open')) return;
+      if (range.valueAsNumber < 93) return render(0);
+      render(100);
+      root.setAttribute('data-open', '');
+      root.dispatchEvent(new CustomEvent('numen:unlock', { bubbles: true }));
+      setTimeout(() => {
+        root.removeAttribute('data-open');
+        render(0);
+      }, 1600);
+    }
+    range.addEventListener('pointerdown', (e) => {
+      if (e.isPrimary && e.button === 0 && !root.hasAttribute('data-open'))
+        root.setAttribute('data-drag', '');
+    });
+    range.addEventListener('input', () => {
+      render(root.hasAttribute('data-open') ? 100 : range.valueAsNumber);
+    });
+    range.addEventListener('change', finish);
+    // A click at zero may leave the value unchanged, so no change event fires.
+    range.addEventListener('pointerup', () => {
+      if (root.hasAttribute('data-drag')) finish();
+    });
+    range.addEventListener('pointercancel', () => {
+      root.removeAttribute('data-drag');
+      if (!root.hasAttribute('data-open')) render(0);
+    });
+    range.addEventListener('keydown', (e) => {
+      if (
+        ['ArrowRight', 'ArrowUp', 'ArrowLeft', 'ArrowDown', 'Enter', ' '].includes(e.key)
+      ) {
+        e.preventDefault();
+        if (root.hasAttribute('data-open')) return;
+        const next = ['Enter', ' '].includes(e.key)
+          ? 100
+          : range.valueAsNumber + (['ArrowLeft', 'ArrowDown'].includes(e.key) ? -25 : 25);
+        render(Math.min(100, Math.max(0, next)));
+        if (next >= 100) finish();
+      }
+    });
+    range.addEventListener('blur', finish);
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

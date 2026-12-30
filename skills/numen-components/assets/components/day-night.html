@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Day / Night</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='day-night'] {
+  --nu-sky: 570ms;
+}
+[data-numen='day-night'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='day-night'],
+[data-numen='day-night'] *,
+[data-numen='day-night'] *::after,
+[data-numen='day-night'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='day-night'] button,
+[data-numen='day-night'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='day-night'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='day-night'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='day-night'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='day-night'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='day-night'] [hidden] {
+  display: none !important;
+}
+[data-numen='day-night'] .nu-key {
+  position: relative;
+  width: 111px;
+  height: 50px;
+  border-radius: 99px;
+  background: #efece3;
+  box-shadow: 0 0 0 1px #9998;
+  transition: background var(--nu-sky);
+  overflow: hidden;
+}
+[data-numen='day-night'] .nu-stars {
+  background: #fffcf2;
+  width: 3px;
+  height: 3px;
+  position: absolute;
+  top: 15px;
+  left: 19px;
+  border-radius: 50%;
+  box-shadow:
+    9px 16px #fff,
+    18px 4px #fff,
+    25px 20px #ddd,
+    34px -3px #fff,
+    -6px 10px #f4e3bf;
+  transform: translate(5px, -36px);
+  opacity: 0;
+  transition:
+    opacity 0.23s,
+    transform var(--nu-sky) var(--nu-ease);
+}
+[data-numen='day-night'] .nu-cloud {
+  position: absolute;
+  background: #cfcbc2;
+  right: -6px;
+  bottom: -12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  box-shadow:
+    -16px 8px #cfcbc2,
+    -33px 15px #cfcbc2;
+  transition: transform var(--nu-sky) var(--nu-ease);
+}
+[data-numen='day-night'] b {
+  position: absolute;
+  display: block;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  top: 6px;
+  left: 6px;
+  background: var(--nu-accent);
+  transform: translateX(0);
+  box-shadow:
+    0 0 0 5px #ff602817,
+    0 0 0 10px #ff60280e;
+  transition:
+    transform var(--nu-sky) cubic-bezier(0.36, 0.02, 0.14, 1.075),
+    background var(--nu-sky);
+}
+[data-numen='day-night'] b:before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  position: absolute;
+  background: #cccac5;
+  left: 7px;
+  top: 8px;
+  box-shadow:
+    13px 10px #ddd9d2,
+    5px 16px 0 -2px #c5c3c0;
+  opacity: 0;
+  transition: opacity 0.28s;
+}
+[data-numen='day-night'] [aria-checked='true'] {
+  background: #1b1b20;
+}
+[data-numen='day-night'] [aria-checked='true'] .nu-cloud {
+  transform: translate(9px, 38px);
+}
+[data-numen='day-night'] [aria-checked='true'] .nu-stars {
+  transform: none;
+  opacity: 1;
+  transition-delay: 60ms;
+}
+[data-numen='day-night'] [aria-checked='true'] b {
+  transform: translateX(61px) rotate(110deg);
+  background: #f7f5eb;
+  box-shadow:
+    0 0 0 5px #ffffff0b,
+    0 0 0 10px #ffffff06;
+}
+[data-numen='day-night'] [aria-checked='true'] b:before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='day-night'],
+  [data-numen='day-night'] *,
+  [data-numen='day-night'] *::before,
+  [data-numen='day-night'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="day-night">
+  <button
+    class="nu-key"
+    type="button"
+    role="switch"
+    aria-checked="false"
+    aria-label="Night mode"
+  >
+    <i class="nu-stars"></i>
+    <i class="nu-cloud"></i>
+    <b></b>
+  </button>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="day-night"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function dayNight(root) {
+    const key = root.querySelector('button');
+    key.addEventListener('click', () => {
+      const night = key.getAttribute('aria-checked') === 'false';
+      key.setAttribute('aria-checked', String(night));
+      root.dispatchEvent(
+        new CustomEvent('numen:theme', { bubbles: true, detail: { night } })
+      );
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

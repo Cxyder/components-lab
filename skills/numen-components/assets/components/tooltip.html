@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Tooltip</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='tooltip'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='tooltip'],
+[data-numen='tooltip'] *,
+[data-numen='tooltip'] *::after,
+[data-numen='tooltip'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='tooltip'] button,
+[data-numen='tooltip'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='tooltip'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='tooltip'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='tooltip'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='tooltip'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='tooltip'] [hidden] {
+  display: none !important;
+}
+[data-numen='tooltip'] .nu-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  min-width: 118px;
+  padding: 0 23px;
+  border-radius: 99px;
+  background: var(--nu-light);
+  color: var(--nu-dark);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  isolation: isolate;
+}
+[data-numen='tooltip'] .nu-key:active {
+  scale: 0.973;
+}
+[data-numen='tooltip'] .nu-key {
+  background: var(--nu-dark);
+  color: var(--nu-light);
+  box-shadow: inset 0 0 0 1.2px #848481;
+}
+[data-numen='tooltip'] span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 13px);
+  padding: 7px 12px;
+  border-radius: 7px;
+  color: var(--nu-dark);
+  background: var(--nu-accent);
+  font-size: 13px;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  transform: translate(-50%, 7px) scale(0.8);
+  transition:
+    opacity 0.14s,
+    transform 0.19s ease-in;
+  pointer-events: none;
+}
+[data-numen='tooltip'] span:after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+[data-numen='tooltip'] span:before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -15px;
+}
+[data-numen='tooltip'][data-hot] span {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  pointer-events: auto;
+  transition:
+    opacity 0.14s,
+    transform 0.37s cubic-bezier(0.2, 1.42, 0.32, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='tooltip'],
+  [data-numen='tooltip'] *,
+  [data-numen='tooltip'] *::before,
+  [data-numen='tooltip'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="tooltip">
+  <button class="nu-key" type="button" aria-label="Save, Ctrl + S">
+    Save
+    <span role="tooltip">Ctrl + S</span>
+  </button>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="tooltip"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function interactive(root) {
+    const button = root.querySelector('button');
+    let reset,
+      inside = false;
+    function show() {
+      clearTimeout(reset);
+      root.setAttribute('data-hot', '');
+    }
+    function hide() {
+      clearTimeout(reset);
+      root.removeAttribute('data-hot');
+    }
+    button.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') {
+        inside = true;
+        show();
+      }
+    });
+    button.addEventListener('pointerleave', (event) => {
+      inside = false;
+      if (event.pointerType !== 'touch' && !button.matches(':focus-visible')) hide();
+    });
+    button.addEventListener('pointercancel', () => {
+      inside = false;
+      hide();
+    });
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) show();
+    });
+    button.addEventListener('blur', () => {
+      if (!inside) hide();
+    });
+    button.addEventListener('click', () => {
+      show();
+      if (!inside && !button.matches(':focus-visible')) reset = setTimeout(hide, 1300);
+    });
+  })(root);
+  (function shortcut(root) {
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+    if (mac) {
+      root.querySelector('span').textContent = '⌘ + S';
+      root.querySelector('button').setAttribute('aria-label', 'Save, Command + S');
+    }
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && root.hasAttribute('data-hot')) {
+        e.preventDefault();
+        root.removeAttribute('data-hot');
+      }
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

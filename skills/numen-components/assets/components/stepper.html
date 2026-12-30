@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Stepper</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='stepper'] {
+  --nu-accent: #ff6037;
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='stepper'],
+[data-numen='stepper'] *,
+[data-numen='stepper'] *::after,
+[data-numen='stepper'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='stepper'] button,
+[data-numen='stepper'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='stepper'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='stepper'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='stepper'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='stepper'] :focus-visible {
+  outline: 2px solid var(--nu-accent);
+  outline-offset: 5px;
+}
+[data-numen='stepper'] [hidden] {
+  display: none !important;
+}
+[data-numen='stepper'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='stepper'] .nu-body {
+  position: relative;
+  height: 50px;
+  width: 156px;
+  display: grid;
+  place-items: center;
+}
+[data-numen='stepper'] .nu-body:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #19191b;
+  border: 1px solid #787874;
+  border-radius: 99px;
+  transform: scaleX(0.65);
+  transition: transform 0.34s cubic-bezier(0.2, 0.94, 0.33, 1.12);
+}
+[data-numen='stepper'][data-open] .nu-body:before {
+  transform: none;
+}
+[data-numen='stepper'] .nu-add {
+  width: 100px;
+  height: 100%;
+  animation: nu-stepper-restore 0.28s var(--nu-ease);
+}
+@keyframes nu-stepper-restore {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+[data-numen='stepper'] .nu-add:focus-visible {
+  outline-offset: -4px;
+  border-radius: 99px;
+}
+[data-numen='stepper'] .nu-step {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  padding: 5px;
+}
+[data-numen='stepper'] .nu-step button {
+  border-radius: 50%;
+  background: var(--nu-light);
+  color: var(--nu-dark);
+  height: 40px;
+  width: 40px;
+  display: grid;
+  place-items: center;
+  transition: scale 0.18s;
+}
+[data-numen='stepper'] .nu-step button:last-child {
+  background: var(--nu-accent);
+}
+[data-numen='stepper'] .nu-step button:active {
+  scale: 0.83;
+}
+[data-numen='stepper'] .nu-step button:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--nu-dark);
+}
+[data-numen='stepper'] output {
+  display: block;
+  min-width: 40px;
+  text-align: center;
+}
+[data-numen='stepper'][data-open] .nu-step {
+  animation: nu-stepper-reveal 0.3s var(--nu-ease);
+}
+@keyframes nu-stepper-reveal {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='stepper'],
+  [data-numen='stepper'] *,
+  [data-numen='stepper'] *::before,
+  [data-numen='stepper'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="stepper">
+  <div class="nu-body">
+    <button type="button" class="nu-add">Add</button>
+    <div class="nu-step" hidden>
+      <button type="button" aria-label="Decrease">
+        <svg
+          class="nu-icon nu-minus"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14" />
+        </svg>
+      </button>
+      <output>1</output>
+      <button type="button" aria-label="Increase">
+        <svg
+          class="nu-icon nu-plus"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M12 5v14" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="stepper"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function stepper(root) {
+    const open = root.querySelector('.nu-add'),
+      keys = root.querySelector('.nu-step');
+    const [minus, plus] = keys.querySelectorAll('button'),
+      value = root.querySelector('output');
+    let count = 0,
+      digit;
+    function update(next) {
+      if (next < 0 || next > 99) return;
+      const previous = count;
+      count = next;
+      value.value = String(count);
+      open.hidden = count > 0;
+      keys.hidden = !count;
+      plus.disabled = count === 99;
+      root.toggleAttribute('data-open', count > 0);
+      if (!count) open.focus({ preventScroll: true });
+      else if (!previous) plus.focus({ preventScroll: true });
+      digit?.cancel();
+      if (count && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        digit = value.animate(
+          [
+            {
+              transform: 'translateY(' + (count > previous ? 10 : -10) + 'px)',
+              opacity: 0.15
+            },
+            { transform: 'none', opacity: 1 }
+          ],
+          { duration: 226, easing: 'ease-out' }
+        );
+      root.dispatchEvent(
+        new CustomEvent('numen:change', { bubbles: true, detail: { value: count } })
+      );
+    }
+    open.addEventListener('click', () => update(1));
+    minus.addEventListener('click', () => update(count - 1));
+    plus.addEventListener('click', () => update(count + 1));
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

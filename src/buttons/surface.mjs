@@ -11,10 +11,10 @@ export default [
     tip: 'Sfiora il pulsante. Il colore entra da sinistra e prosegue verso destra quando esci.',
     markup: button('Hover'),
     css: [
-      '& .nu-key {overflow:hidden;transition:color .25s .08s;}',
-      '& .nu-key::before{content:"";position:absolute;inset:0 -16%;border-radius:100px;background:var(--nu-accent);transform:translateX(110%);transition:transform .47s var(--nu-ease);z-index:-1;}',
+      '& .nu-key {overflow:hidden;transition:color .2s .055s,scale .2s;}',
+      '& .nu-key::before{content:"";position:absolute;inset:0 -18%;border-radius:100px;background:var(--nu-accent);transform:translateX(107%);transition:transform calc(var(--nu-sweep)*.88) cubic-bezier(.36,.03,.18,1);z-index:-1;}',
       '&[data-hot] .nu-key{color:var(--nu-dark);}',
-      '&[data-hot] .nu-key::before{transform:none;animation:NU_enter .47s var(--nu-ease);}',
+      '&[data-hot] .nu-key::before{transform:none;animation:NU_enter var(--nu-sweep) cubic-bezier(.23,.71,.18,1);}',
       '@keyframes NU_enter{from{transform:translateX(-110%)}to{transform:none}}'
     ].join('\n')
   }),
@@ -27,9 +27,9 @@ export default [
     ),
     css: [
       '& .nu-key{width:124px;height:48px;box-shadow:inset 0 0 0 1px #777772;}',
-      '& svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}',
-      '& rect{stroke:var(--nu-accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:0 50;stroke-dashoffset:11;opacity:0;transition:stroke-dasharray .52s var(--nu-ease),stroke-dashoffset .52s var(--nu-ease),opacity .26s .16s;}',
-      '&[data-hot] rect{stroke-dasharray:50 0;stroke-dashoffset:32;opacity:1;transition-delay:0s;}'
+      '& svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}',
+      '& rect{stroke:var(--nu-accent);stroke-width:var(--nu-stroke);stroke-linecap:round;stroke-dasharray:0 50;stroke-dashoffset:10;opacity:0;transition:stroke-dasharray var(--nu-trace) var(--nu-ease),stroke-dashoffset var(--nu-trace) var(--nu-ease),opacity .26s .16s;}',
+      '&[data-hot] rect{stroke-dasharray:50 0;stroke-dashoffset:35;opacity:1;transition-delay:0s;}'
     ].join('\n')
   }),
   surface({
@@ -40,39 +40,31 @@ export default [
     markup: button('<i></i>Go Pro' + icon('sparkle', true) + icon('sparkle', true)),
     css: [
       '& i{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:-1;}',
-      '& i:before{content:"";position:absolute;width:60%;inset:-1px auto -1px 0;background:linear-gradient(90deg,transparent 11%,var(--nu-accent) 15% 29%,transparent 30% 34%,var(--nu-accent) 35% 64%,#ffbba4 65%,transparent);transform:translateX(-130%) skew(-19deg);}',
-      '&[data-hot] i:before{animation:NU_light .66s cubic-bezier(.15,.55,.42,1) both;}',
+      '& i:before{content:"";position:absolute;width:60%;inset:-1px auto -1px 0;background:linear-gradient(90deg,transparent 3%,#ffb29477 17%,#fff 22% 26%,transparent 29% 33%,var(--nu-accent) 52%,#ffd1bd 65%,transparent);transform:translateX(-130%) skew(-19deg);}',
+      '&[data-hot] i:before{animation:NU_light var(--nu-glint) cubic-bezier(.28,.65,.38,1) both;}',
       '& svg{position:absolute;color:var(--nu-accent);width:18px;height:18px;top:-10px;left:-4px;scale:0;}',
       '& svg+svg{left:auto;top:auto;bottom:-6px;right:-5px;width:14px;height:14px;}',
-      '&[data-hot] svg{animation:NU_glint .75s .26s ease-out both;}',
-      '&[data-hot] svg+svg{animation-delay:.39s;}',
+      '&[data-hot] svg{animation:NU_glint .71s .08s ease-out both;}',
+      '&[data-hot] svg+svg{animation-delay:calc(var(--nu-glint)*.505);}',
       '@keyframes NU_light{to{transform:translateX(201%) skew(-19deg);}}',
-      '@keyframes NU_glint{0%,100%{scale:0;rotate:0deg;}40%{scale:1;rotate:55deg;}100%{rotate:145deg;}}'
+      '@keyframes NU_glint{0%{scale:.1;opacity:0;rotate:-18deg;}38%{scale:1;opacity:1;rotate:34deg;}100%{scale:.15;opacity:0;rotate:119deg;}}'
     ].join('\n')
   }),
   surface({
     id: 'pixel-fill',
     name: 'Pixel Fill',
     tip: 'Punta il pulsante per accendere i pixel a cascata. Esci per invertirne il percorso.',
-    markup: button('<span aria-hidden="true"></span>Start'),
+    markup: button('<span aria-hidden="true">' + '<i></i>'.repeat(6) + '</span>Start'),
     css: [
-      '& .nu-key{width:120px;overflow:hidden;transition:color .24s .13s;}',
-      '& span{position:absolute;inset:0;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(6,1fr);z-index:-1;}',
-      '& i{opacity:0;background:var(--nu-accent);transition:opacity .13s var(--t);}',
+      '& .nu-key{width:120px;overflow:hidden;transition:color .16s calc(var(--nu-pixels)*.39),scale .2s;}',
+      '& span{position:absolute;inset:0;display:grid;grid-template-rows:repeat(6,1fr);z-index:-1;}',
+      '& i{position:relative;background:var(--nu-accent);transform:translateX(-120%);transition:transform var(--nu-pixels) steps(18,end) calc(105ms - var(--t));}',
+      '& i:after{content:"";position:absolute;left:106.6667%;width:6.6667%;height:100%;top:0;background:inherit;}',
+      '& i:nth-child(1){--t:95ms;} & i:nth-child(2){--t:28ms;} & i:nth-child(3){--t:64ms;} & i:nth-child(4){--t:0ms;} & i:nth-child(5){--t:49ms;} & i:nth-child(6){--t:86ms;}',
+      '& i:nth-child(3n):after{left:113.3333%;}',
       '&[data-hot] .nu-key{color:var(--nu-dark);}',
-      '&[data-hot] i{opacity:1;}'
-    ].join('\n'),
-    init: function pixels(root) {
-      const grid = root.querySelector('span');
-      const pieces = document.createDocumentFragment();
-      for (let i = 0; i < 90; i++) {
-        const bit = document.createElement('i');
-        const delay = 22 * (i % 15) + ((i * 47) % 169);
-        bit.style.setProperty('--t', delay + 'ms');
-        pieces.append(bit);
-      }
-      grid.append(pieces);
-    }
+      '&[data-hot] i{transform:none;transition-delay:var(--t);}'
+    ].join('\n')
   }),
   surface({
     id: 'spotlight',
@@ -81,32 +73,16 @@ export default [
     tip: 'Sposta la luce con il puntatore. Sul telefono puoi trascinarla con il dito.',
     markup: button('<span>Look</span><span aria-hidden="true">Look</span>'),
     css: [
-      '& .nu-key{touch-action:pan-y;}',
-      '& span+span{display:grid;place-items:center;position:absolute;inset:0;border-radius:inherit;background:var(--nu-accent);color:var(--nu-dark);clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .33s var(--nu-ease);}',
-      '&[data-light] span+span, & .nu-key:focus-visible span+span{clip-path:circle(32px at var(--x,50%) var(--y,50%));}',
-      '&[data-light] span+span{transition-duration:.13s;}'
+      '& .nu-key{touch-action:pan-y pinch-zoom;}',
+      '& span+span{display:grid;place-items:center;position:absolute;inset:0;border-radius:inherit;background:var(--nu-accent);color:var(--nu-dark);clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .32s cubic-bezier(.22,.74,.3,1);}',
+      '&[data-light] span+span, & .nu-key:focus-visible span+span{clip-path:circle(var(--nu-radius) at var(--x,50%) var(--y,50%));}',
+      '&[data-light] span+span{transition-duration:var(--nu-follow);}'
     ].join('\n'),
-    init: function spotlight(root) {
-      const key = root.querySelector('button');
-      let off;
-      function show(event) {
-        clearTimeout(off);
-        const box = key.getBoundingClientRect();
-        const fixed = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        root.style.setProperty('--x', fixed ? '50%' : event.clientX - box.x + 'px');
-        root.style.setProperty('--y', fixed ? '50%' : event.clientY - box.y + 'px');
-        root.setAttribute('data-light', '');
-      }
-      function fade() {
-        off = setTimeout(() => root.removeAttribute('data-light'), 210);
-      }
-      for (const kind of ['pointerenter', 'pointermove', 'pointerdown'])
-        key.addEventListener(kind, show);
-      key.addEventListener('pointerup', (e) => {
-        if (e.pointerType !== 'mouse') fade();
+    init: function spotlight(root, follow) {
+      follow(root, root.querySelector('button'), 'data-light', (x, y) => {
+        root.style.setProperty('--x', ((x + 0.5) * 100).toFixed(2) + '%');
+        root.style.setProperty('--y', ((y + 0.5) * 100).toFixed(2) + '%');
       });
-      key.addEventListener('pointerleave', fade);
-      key.addEventListener('pointercancel', fade);
     }
   }),
   surface({
@@ -117,10 +93,13 @@ export default [
       '<i aria-hidden="true"><svg viewBox="0 0 360 70" preserveAspectRatio="none"><path opacity=".5" d="M0 9Q30 0 60 9T120 9T180 9T240 9T300 9T360 9V70H0Z"/><path d="M0 9Q30 21 60 9T120 9T180 9T240 9T300 9T360 9V70H0Z"/></svg></i>Fill up'
     ),
     css: [
-      '& .nu-key{transition:color .33s .13s;box-shadow:inset 0 0 0 1.3px #d1d1cb;}',
+      '& .nu-key{transition:color .24s calc(var(--nu-rise)*.22);box-shadow:inset 0 0 0 1.3px #d1d1cb;}',
       '& i{position:absolute;inset:4px;overflow:hidden;z-index:-1;border-radius:inherit;}',
-      '& svg{display:block;width:300%;height:160%;position:absolute;left:0;bottom:0;fill:var(--nu-accent);transform:translate(-66.6%,103%);transition:transform .69s cubic-bezier(.24,.62,.34,1);}',
-      '&[data-hot] svg{transform:translate(0,0);transition-duration:.97s;}',
+      '& svg{display:block;width:300%;height:166%;position:absolute;left:0;bottom:0;fill:var(--nu-accent);transform:translateY(103%);transition:transform calc(var(--nu-rise)*.73) cubic-bezier(.32,.08,.28,.96);}',
+      '& path{transform:translateX(-66.6667%);transition:transform var(--nu-wave) cubic-bezier(.18,.37,.31,1);}',
+      '& path+path{transform:translateX(0);transition-duration:calc(var(--nu-wave)*1.2);}',
+      '&[data-hot] svg{transform:translateY(0);transition-duration:var(--nu-rise);}',
+      '&[data-hot] path{transform:translateX(0);} &[data-hot] path+path{transform:translateX(-66.6667%);}',
       '&[data-hot] .nu-key{color:var(--nu-dark);}'
     ].join('\n')
   })
