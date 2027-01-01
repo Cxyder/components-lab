@@ -24,6 +24,27 @@ const iconTimings = {
   visibility: 350
 };
 export const tuning = {
+  'floating-pill': [
+    duration('glide', 'Scorrimento', 430, 180, 850),
+    knob('mark', 'Trattino', 16, 8, 34, 1, 'px')
+  ],
+  'magnetic-underline': [
+    knob('pull', 'Attrazione', 48, 0, 85, 1, '%', true),
+    duration('follow', 'Inseguimento', 340, 140, 740)
+  ],
+  'liquid-navigation': [
+    knob('glide', 'Scorrimento', 520, 200, 980, 10, 'ms', true),
+    knob('tension', 'Tensione', 62, 0, 100, 1, '%', true)
+  ],
+  'expandable-navigation': [
+    duration('expand', 'Espansione', 420, 150, 880),
+    duration('delay', 'Ritardo testo', 60, 0, 180)
+  ],
+  'floating-dock': [
+    knob('zoom', 'Ingrandimento', 28, 8, 42, 1, '%'),
+    knob('lift', 'Sollevamento', 9, 3, 15, 1, 'px'),
+    duration('settle', 'Rientro', 310, 140, 710)
+  ],
   'toggle-squash': [
     duration('tempo', 'Durata', 460, 210, 910),
     knob('stretch', 'Elasticità', 34, 0, 50, 1, '%', true)

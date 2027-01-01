@@ -1,4 +1,4 @@
 interface:
   display_name: "Numen Components"
-  short_description: "Use animated buttons, inputs, panels and icons on the web"
+  short_description: "Use animated buttons, inputs, icons, panels and navigation"
   default_prompt: "Use $numen-components to choose and adapt suitable interactions for this website."

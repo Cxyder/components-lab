@@ -2,7 +2,7 @@
 
 Choose by task, then read the linked HTML file. All paths are relative to this document. The file stem is the Numen Components fragment ID. Each file is complete and works locally.
 
-All 74 controls support an optional `accent` in the link. Use six RGB hex digits without a leading hash. See [palette notes](integration.md) for contrast tokens. The table covers motion settings. Omit `--nu-` or `data-` from each property name in the URL and use bare integers. In the source, retain units on CSS lengths and times. Parenthesized units describe numeric values and are never appended in the code.
+All 79 controls support an optional `accent` in the link. Use six RGB hex digits without a leading hash. See [palette notes](integration.md) for contrast tokens. The table covers motion settings. Omit `--nu-` or `data-` from each property name in the URL and use bare integers. In the source, retain units on CSS lengths and times. Parenthesized units describe numeric values and are never appended in the code.
 
 For example, `#press-down?depth=9&bounce=65&accent=9478ff` sets `--nu-depth: 9px;`, `--nu-bounce: 65;` and `--nu-accent: #9478ff;`.
 
@@ -129,3 +129,13 @@ For example, `#press-down?depth=9&bounce=65&accent=9478ff` sets `--nu-depth: 9px
 | [Refresh](../assets/components/icon-refresh.html) | Turn two arrows through a complete cycle | `--nu-tempo` 180–1400ms, step 10, default 760ms |
 | [Mute](../assets/components/icon-mute.html) | Mute a microphone with a diagonal stroke | `--nu-tempo` 180–1400ms, step 10, default 370ms |
 | [Show to Hide](../assets/components/icon-visibility.html) | Close an eye and reveal the lashes | `--nu-tempo` 180–1400ms, step 10, default 350ms |
+
+## Navigation bars
+
+| Component | Use for | Adjustable values |
+| --- | --- | --- |
+| [Floating Pill](../assets/components/floating-pill.html) | Slide a softly raised pill under a link with a trailing accent mark | `--nu-glide` 180–850ms, step 10, default 430ms<br>`--nu-mark` 8–34px, default 16px |
+| [Magnetic Underline](../assets/components/magnetic-underline.html) | Follow a pointer inside the active link and settle back on the current section | `data-pull` (%) 0–85, default 48<br>`--nu-follow` 140–740ms, step 10, default 340ms |
+| [Liquid Navigation](../assets/components/liquid-navigation.html) | Stretch a fluid indicator across text with a matching contrast layer | `data-glide` (ms) 200–980, step 10, default 520<br>`data-tension` (%) 0–100, default 62 |
+| [Expandable Navigation](../assets/components/expandable-navigation.html) | Reveal one label at a time in a compact navigation bar | `--nu-expand` 150–880ms, step 10, default 420ms<br>`--nu-delay` 0–180ms, step 10, default 60ms |
+| [Floating Dock](../assets/components/floating-dock.html) | Lift six icon links according to pointer proximity with tooltips on focus and touch | `--nu-zoom` (%) 8–42, default 28<br>`--nu-lift` 3–15px, default 9px<br>`--nu-settle` 140–710ms, step 10, default 310ms |

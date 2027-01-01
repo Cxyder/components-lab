@@ -11,6 +11,7 @@ import { glide, origin, search, tabs } from './interactions/navigation.mjs';
 import { skeleton, shared, parallax, accordion } from './interactions/cards.mjs';
 import { inbox, cascade, stack, undo } from './interactions/lists.mjs';
 import actionKeys from './interactions/action-keys.mjs';
+import navbars from './interactions/navbars.mjs';
 
 export const components = [
   ...motion,
@@ -40,5 +41,6 @@ export const components = [
   command,
   parallax,
   undo,
-  ...actionKeys
+  ...actionKeys,
+  ...navbars
 ];

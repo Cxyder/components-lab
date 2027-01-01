@@ -76,7 +76,13 @@ const purpose = {
   'icon-delete': 'Open and drop a hinged bin lid',
   'icon-refresh': 'Turn two arrows through a complete cycle',
   'icon-mute': 'Mute a microphone with a diagonal stroke',
-  'icon-visibility': 'Close an eye and reveal the lashes'
+  'icon-visibility': 'Close an eye and reveal the lashes',
+  'floating-pill': 'Slide a softly raised pill under a link with a trailing accent mark',
+  'magnetic-underline':
+    'Follow a pointer inside the active link and settle back on the current section',
+  'liquid-navigation': 'Stretch a fluid indicator across text with a matching contrast layer',
+  'expandable-navigation': 'Reveal one label at a time in a compact navigation bar',
+  'floating-dock': 'Lift six icon links according to pointer proximity with tooltips on focus and touch'
 };
 const groups = {
   Movimento: 'Motion',
@@ -88,7 +94,8 @@ const groups = {
   Quantità: 'Quantity inputs',
   Selettori: 'Switches and ranges',
   Interfacce: 'Interface blocks',
-  Icone: 'Icon buttons'
+  Icone: 'Icon buttons',
+  Navigazione: 'Navigation bars'
 };
 const folder = new URL('../skills/numen-components/', import.meta.url);
 

@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Floating Dock</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='floating-dock'] {
+  --nu-zoom: 28;
+  --nu-lift: 9px;
+  --nu-settle: 310ms;
+  --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+  --nu-on-light: #b84528;
+}
+[data-numen='floating-dock'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='floating-dock'],
+[data-numen='floating-dock'] *,
+[data-numen='floating-dock'] *::after,
+[data-numen='floating-dock'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='floating-dock'] button,
+[data-numen='floating-dock'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='floating-dock'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='floating-dock'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='floating-dock'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='floating-dock'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='floating-dock'] [hidden] {
+  display: none !important;
+}
+[data-numen='floating-dock'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='floating-dock'] {
+  display: block;
+  width: min(100%, 560px);
+  min-width: 0;
+  container-type: inline-size;
+  color: #171923;
+  font:
+    620 15px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+  --nu-text: #171923;
+  --nu-shadow: #2b324b2b;
+}
+[data-numen='floating-dock'] nav {
+  --nu-pad: clamp(4px, 1.15cqi, 7px);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--nu-pad);
+  margin: 0;
+  min-width: 0;
+  color: var(--nu-text);
+  font-size: clamp(11.5px, 3.9cqi, 16px);
+  user-select: none;
+  -webkit-user-select: none;
+}
+[data-numen='floating-dock'] .nu-links {
+  position: relative;
+  display: flex;
+  isolation: isolate;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  --nu-count: 4;
+  --nu-index: 0;
+}
+[data-numen='floating-dock'] a {
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+  line-height: 1.2;
+  height: clamp(44px, 9.3cqi, 52px);
+  color: var(--nu-text);
+  outline-offset: -2px;
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-numen='floating-dock'] a:focus-visible {
+  outline: 2px solid #222735;
+  outline-offset: -2px;
+  z-index: 3;
+}
+[data-numen='floating-dock'] a:active {
+  scale: 0.962;
+}
+[data-numen='floating-dock'] .nu-links:dir(rtl) {
+  --nu-dir: -1;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='floating-dock'] nav *,
+  [data-numen='floating-dock'] nav *:before,
+  [data-numen='floating-dock'] nav *:after {
+    transition-property: none !important;
+  }
+}
+@media (forced-colors: active) {
+  [data-numen='floating-dock'] a[aria-current] {
+    outline: 2px solid Highlight;
+  }
+  [data-numen='floating-dock'] a:focus-visible {
+    outline: 2px dashed LinkText;
+  }
+}
+[data-numen='floating-dock'] nav {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e1e5ef, #edf0f7);
+  box-shadow:
+    inset 1px 3px 6px #32385226,
+    inset 0 -2px 2px #fff,
+    0 1px 1px #fff;
+}
+[data-numen='floating-dock'] nav {
+  border-radius: clamp(12px, 4cqi, 24px);
+  padding: clamp(3px, 0.94cqi, 6px) clamp(5px, 2.2cqi, 14px);
+}
+[data-numen='floating-dock'] .nu-links {
+  --nu-count: 6;
+  align-items: center;
+}
+[data-numen='floating-dock'] a {
+  border-radius: 13px;
+  height: clamp(44px, 10.8cqi, 61px);
+}
+[data-numen='floating-dock'] .nu-tile {
+  --nu-s: var(--nu-near, 0);
+  display: grid;
+  place-items: center;
+  width: clamp(31px, 10.4cqi, 57px);
+  aspect-ratio: 1;
+  border-radius: clamp(8px, 2.8cqi, 15px);
+  background: linear-gradient(155deg, #fff, #e9ebf2 87%);
+  box-shadow:
+    -3px -3px 8px #ffffffb3,
+    2px 3px 6px var(--nu-shadow),
+    inset 1px 1px 1px #fff;
+  transform: translateY(calc(-1 * var(--nu-lift) * var(--nu-s)))
+    scale(calc(1 + 0.01 * var(--nu-zoom) * var(--nu-s)));
+  transition:
+    transform var(--nu-settle) cubic-bezier(0.19, 0.81, 0.21, 1.09),
+    color 0.2s,
+    box-shadow 0.32s;
+  pointer-events: none;
+}
+[data-numen='floating-dock'] .nu-tile svg {
+  width: 47%;
+  height: auto;
+  transition: transform 0.19s var(--nu-ease);
+}
+[data-numen='floating-dock'] a {
+  --nu-tile-ink: var(--nu-on-light);
+}
+[data-numen='floating-dock'] a:nth-of-type(even) {
+  --nu-tile-ink: #4756bc;
+}
+@supports (color: oklch(from red l c h)) {
+  [data-numen='floating-dock'] a:nth-of-type(even) {
+    --nu-tile-ink: oklch(from var(--nu-on-light) min(l, 0.52) min(c, 0.16) calc(h - 119));
+  }
+}
+[data-numen='floating-dock'] .nu-links:not([data-preview]) a[aria-current] svg {
+  color: var(--nu-tile-ink);
+}
+[data-numen='floating-dock'] a[data-lit] {
+  z-index: 2;
+}
+[data-numen='floating-dock'] [data-preview] a[data-lit] .nu-tile {
+  --nu-s: var(--nu-near, 1);
+  color: var(--nu-tile-ink);
+  box-shadow:
+    0 7px 12px -4px var(--nu-shadow),
+    1px 3px 4px #232b4817,
+    inset 0 0 0 1px #fff;
+  transition-duration: calc(var(--nu-settle) * 0.75);
+}
+[data-numen='floating-dock'] a:active {
+  scale: 1;
+}
+[data-numen='floating-dock'] a:active svg {
+  transform: scale(0.89);
+}
+[data-numen='floating-dock'] .nu-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--nu-lift) + 10px);
+  display: block;
+  white-space: nowrap;
+  opacity: 0;
+  transform-origin: center bottom;
+  transform: translate(-50%, 6px) scale(0.9);
+  pointer-events: none;
+  padding: 0.46em 0.83em 0.51em;
+  font-size: clamp(10px, 2.5cqi, 12px);
+  border-radius: 20px;
+  letter-spacing: 0;
+  background: #1a1b24;
+  color: white;
+  box-shadow: 0 2px 4px #16192625;
+  transition:
+    transform 0.18s,
+    opacity 0.14s;
+}
+[data-numen='floating-dock'] [data-preview] a[data-lit] .nu-hint {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  transition:
+    transform 0.27s var(--nu-ease) 0.04s,
+    opacity 0.16s 0.04s;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='floating-dock'] .nu-tile {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='floating-dock'],
+  [data-numen='floating-dock'] *,
+  [data-numen='floating-dock'] *::before,
+  [data-numen='floating-dock'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="floating-dock">
+  <nav aria-label="Floating Dock">
+    <div class="nu-links">
+      <a href="#home" aria-current="page" aria-label="Home">
+        <span class="nu-tile">
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 10.1 12 3l9 7.1V21h-6v-7H9v7H3Z" />
+          </svg>
+        </span>
+        <span class="nu-hint" aria-hidden="true">Home</span>
+      </a>
+      <a href="#work" aria-label="Work">
+        <span class="nu-tile">
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM2 10q10 6 20 0M12 12.9V15"
+            />
+          </svg>
+        </span>
+        <span class="nu-hint" aria-hidden="true">Work</span>
+      </a>
+      <a href="#about" aria-label="About">
+        <span class="nu-tile">
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M16.4 7.2a4.4 4.4 0 1 1-8.8 0 4.4 4.4 0 0 1 8.8 0ZM3.7 21c.1-4.1 3.4-6.5 8.3-6.5s8.2 2.4 8.3 6.5"
+            />
+          </svg>
+        </span>
+        <span class="nu-hint" aria-hidden="true">About</span>
+      </a>
+      <a href="#contact" aria-label="Contact">
+        <span class="nu-tile">
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 4.8h18v14.4H3ZM3.2 5.2 12 13l8.8-7.8" />
+          </svg>
+        </span>
+        <span class="nu-hint" aria-hidden="true">Contact</span>
+      </a>
+      <a href="#saved" aria-label="Saved">
+        <span class="nu-tile">
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M6.7 3h10.6A1.7 1.7 0 0 1 19 4.7V21l-7-4.8L5 21V4.7A1.7 1.7 0 0 1 6.7 3Z"
+            />
+          </svg>
+        </span>
+        <span class="nu-hint" aria-hidden="true">Saved</span>
+      </a>
+      <a href="#stars" aria-label="Stars">
+        <span class="nu-tile">
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="m12 2.4 3.1 6.1 6.8 1-4.95 4.8 1.16 6.8L12 17.9l-6.11 3.2 1.16-6.8-4.95-4.8 6.8-1Z"
+            />
+          </svg>
+        </span>
+        <span class="nu-hint" aria-hidden="true">Stars</span>
+      </a>
+    </div>
+  </nav>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="floating-dock"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function navigation(root) {
+    const track = root.querySelector('.nu-links');
+    const links = Array.from(track.querySelectorAll('a'));
+    let current = Math.max(
+      0,
+      links.findIndex((a) => a.getAttribute('aria-current') === 'page')
+    );
+    let shown = current;
+    let timer,
+      finger,
+      skimmed = false;
+
+    function point(index, preview = true) {
+      clearTimeout(timer);
+      track.toggleAttribute('data-preview', preview);
+      if (shown === index) return;
+      const previous = shown;
+      links[shown].removeAttribute('data-lit');
+      links[index].setAttribute('data-lit', '');
+      shown = index;
+      track.style.setProperty('--nu-index', index);
+      track.dispatchEvent(new CustomEvent('nu:point', { detail: { index, previous } }));
+    }
+
+    function rest() {
+      const focused = links.findIndex((link) => link.matches(':focus-visible'));
+      point(focused < 0 ? current : focused, focused >= 0);
+      track.dispatchEvent(new Event('nu:rest'));
+    }
+
+    track.style.setProperty('--nu-count', links.length);
+    track.style.setProperty('--nu-index', current);
+    links[current].setAttribute('data-lit', '');
+    links.forEach((link, index) => {
+      link.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'touch') point(index);
+      });
+      link.addEventListener('focus', () => {
+        if (link.matches(':focus-visible')) point(index);
+      });
+      link.addEventListener('click', (event) => {
+        if (skimmed && event.detail) {
+          event.preventDefault();
+          return;
+        }
+        if (
+          event.defaultPrevented ||
+          event.button ||
+          event.altKey ||
+          event.shiftKey ||
+          event.ctrlKey ||
+          event.metaKey ||
+          link.hasAttribute('download') ||
+          (link.target && link.target !== '_self')
+        )
+          return;
+        const href = link.getAttribute('href');
+        // Demo fragments with no matching section stay in place. Real links
+        // retain their browser behavior unless the host handles the route.
+        const detail = {
+          index,
+          href,
+          label: link.getAttribute('aria-label') || link.textContent.trim()
+        };
+        const action = new CustomEvent('numen:navigate', {
+          bubbles: true,
+          cancelable: true,
+          detail
+        });
+        if (!root.dispatchEvent(action)) {
+          event.preventDefault();
+          point(current, false);
+          track.dispatchEvent(new Event('nu:rest'));
+          return;
+        }
+        if (href?.startsWith('#') && !document.getElementById(href.slice(1))) {
+          event.preventDefault();
+        }
+        links[current].removeAttribute('aria-current');
+        current = index;
+        link.setAttribute('aria-current', 'page');
+        point(index);
+        if (
+          !link.matches(':focus-visible') &&
+          (!link.matches(':hover') || matchMedia('(hover: none)').matches)
+        ) {
+          timer = setTimeout(() => point(current, false), 1150);
+        }
+      });
+    });
+    // Skim the links horizontally to preview them. A tap follows the link.
+    // Keep the browser in charge of vertical scrolling and pinch zoom.
+    track.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (!e.isPrimary) return;
+        skimmed = false;
+        if (e.pointerType === 'touch')
+          finger = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      },
+      { passive: true }
+    );
+    track.addEventListener(
+      'pointermove',
+      (e) => {
+        if (!finger || e.pointerId !== finger.id) return;
+        if (!skimmed) {
+          const dx = Math.abs(e.clientX - finger.x),
+            dy = Math.abs(e.clientY - finger.y);
+          if (dx < 8 && dy < 8) return;
+          if (dy >= dx) {
+            finger = null;
+            return;
+          }
+          skimmed = true;
+          track.setAttribute('data-skimming', '');
+          if (e.isTrusted && e.buttons) track.setPointerCapture(e.pointerId);
+          const bounds = track.getBoundingClientRect();
+          finger.left = bounds.left;
+          finger.width = Math.max(1, bounds.width);
+          finger.rtl = getComputedStyle(track).direction === 'rtl';
+        }
+        const fraction = (e.clientX - finger.left) / finger.width;
+        const index = Math.floor((finger.rtl ? 1 - fraction : fraction) * links.length);
+        point(Math.max(0, Math.min(links.length - 1, index)));
+      },
+      { passive: true }
+    );
+    function finish(e) {
+      if (finger && e.pointerId === finger.id) {
+        finger = null;
+        track.removeAttribute('data-skimming');
+        if (skimmed) rest();
+      }
+    }
+    track.addEventListener('pointerup', finish);
+    track.addEventListener('pointercancel', finish);
+    track.addEventListener('lostpointercapture', (e) => {
+      if (e.target === track) finish(e);
+    });
+    track.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'touch') rest();
+    });
+    track.addEventListener('pointercancel', (e) => {
+      if (e.pointerType !== 'touch') rest();
+    });
+    track.addEventListener('focusout', (e) => {
+      if (!track.contains(e.relatedTarget)) {
+        point(current, false);
+        track.dispatchEvent(new Event('nu:rest'));
+      }
+    });
+    track.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const i = links.indexOf(e.target);
+      if (i === -1) return;
+      if (e.key === 'Escape') {
+        if (shown !== current || track.hasAttribute('data-preview')) {
+          e.preventDefault();
+          links[current].focus({ preventScroll: true });
+          point(current, false);
+          track.dispatchEvent(new Event('nu:rest'));
+        }
+        return;
+      }
+      const n = links.length;
+      const step = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
+      const next = {
+        ArrowRight: (i + n + step) % n,
+        ArrowLeft: (i + n - step) % n,
+        Home: 0,
+        End: n - 1
+      };
+      if (!Object.hasOwn(next, e.key)) return;
+      e.preventDefault();
+      links[next[e.key]].focus({ preventScroll: true });
+      point(next[e.key]);
+    });
+  })(root);
+  (function dock(root) {
+    const track = root.querySelector('.nu-links');
+    const links = Array.from(track.querySelectorAll('a'));
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0,
+      x;
+    function reset() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      for (const link of links) link.style.removeProperty('--nu-near');
+    }
+    function draw() {
+      frame = 0;
+      if (!root.isConnected || calm.matches) return reset();
+      const bounds = track.getBoundingClientRect();
+      const rtl = getComputedStyle(track).direction === 'rtl';
+      const center =
+        ((rtl ? bounds.right - x : x - bounds.left) / Math.max(1, bounds.width)) *
+        links.length;
+      links.forEach((link, i) => {
+        const distance = Math.min(1, Math.abs(i + 0.5 - center) / 1.62);
+        const near = (0.5 + 0.5 * Math.cos(Math.PI * distance)).toFixed(3);
+        if (link.style.getPropertyValue('--nu-near') !== near)
+          link.style.setProperty('--nu-near', near);
+      });
+    }
+    track.addEventListener(
+      'pointermove',
+      (e) => {
+        if (
+          (e.pointerType === 'touch' && !track.hasAttribute('data-skimming')) ||
+          calm.matches
+        )
+          return;
+        x = e.clientX;
+        if (!frame) frame = requestAnimationFrame(draw);
+      },
+      { passive: true }
+    );
+    track.addEventListener('nu:rest', reset);
+    track.addEventListener('focusin', reset);
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

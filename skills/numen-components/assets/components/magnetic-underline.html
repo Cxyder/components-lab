@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numen UI · Magnetic Underline</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#101012}</style>
+<style>
+[data-numen='magnetic-underline'] {
+  --nu-follow: 340ms;
+  --nu-accent: #ff6037;
+  --nu-on-dark: #ff6037;
+}
+[data-numen='magnetic-underline'] {
+  --nu-light: #f5f4ee;
+  --nu-dark: #141414;
+  --nu-ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  color: var(--nu-light);
+}
+[data-numen='magnetic-underline'],
+[data-numen='magnetic-underline'] *,
+[data-numen='magnetic-underline'] *::after,
+[data-numen='magnetic-underline'] *::before {
+  box-sizing: border-box;
+}
+[data-numen='magnetic-underline'] button,
+[data-numen='magnetic-underline'] input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+[data-numen='magnetic-underline'] button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.21s cubic-bezier(0.22, 0.86, 0.27, 1.15);
+}
+[data-numen='magnetic-underline'] :where(button:active:not(:disabled)) {
+  transition-duration: 0.09s;
+}
+[data-numen='magnetic-underline'] button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-numen='magnetic-underline'] :focus-visible {
+  outline: 2px solid var(--nu-on-dark);
+  outline-offset: 5px;
+}
+[data-numen='magnetic-underline'] [hidden] {
+  display: none !important;
+}
+[data-numen='magnetic-underline'] .nu-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+[data-numen='magnetic-underline'] {
+  display: block;
+  width: min(100%, 560px);
+  min-width: 0;
+  container-type: inline-size;
+  color: #171923;
+  font:
+    620 15px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+  --nu-text: #171923;
+  --nu-shadow: #2b324b2b;
+}
+[data-numen='magnetic-underline'] nav {
+  --nu-pad: clamp(4px, 1.15cqi, 7px);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--nu-pad);
+  margin: 0;
+  min-width: 0;
+  color: var(--nu-text);
+  font-size: clamp(11.5px, 3.9cqi, 16px);
+  user-select: none;
+  -webkit-user-select: none;
+}
+[data-numen='magnetic-underline'] .nu-links {
+  position: relative;
+  display: flex;
+  isolation: isolate;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  --nu-count: 4;
+  --nu-index: 0;
+}
+[data-numen='magnetic-underline'] a {
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+  line-height: 1.2;
+  height: clamp(44px, 9.3cqi, 52px);
+  color: var(--nu-text);
+  outline-offset: -2px;
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-numen='magnetic-underline'] a:focus-visible {
+  outline: 2px solid #222735;
+  outline-offset: -2px;
+  z-index: 3;
+}
+[data-numen='magnetic-underline'] a:active {
+  scale: 0.962;
+}
+[data-numen='magnetic-underline'] .nu-links:dir(rtl) {
+  --nu-dir: -1;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='magnetic-underline'] nav *,
+  [data-numen='magnetic-underline'] nav *:before,
+  [data-numen='magnetic-underline'] nav *:after {
+    transition-property: none !important;
+  }
+}
+@media (forced-colors: active) {
+  [data-numen='magnetic-underline'] a[aria-current] {
+    outline: 2px solid Highlight;
+  }
+  [data-numen='magnetic-underline'] a:focus-visible {
+    outline: 2px dashed LinkText;
+  }
+}
+[data-numen='magnetic-underline'] .nu-sign {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 15%;
+  border-inline-end: 1px solid #27283d40;
+  block-size: 1.6em;
+  margin-inline-end: var(--nu-pad);
+  pointer-events: none;
+}
+[data-numen='magnetic-underline'] .nu-sign svg {
+  width: clamp(22px, 6.35cqi, 35px);
+  height: auto;
+}
+@container (max-width:278px) {
+  [data-numen='magnetic-underline'] .nu-sign {
+    display: none;
+  }
+}
+[data-numen='magnetic-underline'] a > span {
+  display: block;
+  transition: transform 0.26s var(--nu-ease);
+}
+[data-numen='magnetic-underline'] a:active > span {
+  transform: translateY(1px);
+}
+[data-numen='magnetic-underline'] .nu-runner {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  width: calc(100% / var(--nu-count));
+  transform: translate3d(calc(100% * var(--nu-index) * var(--nu-dir, 1)), 0, 0);
+}
+[data-numen='magnetic-underline'] nav {
+  border-radius: 0;
+  background: #e9ecf3;
+  box-shadow: inset 0 -1px #cdd1dc;
+}
+[data-numen='magnetic-underline'] .nu-sign {
+  border-color: transparent;
+}
+[data-numen='magnetic-underline'] .nu-runner {
+  transition: transform var(--nu-follow) cubic-bezier(0.18, 0.88, 0.26, 1.05);
+}
+[data-numen='magnetic-underline'] .nu-runner i {
+  position: absolute;
+  left: 0;
+  bottom: calc(0px - var(--nu-pad) - 1px);
+  width: 100%;
+  height: 4px;
+  transform: translateX(var(--nu-shift, 0%));
+  transition: transform calc(var(--nu-follow) * 0.67) cubic-bezier(0.25, 0.78, 0.3, 1.03);
+}
+[data-numen='magnetic-underline'] .nu-stroke {
+  display: block;
+  width: 60%;
+  height: 100%;
+  margin: auto;
+  border-radius: 9px;
+  background: var(--nu-accent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--nu-accent) 19%, transparent);
+  transition: width var(--nu-follow) var(--nu-ease);
+}
+[data-numen='magnetic-underline'] .nu-links:active .nu-stroke {
+  width: 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='magnetic-underline'] .nu-runner i {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-numen='magnetic-underline'],
+  [data-numen='magnetic-underline'] *,
+  [data-numen='magnetic-underline'] *::before,
+  [data-numen='magnetic-underline'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div data-numen="magnetic-underline" data-pull="48">
+  <nav aria-label="Magnetic Underline">
+    <span class="nu-sign" aria-hidden="true">
+      <svg width="32" height="22" viewBox="0 0 32 22" fill="currentColor">
+        <path d="M1 20 6 2h5l7.2 10.2L21 2h5l-5 18h-4.8L9 9.6 6.1 20Z" />
+        <path fill="var(--nu-accent)" d="m23 20 1.45-5.3H30L28.55 20Z" />
+      </svg>
+    </span>
+    <div class="nu-links">
+      <span class="nu-runner" aria-hidden="true">
+        <i><span class="nu-stroke"></span></i>
+      </span>
+      <a href="#home" aria-current="page"><span>Home</span></a>
+      <a href="#work"><span>Work</span></a>
+      <a href="#about"><span>About</span></a>
+      <a href="#contact"><span>Contact</span></a>
+    </div>
+  </nav>
+</div>
+
+<script>
+document.querySelectorAll('[data-numen="magnetic-underline"]').forEach(function attach(root) {
+  if (root.hasAttribute('data-nu-ready')) return;
+  root.setAttribute('data-nu-ready', '');
+  (function navigation(root) {
+    const track = root.querySelector('.nu-links');
+    const links = Array.from(track.querySelectorAll('a'));
+    let current = Math.max(
+      0,
+      links.findIndex((a) => a.getAttribute('aria-current') === 'page')
+    );
+    let shown = current;
+    let timer,
+      finger,
+      skimmed = false;
+
+    function point(index, preview = true) {
+      clearTimeout(timer);
+      track.toggleAttribute('data-preview', preview);
+      if (shown === index) return;
+      const previous = shown;
+      links[shown].removeAttribute('data-lit');
+      links[index].setAttribute('data-lit', '');
+      shown = index;
+      track.style.setProperty('--nu-index', index);
+      track.dispatchEvent(new CustomEvent('nu:point', { detail: { index, previous } }));
+    }
+
+    function rest() {
+      const focused = links.findIndex((link) => link.matches(':focus-visible'));
+      point(focused < 0 ? current : focused, focused >= 0);
+      track.dispatchEvent(new Event('nu:rest'));
+    }
+
+    track.style.setProperty('--nu-count', links.length);
+    track.style.setProperty('--nu-index', current);
+    links[current].setAttribute('data-lit', '');
+    links.forEach((link, index) => {
+      link.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'touch') point(index);
+      });
+      link.addEventListener('focus', () => {
+        if (link.matches(':focus-visible')) point(index);
+      });
+      link.addEventListener('click', (event) => {
+        if (skimmed && event.detail) {
+          event.preventDefault();
+          return;
+        }
+        if (
+          event.defaultPrevented ||
+          event.button ||
+          event.altKey ||
+          event.shiftKey ||
+          event.ctrlKey ||
+          event.metaKey ||
+          link.hasAttribute('download') ||
+          (link.target && link.target !== '_self')
+        )
+          return;
+        const href = link.getAttribute('href');
+        // Demo fragments with no matching section stay in place. Real links
+        // retain their browser behavior unless the host handles the route.
+        const detail = {
+          index,
+          href,
+          label: link.getAttribute('aria-label') || link.textContent.trim()
+        };
+        const action = new CustomEvent('numen:navigate', {
+          bubbles: true,
+          cancelable: true,
+          detail
+        });
+        if (!root.dispatchEvent(action)) {
+          event.preventDefault();
+          point(current, false);
+          track.dispatchEvent(new Event('nu:rest'));
+          return;
+        }
+        if (href?.startsWith('#') && !document.getElementById(href.slice(1))) {
+          event.preventDefault();
+        }
+        links[current].removeAttribute('aria-current');
+        current = index;
+        link.setAttribute('aria-current', 'page');
+        point(index);
+        if (
+          !link.matches(':focus-visible') &&
+          (!link.matches(':hover') || matchMedia('(hover: none)').matches)
+        ) {
+          timer = setTimeout(() => point(current, false), 1150);
+        }
+      });
+    });
+    // Skim the links horizontally to preview them. A tap follows the link.
+    // Keep the browser in charge of vertical scrolling and pinch zoom.
+    track.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (!e.isPrimary) return;
+        skimmed = false;
+        if (e.pointerType === 'touch')
+          finger = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      },
+      { passive: true }
+    );
+    track.addEventListener(
+      'pointermove',
+      (e) => {
+        if (!finger || e.pointerId !== finger.id) return;
+        if (!skimmed) {
+          const dx = Math.abs(e.clientX - finger.x),
+            dy = Math.abs(e.clientY - finger.y);
+          if (dx < 8 && dy < 8) return;
+          if (dy >= dx) {
+            finger = null;
+            return;
+          }
+          skimmed = true;
+          track.setAttribute('data-skimming', '');
+          if (e.isTrusted && e.buttons) track.setPointerCapture(e.pointerId);
+          const bounds = track.getBoundingClientRect();
+          finger.left = bounds.left;
+          finger.width = Math.max(1, bounds.width);
+          finger.rtl = getComputedStyle(track).direction === 'rtl';
+        }
+        const fraction = (e.clientX - finger.left) / finger.width;
+        const index = Math.floor((finger.rtl ? 1 - fraction : fraction) * links.length);
+        point(Math.max(0, Math.min(links.length - 1, index)));
+      },
+      { passive: true }
+    );
+    function finish(e) {
+      if (finger && e.pointerId === finger.id) {
+        finger = null;
+        track.removeAttribute('data-skimming');
+        if (skimmed) rest();
+      }
+    }
+    track.addEventListener('pointerup', finish);
+    track.addEventListener('pointercancel', finish);
+    track.addEventListener('lostpointercapture', (e) => {
+      if (e.target === track) finish(e);
+    });
+    track.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'touch') rest();
+    });
+    track.addEventListener('pointercancel', (e) => {
+      if (e.pointerType !== 'touch') rest();
+    });
+    track.addEventListener('focusout', (e) => {
+      if (!track.contains(e.relatedTarget)) {
+        point(current, false);
+        track.dispatchEvent(new Event('nu:rest'));
+      }
+    });
+    track.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const i = links.indexOf(e.target);
+      if (i === -1) return;
+      if (e.key === 'Escape') {
+        if (shown !== current || track.hasAttribute('data-preview')) {
+          e.preventDefault();
+          links[current].focus({ preventScroll: true });
+          point(current, false);
+          track.dispatchEvent(new Event('nu:rest'));
+        }
+        return;
+      }
+      const n = links.length;
+      const step = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
+      const next = {
+        ArrowRight: (i + n + step) % n,
+        ArrowLeft: (i + n - step) % n,
+        Home: 0,
+        End: n - 1
+      };
+      if (!Object.hasOwn(next, e.key)) return;
+      e.preventDefault();
+      links[next[e.key]].focus({ preventScroll: true });
+      point(next[e.key]);
+    });
+  })(root);
+  (function magnet(root) {
+    const track = root.querySelector('.nu-links');
+    const links = Array.from(track.querySelectorAll('a'));
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0,
+      x = 0;
+    function reset() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      track.style.removeProperty('--nu-shift');
+    }
+    function sample() {
+      frame = 0;
+      if (!root.isConnected || calm.matches) return reset();
+      const focused = track.querySelector('[data-lit]');
+      const rect = focused.getBoundingClientRect();
+      const delta = Math.max(
+        -0.5,
+        Math.min(0.5, (x - rect.left) / Math.max(1, rect.width) - 0.5)
+      );
+      const i = links.indexOf(focused);
+      const rtl = getComputedStyle(track).direction === 'rtl';
+      const side =
+        (i === 0 && (rtl ? delta > 0 : delta < 0)) ||
+        (i === links.length - 1 && (rtl ? delta < 0 : delta > 0));
+      const offset = delta * Number(root.dataset.pull) * (side ? 0.52 : 1);
+      track.style.setProperty('--nu-shift', offset.toFixed(2) + '%');
+    }
+    track.addEventListener(
+      'pointermove',
+      (e) => {
+        if (
+          (e.pointerType === 'touch' && !track.hasAttribute('data-skimming')) ||
+          calm.matches
+        )
+          return;
+        x = e.clientX;
+        if (!frame) frame = requestAnimationFrame(sample);
+      },
+      { passive: true }
+    );
+    track.addEventListener('nu:rest', reset);
+    track.addEventListener('focusin', reset);
+    const ink = track.querySelector('.nu-stroke');
+    let stretch;
+    track.addEventListener('nu:point', (e) => {
+      if (calm.matches) return stretch?.cancel();
+      const duration = parseFloat(getComputedStyle(root).getPropertyValue('--nu-follow'));
+      const distance = Math.abs(e.detail.index - e.detail.previous);
+      const start =
+        stretch?.playState === 'running' ? getComputedStyle(ink).transform : 'scaleX(1)';
+      stretch?.cancel();
+      stretch = ink.animate(
+        [
+          { transform: start },
+          {
+            transform: 'scaleX(' + (1.45 + Math.min(distance, 3) * 0.18) + ')',
+            offset: 0.27
+          },
+          { transform: 'scaleX(.95)', offset: 0.74 },
+          { transform: 'scaleX(1)' }
+        ],
+        { duration, easing: 'ease-out' }
+      );
+      const active = stretch;
+      const stop = () => active.cancel();
+      calm.addEventListener('change', stop, { once: true });
+      active.onfinish = active.oncancel = () => calm.removeEventListener('change', stop);
+    });
+  })(root);
+});
+</script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Tommaso Marrocco
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

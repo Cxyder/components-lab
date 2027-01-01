@@ -53,7 +53,9 @@ async function run(engine, items) {
       const latest = async () => page.evaluate(() => window.trace.at(-1));
       assert.equal(await attr('data-nu-ready'), '');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-      if (item.series === 'motion') {
+      if (item.kind === 'navbar') {
+        await require('./navbars.cjs')(page, id, root);
+      } else if (item.series === 'motion') {
         await require('./motion-examples.cjs')(page, id, root);
       } else if (item.gesture === 'hover') {
         await btn.hover();
@@ -318,6 +320,10 @@ async function run(engine, items) {
           }
         })
       );
+      for (const item of items.filter((it) => it.kind === 'navbar')) {
+        await open(item.id);
+        await require('./navbars.cjs')(mobile, item.id, mobile.locator('[data-numen]'), true);
+      }
       for (const name of [
         'toggle-squash',
         'origin-menu',

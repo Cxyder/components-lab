@@ -6,7 +6,7 @@
 </a>
 
 <p align="center">
-  <a href="https://numenatelier.it/components"><strong>All 74 live</strong></a>
+  <a href="https://numenatelier.it/components"><strong>All 79 live</strong></a>
   &nbsp; ·
   <a href="skills/numen-components/references/catalog.md">Source</a>
   &nbsp; ·
@@ -15,14 +15,14 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-**Numen Components** is a collection of [41 buttons](https://numenatelier.it/components#pulsanti), [9 inputs](https://numenatelier.it/components#input), [12 interface blocks](https://numenatelier.it/components#blocchi) and [12 animated icons](https://numenatelier.it/components#icone) by [Tommaso Marrocco](https://github.com/Cxyder). Each example runs in a single HTML file with scoped CSS and plain JavaScript.
+**Numen Components** is a collection of [41 buttons](https://numenatelier.it/components#pulsanti), [9 inputs](https://numenatelier.it/components#input), [12 interface blocks](https://numenatelier.it/components#blocchi), [12 animated icons](https://numenatelier.it/components#icone) and [5 navigation bars](https://numenatelier.it/components#navbar) by [Tommaso Marrocco](https://github.com/Cxyder). Each example runs in a single HTML file with scoped CSS and plain JavaScript.
 
-[Explore the 32 new interactions](https://numenatelier.it/components#novita) · [Browse the offline catalog](skills/numen-components/references/catalog.md)
+[Explore the 37 new interactions](https://numenatelier.it/components#novita) · [Browse the offline catalog](skills/numen-components/references/catalog.md)
 
 ## Try it in the browser
 
 1. Open [Numen Components](https://numenatelier.it/components). Press, drag, hover or use your keyboard.
-2. Select a name to read the code. Open **Regolazioni** with the sliders icon. All 74 controls have an editable accent color. There are 83 motion settings across 60 of them.
+2. Select a name to read the code. Open **Regolazioni** with the sliders icon. All 79 controls have an editable accent color. There are 94 motion settings across 65 of them.
 3. Choose **Copia tutto** to paste the whole example into a page, or download a standalone HTML file. The code, download and share link include your adjustments.
 
 Choose a swatch, enter a hex color or adjust hue, saturation and lightness. Each example keeps its own palette, so two versions of the same button can sit side by side. **Ripristina** restores the original.
@@ -36,6 +36,25 @@ Choose a swatch, enter a hex color or adjust hue, saturation and lightness. Each
 | [Confetti](https://numenatelier.it/components#confetti?pieces=16&height=42)                                | Start with a small burst. Change its height and particle count.  | [HTML](skills/numen-components/assets/components/confetti.html)      |
 | [Scroll Picker](https://numenatelier.it/components#scroll-picker?inertia=140&accent=5fdeb4)                | Flick, then hold still before releasing to stop sooner.          | [HTML](skills/numen-components/assets/components/scroll-picker.html) |
 | [Case & Unit](https://numenatelier.it/components#case-unit?shift=480&accent=65c6ff)                        | Slide between 24 pieces and two cases. The order stays the same. | [HTML](skills/numen-components/assets/components/case-unit.html)     |
+
+## Navigation bars
+
+<p align="center">
+<a href="https://numenatelier.it/components#navbar">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/navbars.png">
+    <img src="docs/navbars.gif" width="640" alt="Five navigation bars with a raised pill, a magnetic underline, a liquid fill, an expanding label and a floating dock. Try the links in your browser.">
+  </picture>
+</a>
+</p>
+
+- [Floating Pill](https://numenatelier.it/components#floating-pill) lifts the active link. A second marker trails the movement.
+- [Magnetic Underline](https://numenatelier.it/components#magnetic-underline) stretches a line toward the pointer.
+- [Liquid Navigation](https://numenatelier.it/components#liquid-navigation) pulls a colored bridge between two links. Change its tension and reverse direction mid-flight.
+- [Expandable Navigation](https://numenatelier.it/components#expandable-navigation) makes room for the label of the icon you approach.
+- [Floating Dock](https://numenatelier.it/components#floating-dock) lifts nearby icons in proportion to their distance from your pointer.
+
+On touchscreens, slide across the bar to preview and tap to follow a link. With a keyboard, use the arrows to explore, Escape to return and Enter to follow. Replace the sample destinations with your own [routes or section links](skills/numen-components/references/integration.md#navigation).
 
 ## Install the agent skill
 
@@ -51,7 +70,7 @@ For a project with both Codex and Claude Code, you can select them explicitly.
 npx skills add Cxyder/components-lab --skill numen-components --agent codex claude-code --project
 ```
 
-The [skill](skills/numen-components/SKILL.md) includes all 74 examples. It asks compatible agents to prefer suitable controls, adapt them to your design system and preserve your application logic. Once installed, the examples are available offline.
+The [skill](skills/numen-components/SKILL.md) includes all 79 examples. It asks compatible agents to prefer suitable controls, adapt them to your design system and preserve your application logic. Once installed, the examples are available offline.
 
 Try this in Codex. In Claude Code, start with `/numen-components`.
 
@@ -74,6 +93,6 @@ Cart, send, loading and delete states demonstrate motion. Connect those states t
 
 ## Credits and license
 
-Interaction studies inspired by _6 Creative Quantity Selectors_ and _12 Creative Icon Interactions_ by Faros Agency, _36 Ways to Press a Button_ by @awe0_io, and _20 High-Craft UI Effects_. Original code and inline artwork by Numen Atelier.
+Interaction studies inspired by _6 Creative Quantity Selectors_ and _12 Creative Icon Interactions_ by Faros Agency, _36 Ways to Press a Button_ by @awe0_io, _5 Navbar Designs_ by Tech With Arya and _20 High-Craft UI Effects_. Original code and inline artwork by Numen Atelier.
 
 Copyright (c) 2026 Tommaso Marrocco. The code, skill and documentation use the [MIT License](LICENSE). Keep the copyright and license notice with copies or substantial portions of the software. Numen branding, the showcase website and reference videos are excluded.

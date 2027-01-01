@@ -19,6 +19,15 @@ The lab exports a complete palette for each variant. Keep the matching root attr
 - Direct Entry accepts 1–999. Enter or the check key commits a valid number. An invalid confirmation keeps editing open. Escape restores the prior value.
 - Stock Selector previews the current amount during a drag. Subscribe to the committed event for cart updates.
 
+## Navigation
+
+- Replace the example `href` values with URLs or fragment links to real sections. The standalone examples stay on the page when a sample fragment has no target. Normal links, modified clicks, downloads and new tabs retain their native behavior.
+- Put `aria-current="page"` on the active link when rendering the page. Localize the navigation label and any icon labels. Replace the decorative `.nu-sign` with your own mark or remove it.
+- Hover, horizontal touch gestures and keyboard focus preview a link without activating it. Keep vertical scrolling available. Check the longest translated label at your narrowest supported width.
+- To handle a route in your app, listen for `numen:navigate` and call `event.preventDefault()` synchronously. This cancels both the navigation and the local selection. Update the active link from the confirmed route when rendering again. On a failed route change, keep the current page selected.
+- Floating Dock alternates the accent with a companion hue. Change `--nu-tile-ink` on individual links to set the exact color of each icon.
+- Liquid Navigation generates a second, purely visual text layer from the link labels. If your app changes these labels, remount the bar with the new markup.
+
 ## Events
 
 The following custom events bubble from the component root. Subscribe on that root or delegate to the nearest container. Read structured state from `event.detail`.
@@ -40,6 +49,7 @@ The following custom events bubble from the component root. Subscribe on that ro
 | Toggle Squash, two-state icons          | `numen:toggle`                 | Boolean `value`                                                                |
 | Hold to Delete                          | `numen:confirm`                | Fires once after the configured hold. Release early or press Escape to cancel. |
 | Tab Pill Glide, Directional Tabs        | `numen:select`                 | Selected `index` and `label`                                                   |
+| Navigation bars                         | `numen:navigate`               | `index`, `href` and `label` before navigation. Cancelable.                     |
 | Search Rail                             | `numen:select`, `numen:search` | A section `label` or a submitted `query`                                       |
 | Origin Menu                             | `numen:action`                 | Chosen `action`                                                                |
 | Liquid Heart                            | `numen:like`                   | Boolean `active` and local `count`                                             |
