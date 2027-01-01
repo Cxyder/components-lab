@@ -1,4 +1,4 @@
-<a href="https://numenatelier.it/components">
+<a href="https://numenatelier.it/en/components">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/components-lab.png">
     <img src="docs/components-lab.gif" width="100%" alt="Numen Components. Eight examples including a liquid heart, a stretching switch and a pack selector. Open the live collection.">
@@ -6,41 +6,43 @@
 </a>
 
 <p align="center">
-  <a href="https://numenatelier.it/components"><strong>All 79 live</strong></a>
+  <a href="https://numenatelier.it/en/components"><strong>Try all 79 in English</strong></a>
   &nbsp; ·
+  <a href="https://numenatelier.it/components" lang="it"><strong>Provali in italiano</strong></a>
+  <br>
   <a href="skills/numen-components/references/catalog.md">Source</a>
   &nbsp; ·
-  <a href="#install-the-agent-skill">Agent skill</a>
+  <a href="#install-the-agent-skill">Agent&nbsp;skill</a>
   &nbsp; ·
   <a href="LICENSE">MIT</a>
 </p>
 
-**Numen Components** is a collection of [41 buttons](https://numenatelier.it/components#pulsanti), [9 inputs](https://numenatelier.it/components#input), [12 interface blocks](https://numenatelier.it/components#blocchi), [12 animated icons](https://numenatelier.it/components#icone) and [5 navigation bars](https://numenatelier.it/components#navbar) by [Tommaso Marrocco](https://github.com/Cxyder). Each example runs in a single HTML file with scoped CSS and plain JavaScript.
+**Numen Components** is a collection of [41 buttons](https://numenatelier.it/en/components#buttons), [9 inputs](https://numenatelier.it/en/components#inputs), [12 interface blocks](https://numenatelier.it/en/components#blocks), [12 animated icons](https://numenatelier.it/en/components#icons) and [5 navigation bars](https://numenatelier.it/en/components#navbar) by [Tommaso Marrocco](https://github.com/Cxyder). Each example runs in a single HTML file with scoped CSS and plain JavaScript.
 
-[Explore the 37 new interactions](https://numenatelier.it/components#novita) · [Browse the offline catalog](skills/numen-components/references/catalog.md)
+[Explore the 37 new interactions](https://numenatelier.it/en/components#new) · [Browse the offline catalog](skills/numen-components/references/catalog.md)
 
 ## Try it in the browser
 
-1. Open [Numen Components](https://numenatelier.it/components). Press, drag, hover or use your keyboard.
-2. Select a name to read the code. Open **Regolazioni** with the sliders icon. All 79 controls have an editable accent color. There are 94 motion settings across 65 of them.
-3. Choose **Copia tutto** to paste the whole example into a page, or download a standalone HTML file. The code, download and share link include your adjustments.
+1. Open [Numen Components](https://numenatelier.it/en/components). Press, drag, hover or use your keyboard.
+2. Select a name to read the code. Open **Settings** with the sliders icon. All 79 controls have an editable accent color. There are 94 motion settings across 65 of them.
+3. Choose **Copy all** to paste the whole example into a page, or download a standalone HTML file. The code, download and share link include your adjustments.
 
-Choose a swatch, enter a hex color or adjust hue, saturation and lightness. Each example keeps its own palette, so two versions of the same button can sit side by side. **Ripristina** restores the original.
+Choose a swatch, enter a hex color or adjust hue, saturation and lightness. Each example keeps its own palette, so two versions of the same button can sit side by side. Choose **Reset** to restore the original settings.
 
 | Try a live example                                                                                         | What to look for                                                 | Source                                                               |
 | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------- |
-| [Press Down](https://numenatelier.it/components#press-down?resistance=78&depth=11&bounce=82&accent=9478ff) | An iris base with a deeper press and springier return.           | [HTML](skills/numen-components/assets/components/press-down.html)    |
-| [Velocity Tilt](https://numenatelier.it/components#velocity-tilt?tilt=21&accent=ffbd4a)                    | Move the slider quickly, then stop to watch its label settle.    | [HTML](skills/numen-components/assets/components/velocity-tilt.html) |
-| [Toast Stack](https://numenatelier.it/components#toast-stack)                                              | Flick a notice away or use the arrow keys.                       | [HTML](skills/numen-components/assets/components/toast-stack.html)   |
-| [Menu to Close](https://numenatelier.it/components#icon-menu?tempo=590)                                    | Merge three lines, hold one stroke and open it into an X.       | [HTML](skills/numen-components/assets/components/icon-menu.html)     |
-| [Confetti](https://numenatelier.it/components#confetti?pieces=16&height=42)                                | Start with a small burst. Change its height and particle count.  | [HTML](skills/numen-components/assets/components/confetti.html)      |
-| [Scroll Picker](https://numenatelier.it/components#scroll-picker?inertia=140&accent=5fdeb4)                | Flick, then hold still before releasing to stop sooner.          | [HTML](skills/numen-components/assets/components/scroll-picker.html) |
-| [Case & Unit](https://numenatelier.it/components#case-unit?shift=480&accent=65c6ff)                        | Slide between 24 pieces and two cases. The order stays the same. | [HTML](skills/numen-components/assets/components/case-unit.html)     |
+| [Press Down](https://numenatelier.it/en/components#press-down?resistance=78&depth=11&bounce=82&accent=9478ff) | An iris base with a deeper press and springier return.           | [HTML](skills/numen-components/assets/components/press-down.html)    |
+| [Velocity Tilt](https://numenatelier.it/en/components#velocity-tilt?tilt=21&accent=ffbd4a)                    | Move the slider quickly, then stop to watch its label settle.    | [HTML](skills/numen-components/assets/components/velocity-tilt.html) |
+| [Toast Stack](https://numenatelier.it/en/components#toast-stack)                                              | Flick a notice away or use the arrow keys.                       | [HTML](skills/numen-components/assets/components/toast-stack.html)   |
+| [Menu to Close](https://numenatelier.it/en/components#icon-menu?tempo=590)                                    | Merge three lines, hold one stroke and open it into an X.       | [HTML](skills/numen-components/assets/components/icon-menu.html)     |
+| [Confetti](https://numenatelier.it/en/components#confetti?pieces=16&height=42)                                | Start with a small burst. Change its height and particle count.  | [HTML](skills/numen-components/assets/components/confetti.html)      |
+| [Scroll Picker](https://numenatelier.it/en/components#scroll-picker?inertia=140&accent=5fdeb4)                | Flick, then hold still before releasing to stop sooner.          | [HTML](skills/numen-components/assets/components/scroll-picker.html) |
+| [Case & Unit](https://numenatelier.it/en/components#case-unit?shift=480&accent=65c6ff)                        | Slide between 24 pieces and two cases. The order stays the same. | [HTML](skills/numen-components/assets/components/case-unit.html)     |
 
 ## Navigation bars
 
 <p align="center">
-<a href="https://numenatelier.it/components#navbar">
+<a href="https://numenatelier.it/en/components#navbar">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/navbars.png">
     <img src="docs/navbars.gif" width="640" alt="Five navigation bars with a raised pill, a magnetic underline, a liquid fill, an expanding label and a floating dock. Try the links in your browser.">
@@ -48,11 +50,11 @@ Choose a swatch, enter a hex color or adjust hue, saturation and lightness. Each
 </a>
 </p>
 
-- [Floating Pill](https://numenatelier.it/components#floating-pill) lifts the active link. A second marker trails the movement.
-- [Magnetic Underline](https://numenatelier.it/components#magnetic-underline) stretches a line toward the pointer.
-- [Liquid Navigation](https://numenatelier.it/components#liquid-navigation) tracks the pointer within each link. The leading edge moves first. The trailing edge catches up as you pause.
-- [Expandable Navigation](https://numenatelier.it/components#expandable-navigation) makes room for the label of the icon you approach.
-- [Floating Dock](https://numenatelier.it/components#floating-dock) lifts nearby icons and eases them back into place when you leave. Try changing direction before they settle.
+- [Floating Pill](https://numenatelier.it/en/components#floating-pill) lifts the active link. A second marker trails the movement.
+- [Magnetic Underline](https://numenatelier.it/en/components#magnetic-underline) stretches a line toward the pointer.
+- [Liquid Navigation](https://numenatelier.it/en/components#liquid-navigation) tracks the pointer within each link. The leading edge moves first. The trailing edge catches up as you pause.
+- [Expandable Navigation](https://numenatelier.it/en/components#expandable-navigation) makes room for the label of the icon you approach.
+- [Floating Dock](https://numenatelier.it/en/components#floating-dock) lifts nearby icons and eases them back into place when you leave. Try changing direction before they settle.
 
 The live gallery fills the empty `.nu-sign` slot with the Numen logo. In your own copy you can insert an SVG or image. Leave it empty to give the links the full width.
 
@@ -80,7 +82,7 @@ Try this in Codex. In Claude Code, start with `/numen-components`.
 
 ## Wire it to your app
 
-The examples emit [custom events](skills/numen-components/references/integration.md) for value changes, search, sharing, playback and other actions. For [Direct Entry](https://numenatelier.it/components#direct-entry), listen for a committed quantity.
+The examples emit [custom events](skills/numen-components/references/integration.md) for value changes, search, sharing, playback and other actions. For [Direct Entry](https://numenatelier.it/en/components#direct-entry), listen for a committed quantity.
 
 ```js
 const quantity = document.querySelector('[data-numen="direct-entry"]');
