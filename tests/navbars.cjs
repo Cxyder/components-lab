@@ -45,6 +45,27 @@ module.exports = async function checkNavbar(page, id, root, touch = false) {
         as.map((a) => Number(a.style.getPropertyValue('--nu-near')))
       );
       assert(proximity[0] > 0 && proximity[1] > proximity[0] && proximity[4] === 0);
+      // Leaving used to remove the scale variable before the key could settle.
+      const heights = await track.evaluate(async (rail) => {
+        const key = rail.querySelectorAll('a')[1];
+        const height = () => Number(key.style.getPropertyValue('--nu-near'));
+        const before = height();
+        rail.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
+        const immediate = height();
+        const samples = [];
+        for (let i = 0; i < 80; i++) {
+          await new Promise(requestAnimationFrame);
+          samples.push(height());
+          if (height() === 0) break;
+        }
+        return { before, immediate, samples };
+      });
+      assert.equal(heights.before, heights.immediate, 'no snap on exit');
+      assert.ok(
+        heights.samples.some((x) => x > 0.1 && x < 0.85),
+        'animated return'
+      );
+      assert.equal(heights.samples.at(-1), 0);
       const palette = await links.evaluateAll((items) =>
         items.map((item) => getComputedStyle(item).getPropertyValue('--nu-tile-ink'))
       );
@@ -72,6 +93,14 @@ module.exports = async function checkNavbar(page, id, root, touch = false) {
       const end = await shape.evaluate((e) => e.style.clipPath);
       await page.waitForTimeout(65);
       assert.equal(await shape.evaluate((e) => e.style.clipPath), end, 'settled');
+      const third = links.nth(2);
+      await third.hover({ position: { x: 8, y: 17 } });
+      await page.waitForFunction(
+        (path) => document.querySelector('.nu-fluid').style.clipPath !== path,
+        end
+      );
+      assert.equal(await lit(), '#about', 'follows a pointer inside the same link');
+      assert.equal(await committed(), '#home');
     }
     await page.mouse.move(2, 2);
     assert.equal(await lit(), '#home');

@@ -64,24 +64,18 @@
 [data-numen='liquid-navigation'] [hidden] {
   display: none !important;
 }
-[data-numen='liquid-navigation'] .nu-icon {
-  display: block;
-  flex: none;
-  width: 1.2em;
-  height: 1.2em;
-}
 [data-numen='liquid-navigation'] {
   display: block;
   width: min(100%, 560px);
   min-width: 0;
   container-type: inline-size;
-  color: #171923;
+  color: #f5f4ee;
   font:
-    620 15px/1.2 system-ui,
+    600 15px/1.2 system-ui,
     sans-serif;
-  letter-spacing: -0.02em;
-  --nu-text: #171923;
-  --nu-shadow: #2b324b2b;
+  letter-spacing: -0.018em;
+  --nu-text: #efefeb;
+  --nu-shadow: #0009;
 }
 [data-numen='liquid-navigation'] nav {
   --nu-pad: clamp(4px, 1.15cqi, 7px);
@@ -128,7 +122,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 [data-numen='liquid-navigation'] a:focus-visible {
-  outline: 2px solid #222735;
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: -2px;
   z-index: 3;
 }
@@ -157,28 +151,35 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 15%;
-  border-inline-end: 1px solid #27283d40;
-  block-size: 1.6em;
+  width: 14%;
+  min-width: 30px;
+  border-inline-end: 1px solid #ffffff24;
+  block-size: clamp(23px, 6.6cqi, 37px);
   margin-inline-end: var(--nu-pad);
   pointer-events: none;
 }
-[data-numen='liquid-navigation'] .nu-sign svg {
-  width: clamp(22px, 6.35cqi, 35px);
-  height: auto;
+[data-numen='liquid-navigation'] .nu-sign:empty {
+  display: var(--nu-sign-display, none);
 }
-@container (max-width:278px) {
-  [data-numen='liquid-navigation'] .nu-sign {
+[data-numen='liquid-navigation'] .nu-sign :is(svg, img) {
+  width: auto;
+  height: 100%;
+  max-width: 90%;
+  object-fit: contain;
+}
+@container (max-width:244px) {
+  [data-numen='liquid-navigation'] nav .nu-sign:empty,
+  [data-numen='liquid-navigation'] nav .nu-sign {
     display: none;
   }
 }
 [data-numen='liquid-navigation'] nav {
   border-radius: 999px;
-  background: linear-gradient(180deg, #e1e5ef, #edf0f7);
+  background: linear-gradient(180deg, #0d0d0e, #171718);
   box-shadow:
-    inset 1px 3px 6px #32385226,
-    inset 0 -2px 2px #fff,
-    0 1px 1px #fff;
+    inset 0 0 0 1px #ffffff16,
+    inset 0 3px 7px #0009,
+    0 1px 1px #ffffff0c;
 }
 [data-numen='liquid-navigation'] .nu-fluid {
   position: absolute;
@@ -187,10 +188,10 @@
   grid-template-columns: repeat(var(--nu-count), minmax(0, 1fr));
   pointer-events: none;
   z-index: 1;
-  background: linear-gradient(180deg, #fff4, transparent 37%, transparent 75%, #0000000a)
+  background: linear-gradient(180deg, #fff4, transparent 34%, transparent 68%, #0000000c)
     var(--nu-accent);
   color: var(--nu-ink);
-  clip-path: inset(4% 75% 4% 0 round 999px);
+  clip-path: inset(4% 77% 4% 2% round 999px);
 }
 [data-numen='liquid-navigation'] .nu-fluid:empty {
   display: none;
@@ -239,12 +240,7 @@
 <body>
 <div data-numen="liquid-navigation" data-glide="520" data-tension="62">
   <nav aria-label="Liquid Navigation">
-    <span class="nu-sign" aria-hidden="true">
-      <svg width="32" height="22" viewBox="0 0 32 22" fill="currentColor">
-        <path d="M1 20 6 2h5l7.2 10.2L21 2h5l-5 18h-4.8L9 9.6 6.1 20Z" />
-        <path fill="var(--nu-accent)" d="m23 20 1.45-5.3H30L28.55 20Z" />
-      </svg>
-    </span>
+    <span class="nu-sign" aria-hidden="true"></span>
     <div class="nu-links">
       <span class="nu-fluid" aria-hidden="true"></span>
       <a href="#home" aria-current="page"><span>Home</span></a>
@@ -443,14 +439,18 @@ document.querySelectorAll('[data-numen="liquid-navigation"]').forEach(function a
     const links = Array.from(track.querySelectorAll('a'));
     const layer = track.querySelector('.nu-fluid');
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    let target = links.findIndex((link) => link.hasAttribute('data-lit'));
-    let position = target,
-      speed = 0,
-      frame = 0,
-      last = 0;
-    let width = 0,
+    let index = links.findIndex((link) => link.hasAttribute('data-lit'));
+    // Fourteen small stages keep the trailing edge about 290 ms behind at
+    // default speed, without a long decay after the pointer has stopped.
+    const path = Array(15).fill(index);
+    let frame = 0,
+      last = 0,
+      width = 0,
       height = 0,
       rtl = false;
+    let inputX = null,
+      sample = null,
+      moved = 0;
 
     // Clip a second, high-contrast ink layer together with the fill. The real
     // links stay still, selectable and visible to assistive technology.
@@ -459,27 +459,28 @@ document.querySelectorAll('[data-numen="liquid-navigation"]').forEach(function a
       text.textContent = link.textContent.trim();
       layer.append(text);
     }
-    function draw(strain) {
+    function draw() {
       if (width < 2 || height < 2) return;
       const unit = width / links.length;
-      const center = rtl ? width - (position + 0.5) * unit : (position + 0.5) * unit;
-      const force = Number(root.dataset.tension) / 100;
-      const travel = (rtl ? -1 : 1) * Math.max(-1, Math.min(1, strain * 2.7));
-      const spread = Math.abs(travel) * force;
-      const radius = Math.min(height / 2 - 2, unit * 0.38);
-      const top = height / 2 - radius,
+      const lead = path[0],
+        tail = path[path.length - 1];
+      const center = (0.5 + (lead + tail) / 2) * unit;
+      const tension = Number(root.dataset.tension) / 62;
+      const spread = Math.min(0.69, Math.abs(lead - tail) * tension);
+      // Keep room for narrow phone labels and limit the neck under fast sweeps.
+      const rest = Math.max(unit * 0.84, Math.min(68, unit - 2));
+      const half = (rest + unit * spread) * 0.5;
+      const mid = Math.max(half, Math.min(width - half, rtl ? width - center : center));
+      const ry = Math.min(height * 0.46, rest * 0.4) * (1 - 0.04 * spread);
+      const rx = Math.min(half * 0.76, ry * (1.05 + spread * 0.44));
+      const left = mid - half + rx,
+        right = mid + half - rx;
+      const top = height * 0.5 - ry,
         bottom = height - top;
-      const half = unit * 0.49 + unit * 0.31 * spread;
-      const mid = Math.max(
-        half,
-        Math.min(width - half, center - unit * 0.08 * travel * force)
-      );
-      const left = mid - half + radius,
-        right = mid + half - radius;
-      const throat = radius * force * (0.16 + 0.47 * Math.abs(travel));
-      const y = top + throat,
-        z = bottom - throat,
-        k = (right - left) * 0.195;
+      const neck = ry * Math.min(0.62, 0.061 * tension + 0.7 * spread);
+      const y = top + neck,
+        z = bottom - neck,
+        k = (mid - left) * 0.46;
       const d = [
         'M',
         left,
@@ -497,8 +498,8 @@ document.querySelectorAll('[data-numen="liquid-navigation"]').forEach(function a
         right,
         top,
         'A',
-        radius,
-        radius,
+        rx,
+        ry,
         0,
         0,
         1,
@@ -517,8 +518,8 @@ document.querySelectorAll('[data-numen="liquid-navigation"]').forEach(function a
         left,
         bottom,
         'A',
-        radius,
-        radius,
+        rx,
+        ry,
         0,
         0,
         1,
@@ -528,43 +529,86 @@ document.querySelectorAll('[data-numen="liquid-navigation"]').forEach(function a
       ];
       layer.style.clipPath = 'path("' + d.join(' ') + '")';
     }
-    function slide(now) {
+    function settle() {
+      cancelAnimationFrame(frame);
       frame = 0;
-      const rate = 7600 / Number(root.dataset.glide);
-      const dt = Math.max(0, (now - last) / 1000);
+      sample = inputX = null;
+      path.fill(index);
+      draw();
+    }
+    function tick(now) {
+      frame = 0;
+      if (calm.matches || !root.isConnected || now - last > 350) return settle();
+      const scale = 520 / Number(root.dataset.glide);
+      const dt = Math.max(0, now - last) * scale;
       last = now;
-      const delta = position - target;
-      const impulse = speed + rate * delta;
-      const decay = Math.exp(-rate * dt);
-      position = target + (delta + impulse * dt) * decay;
-      speed = (speed - rate * impulse * dt) * decay;
-      if (
-        calm.matches ||
-        !root.isConnected ||
-        (Math.abs(target - position) < 0.002 && Math.abs(speed) < 0.05)
-      ) {
-        position = target;
-        speed = 0;
-      } else frame = requestAnimationFrame(slide);
-      draw(speed / rate);
+      if (inputX !== null) {
+        const rail = track.getBoundingClientRect();
+        const p =
+          (rtl ? rail.right - inputX : inputX - rail.left) / Math.max(1, rail.width);
+        sample = Math.max(0, Math.min(links.length - 1, p * links.length - 0.5));
+        inputX = null;
+      }
+      // A stationary pointer lets the two ends reunite over the whole label.
+      const t = Math.max(0, Math.min(1, ((now - moved) * scale - 65) / 190));
+      if (t === 1) sample = null;
+      const target =
+        sample === null ? index : sample + (index - sample) * t * t * (3 - 2 * t);
+      // Substeps keep the lag consistent on both slow and high-refresh displays.
+      const steps = Math.min(32, Math.max(1, Math.ceil(dt / 5)));
+      const step = dt / steps;
+      const headRate = 1 - Math.exp(-step / 16);
+      const tailRate = 1 - Math.exp(-step / 23);
+      for (let i = 0; i < steps; i++) {
+        const delta = (target - path[0]) * headRate;
+        path[0] += Math.max(-step * 0.014, Math.min(step * 0.014, delta));
+        for (let j = 1; j < path.length; j++) path[j] += (path[j - 1] - path[j]) * tailRate;
+      }
+      if (target === index && path.every((x) => Math.abs(x - index) < 0.0015))
+        return settle();
+      draw();
+      frame = requestAnimationFrame(tick);
+    }
+    function start() {
+      if (calm.matches) return settle();
+      if (frame) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+    function snap() {
+      sample = inputX = null;
+      if (frame || path[0] !== index) start();
     }
     track.addEventListener('nu:point', (e) => {
-      target = e.detail.index;
-      if (!frame) {
-        last = performance.now();
-        if (calm.matches) slide(last);
-        else frame = requestAnimationFrame(slide);
-      }
+      index = e.detail.index;
+      snap();
     });
+    track.addEventListener('nu:rest', snap);
+    track.addEventListener('focusin', snap);
+    track.addEventListener(
+      'pointermove',
+      (e) => {
+        if (
+          calm.matches ||
+          (e.pointerType === 'touch' && !track.hasAttribute('data-skimming'))
+        )
+          return;
+        inputX = e.clientX;
+        moved = performance.now();
+        start();
+      },
+      { passive: true }
+    );
     new ResizeObserver(([entry]) => {
       width = entry.contentRect.width;
       height = entry.contentRect.height;
       rtl = getComputedStyle(track).direction === 'rtl';
-      draw(0);
+      draw();
     }).observe(track);
-    new MutationObserver(() => {
-      if (!frame) draw(0);
-    }).observe(root, { attributes: true, attributeFilter: ['data-tension'] });
+    new MutationObserver(draw).observe(root, {
+      attributes: true,
+      attributeFilter: ['data-tension']
+    });
   })(root);
 });
 </script>

@@ -31,6 +31,45 @@ module.exports = async function checkMotion(page, id, root, touch = false) {
   });
   if (id.startsWith('icon-')) {
     assert.ok(await button.getAttribute('aria-label'));
+    if (id === 'icon-menu') {
+      const trace = await button.evaluate((key) => {
+        const lines = Array.from(key.querySelectorAll('path'));
+        function sample(fraction) {
+          return lines.map((path) => {
+            const motion = path.getAnimations()[0];
+            motion.pause();
+            motion.currentTime = motion.effect.getTiming().duration * fraction;
+            const matrix = new DOMMatrixReadOnly(getComputedStyle(path).transform);
+            return [matrix.f, matrix.b, matrix.a];
+          });
+        }
+        const start = () => key.click();
+        const finish = () => {
+          for (const path of lines) for (const motion of path.getAnimations()) motion.finish();
+        };
+        start();
+        const closing = sample(0.17),
+          held = sample(0.37),
+          cross = sample(0.8);
+        finish();
+        start();
+        const folded = sample(0.45),
+          spreading = sample(0.74);
+        finish();
+        window.recorded.length = 0;
+        return { closing, held, cross, folded, spreading };
+      });
+      assert.ok(trace.closing[0][0] < -2 && trace.closing[1][2] < 1, 'middle shrinks');
+      for (const flat of [trace.held, trace.folded]) {
+        assert.ok(
+          flat.every(([y, b]) => Math.abs(y) + Math.abs(b) < 0.001),
+          'single stroke before unfolding'
+        );
+        assert.equal(flat[1][2], 0);
+      }
+      assert.ok(trace.cross[0][1] > 0.71 && trace.cross[2][1] < -0.71, 'brief overshoot');
+      assert.ok(trace.spreading[0][0] < -4 && trace.spreading[2][0] > 4);
+    }
     await activate(button);
     if (id === 'icon-copy') {
       await state('button:not([aria-busy])');

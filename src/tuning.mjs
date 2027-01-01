@@ -10,7 +10,7 @@ const duration = (key, label, value, min = 200, max = 1000) =>
 
 // Duration in milliseconds for each compact SVG action.
 const iconTimings = {
-  menu: 460,
+  menu: 560,
   play: 380,
   list: 360,
   copy: 450,

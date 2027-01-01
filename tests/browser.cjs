@@ -273,7 +273,15 @@ async function run(engine, items) {
     id = 'input gestures';
     await require('./input-gestures.cjs')(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const name of ['confetti', 'like-burst', 'tilt', 'magnetic', 'spotlight', 'tactile-stepper']) {
+    for (const name of [
+      'confetti',
+      'like-burst',
+      'tilt',
+      'magnetic',
+      'spotlight',
+      'tactile-stepper',
+      'icon-menu'
+    ]) {
       id = name;
       await page.goto(pathToFileURL(path.resolve(__dirname, '../dist/' + id + '.html')).href);
       const root = page.locator('[data-numen]');

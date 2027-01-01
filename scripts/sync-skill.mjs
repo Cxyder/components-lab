@@ -65,7 +65,7 @@ const purpose = {
   'copy-check': 'Copy a visible command and rotate into a check on success',
   'parallax-header': 'Collapse a landscape and keep its title during native scroll',
   'undo-ring': 'Undo local removal with a deadline and countdown ring',
-  'icon-menu': 'Gather three lines at the center to form a close icon',
+  'icon-menu': 'Fold three lines into one stroke, then unfold it into a reversible close icon',
   'icon-play': 'Split a play triangle into pause bars',
   'icon-list': 'Turn an add icon into a check',
   'icon-copy': 'Copy plain text and merge two sheets into a check',
@@ -80,9 +80,11 @@ const purpose = {
   'floating-pill': 'Slide a softly raised pill under a link with a trailing accent mark',
   'magnetic-underline':
     'Follow a pointer inside the active link and settle back on the current section',
-  'liquid-navigation': 'Stretch a fluid indicator across text with a matching contrast layer',
+  'liquid-navigation':
+    'Follow the pointer inside each link with two fluid edges and a contrasting text layer',
   'expandable-navigation': 'Reveal one label at a time in a compact navigation bar',
-  'floating-dock': 'Lift six icon links according to pointer proximity with tooltips on focus and touch'
+  'floating-dock':
+    'Raise and settle six icons continuously by proximity, with tooltips on focus and touch'
 };
 const groups = {
   Movimento: 'Motion',

@@ -227,21 +227,25 @@ export function magnet(root) {
   });
 }
 
-// A critically damped spring moves a single continuous contour. Two pairs of
-// cubic arcs pinch the middle while the front and back edges catch up.
+// The leading edge follows the pointer inside each link. A chain of small,
+// time-based low-pass filters gives the other edge its own path through a turn.
 export function liquid(root) {
   const track = root.querySelector('.nu-links');
   const links = Array.from(track.querySelectorAll('a'));
   const layer = track.querySelector('.nu-fluid');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let target = links.findIndex((link) => link.hasAttribute('data-lit'));
-  let position = target,
-    speed = 0,
-    frame = 0,
-    last = 0;
-  let width = 0,
+  let index = links.findIndex((link) => link.hasAttribute('data-lit'));
+  // Fourteen small stages keep the trailing edge about 290 ms behind at
+  // default speed, without a long decay after the pointer has stopped.
+  const path = Array(15).fill(index);
+  let frame = 0,
+    last = 0,
+    width = 0,
     height = 0,
     rtl = false;
+  let inputX = null,
+    sample = null,
+    moved = 0;
 
   // Clip a second, high-contrast ink layer together with the fill. The real
   // links stay still, selectable and visible to assistive technology.
@@ -250,24 +254,28 @@ export function liquid(root) {
     text.textContent = link.textContent.trim();
     layer.append(text);
   }
-  function draw(strain) {
+  function draw() {
     if (width < 2 || height < 2) return;
     const unit = width / links.length;
-    const center = rtl ? width - (position + 0.5) * unit : (position + 0.5) * unit;
-    const force = Number(root.dataset.tension) / 100;
-    const travel = (rtl ? -1 : 1) * Math.max(-1, Math.min(1, strain * 2.7));
-    const spread = Math.abs(travel) * force;
-    const radius = Math.min(height / 2 - 2, unit * 0.38);
-    const top = height / 2 - radius,
+    const lead = path[0],
+      tail = path[path.length - 1];
+    const center = (0.5 + (lead + tail) / 2) * unit;
+    const tension = Number(root.dataset.tension) / 62;
+    const spread = Math.min(0.69, Math.abs(lead - tail) * tension);
+    // Keep room for narrow phone labels and limit the neck under fast sweeps.
+    const rest = Math.max(unit * 0.84, Math.min(68, unit - 2));
+    const half = (rest + unit * spread) * 0.5;
+    const mid = Math.max(half, Math.min(width - half, rtl ? width - center : center));
+    const ry = Math.min(height * 0.46, rest * 0.4) * (1 - 0.04 * spread);
+    const rx = Math.min(half * 0.76, ry * (1.05 + spread * 0.44));
+    const left = mid - half + rx,
+      right = mid + half - rx;
+    const top = height * 0.5 - ry,
       bottom = height - top;
-    const half = unit * 0.49 + unit * 0.31 * spread;
-    const mid = Math.max(half, Math.min(width - half, center - unit * 0.08 * travel * force));
-    const left = mid - half + radius,
-      right = mid + half - radius;
-    const throat = radius * force * (0.16 + 0.47 * Math.abs(travel));
-    const y = top + throat,
-      z = bottom - throat,
-      k = (right - left) * 0.195;
+    const neck = ry * Math.min(0.62, 0.061 * tension + 0.7 * spread);
+    const y = top + neck,
+      z = bottom - neck,
+      k = (mid - left) * 0.46;
     const d = [
       'M',
       left,
@@ -285,8 +293,8 @@ export function liquid(root) {
       right,
       top,
       'A',
-      radius,
-      radius,
+      rx,
+      ry,
       0,
       0,
       1,
@@ -305,8 +313,8 @@ export function liquid(root) {
       left,
       bottom,
       'A',
-      radius,
-      radius,
+      rx,
+      ry,
       0,
       0,
       1,
@@ -316,78 +324,159 @@ export function liquid(root) {
     ];
     layer.style.clipPath = 'path("' + d.join(' ') + '")';
   }
-  function slide(now) {
+  function settle() {
+    cancelAnimationFrame(frame);
     frame = 0;
-    const rate = 7600 / Number(root.dataset.glide);
-    const dt = Math.max(0, (now - last) / 1000);
+    sample = inputX = null;
+    path.fill(index);
+    draw();
+  }
+  function tick(now) {
+    frame = 0;
+    if (calm.matches || !root.isConnected || now - last > 350) return settle();
+    const scale = 520 / Number(root.dataset.glide);
+    const dt = Math.max(0, now - last) * scale;
     last = now;
-    const delta = position - target;
-    const impulse = speed + rate * delta;
-    const decay = Math.exp(-rate * dt);
-    position = target + (delta + impulse * dt) * decay;
-    speed = (speed - rate * impulse * dt) * decay;
-    if (
-      calm.matches ||
-      !root.isConnected ||
-      (Math.abs(target - position) < 0.002 && Math.abs(speed) < 0.05)
-    ) {
-      position = target;
-      speed = 0;
-    } else frame = requestAnimationFrame(slide);
-    draw(speed / rate);
+    if (inputX !== null) {
+      const rail = track.getBoundingClientRect();
+      const p = (rtl ? rail.right - inputX : inputX - rail.left) / Math.max(1, rail.width);
+      sample = Math.max(0, Math.min(links.length - 1, p * links.length - 0.5));
+      inputX = null;
+    }
+    // A stationary pointer lets the two ends reunite over the whole label.
+    const t = Math.max(0, Math.min(1, ((now - moved) * scale - 65) / 190));
+    if (t === 1) sample = null;
+    const target = sample === null ? index : sample + (index - sample) * t * t * (3 - 2 * t);
+    // Substeps keep the lag consistent on both slow and high-refresh displays.
+    const steps = Math.min(32, Math.max(1, Math.ceil(dt / 5)));
+    const step = dt / steps;
+    const headRate = 1 - Math.exp(-step / 16);
+    const tailRate = 1 - Math.exp(-step / 23);
+    for (let i = 0; i < steps; i++) {
+      const delta = (target - path[0]) * headRate;
+      path[0] += Math.max(-step * 0.014, Math.min(step * 0.014, delta));
+      for (let j = 1; j < path.length; j++) path[j] += (path[j - 1] - path[j]) * tailRate;
+    }
+    if (target === index && path.every((x) => Math.abs(x - index) < 0.0015)) return settle();
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+  function start() {
+    if (calm.matches) return settle();
+    if (frame) return;
+    last = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+  function snap() {
+    sample = inputX = null;
+    if (frame || path[0] !== index) start();
   }
   track.addEventListener('nu:point', (e) => {
-    target = e.detail.index;
-    if (!frame) {
-      last = performance.now();
-      if (calm.matches) slide(last);
-      else frame = requestAnimationFrame(slide);
-    }
+    index = e.detail.index;
+    snap();
   });
+  track.addEventListener('nu:rest', snap);
+  track.addEventListener('focusin', snap);
+  track.addEventListener(
+    'pointermove',
+    (e) => {
+      if (calm.matches || (e.pointerType === 'touch' && !track.hasAttribute('data-skimming'))) return;
+      inputX = e.clientX;
+      moved = performance.now();
+      start();
+    },
+    { passive: true }
+  );
   new ResizeObserver(([entry]) => {
     width = entry.contentRect.width;
     height = entry.contentRect.height;
     rtl = getComputedStyle(track).direction === 'rtl';
-    draw(0);
+    draw();
   }).observe(track);
-  new MutationObserver(() => {
-    if (!frame) draw(0);
-  }).observe(root, { attributes: true, attributeFilter: ['data-tension'] });
+  new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-tension'] });
 }
 
 export function dock(root) {
   const track = root.querySelector('.nu-links');
   const links = Array.from(track.querySelectorAll('a'));
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const heights = links.map(() => 0);
+  const speeds = links.map(() => 0);
   let frame = 0,
-    x;
-  function reset() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    for (const link of links) link.style.removeProperty('--nu-near');
+    last = 0,
+    inputX = null,
+    center = -1,
+    settle = 310;
+  function clear() {
+    center = -1;
+    inputX = null;
+    for (const [i, link] of links.entries()) {
+      heights[i] = speeds[i] = 0;
+      link.style.removeProperty('--nu-near');
+    }
   }
-  function draw() {
+  function step(now) {
     frame = 0;
-    if (!root.isConnected || calm.matches) return reset();
-    const bounds = track.getBoundingClientRect();
-    const rtl = getComputedStyle(track).direction === 'rtl';
-    const center =
-      ((rtl ? bounds.right - x : x - bounds.left) / Math.max(1, bounds.width)) * links.length;
-    links.forEach((link, i) => {
-      const distance = Math.min(1, Math.abs(i + 0.5 - center) / 1.62);
-      const near = (0.5 + 0.5 * Math.cos(Math.PI * distance)).toFixed(3);
-      if (link.style.getPropertyValue('--nu-near') !== near) link.style.setProperty('--nu-near', near);
-    });
+    if (!root.isConnected || calm.matches) return clear();
+    if (inputX !== null) {
+      const bounds = track.getBoundingClientRect();
+      const rtl = getComputedStyle(track).direction === 'rtl';
+      const p = (rtl ? bounds.right - inputX : inputX - bounds.left) / Math.max(1, bounds.width);
+      center = Math.max(0, Math.min(links.length - 1, p * links.length - 0.5));
+      inputX = null;
+    }
+    const dt = Math.max(0, now - last);
+    last = now;
+    let moving = false;
+    for (const [i, link] of links.entries()) {
+      const distance = center < 0 ? 1 : Math.min(1, Math.abs(i - center) / 1.62);
+      const target = 0.5 + 0.5 * Math.cos(Math.PI * distance);
+      if (heights[i] === target && speeds[i] === 0) continue;
+      // Preserve position and velocity even when the pointer leaves mid-lift.
+      const rate = (target > heights[i] ? 9.4 : 6.7) / settle;
+      const delta = heights[i] - target;
+      const impulse = speeds[i] + rate * delta;
+      const decay = Math.exp(-rate * dt);
+      heights[i] = target + (delta + impulse * dt) * decay;
+      speeds[i] = (speeds[i] - rate * impulse * dt) * decay;
+      if (Math.abs(heights[i] - target) < 0.001 && Math.abs(speeds[i]) < 0.00005) {
+        heights[i] = target;
+        speeds[i] = 0;
+      } else moving = true;
+      const near = Math.max(0, Math.min(1, heights[i])).toFixed(3);
+      if (target === 0 && heights[i] === 0) link.style.removeProperty('--nu-near');
+      else if (link.style.getPropertyValue('--nu-near') !== near)
+        link.style.setProperty('--nu-near', near);
+    }
+    if (moving) frame = requestAnimationFrame(step);
+  }
+  function start() {
+    if (calm.matches) return clear();
+    if (frame) return;
+    settle = parseFloat(getComputedStyle(root).getPropertyValue('--nu-settle')) || 310;
+    last = performance.now();
+    frame = requestAnimationFrame(step);
+  }
+  function select() {
+    inputX = null;
+    center = track.hasAttribute('data-preview')
+      ? links.findIndex((a) => a.hasAttribute('data-lit'))
+      : -1;
+    start();
   }
   track.addEventListener(
     'pointermove',
     (e) => {
-      if ((e.pointerType === 'touch' && !track.hasAttribute('data-skimming')) || calm.matches) return;
-      x = e.clientX;
-      if (!frame) frame = requestAnimationFrame(draw);
+      if (calm.matches || (e.pointerType === 'touch' && !track.hasAttribute('data-skimming'))) return;
+      inputX = e.clientX;
+      start();
     },
     { passive: true }
   );
-  track.addEventListener('nu:rest', reset);
-  track.addEventListener('focusin', reset);
+  track.addEventListener('nu:rest', select);
+  track.addEventListener('nu:point', select);
+  track.addEventListener('focusin', select);
+  new MutationObserver(() => {
+    if (inputX === null) select();
+  }).observe(track, { attributes: true, attributeFilter: ['data-preview'] });
 }

@@ -22,10 +22,11 @@ The lab exports a complete palette for each variant. Keep the matching root attr
 ## Navigation
 
 - Replace the example `href` values with URLs or fragment links to real sections. The standalone examples stay on the page when a sample fragment has no target. Normal links, modified clicks, downloads and new tabs retain their native behavior.
-- Put `aria-current="page"` on the active link when rendering the page. Localize the navigation label and any icon labels. Replace the decorative `.nu-sign` with your own mark or remove it.
+- Put `aria-current="page"` on the active link when rendering the page. Localize the navigation label and any icon labels. Insert a decorative SVG or image inside `.nu-sign` if you have a logo. The empty slot collapses automatically. The Numen mark belongs to the gallery.
 - Hover, horizontal touch gestures and keyboard focus preview a link without activating it. Keep vertical scrolling available. Check the longest translated label at your narrowest supported width.
 - To handle a route in your app, listen for `numen:navigate` and call `event.preventDefault()` synchronously. This cancels both the navigation and the local selection. Update the active link from the confirmed route when rendering again. On a failed route change, keep the current page selected.
-- Floating Dock alternates the accent with a companion hue. Change `--nu-tile-ink` on individual links to set the exact color of each icon.
+- Liquid Navigation follows pointer position continuously, including within a single link. Set `data-glide` to adjust the time the trailing edge takes to arrive and `data-tension` to adjust the stretch.
+- Floating Dock alternates the accent with a companion hue. Change `--nu-tile-ink` on individual links to set the exact color of each icon. `--nu-settle` controls the lift and return. Keep the link boxes stationary as the tiles move.
 - Liquid Navigation generates a second, purely visual text layer from the link labels. If your app changes these labels, remount the bar with the new markup.
 
 ## Events

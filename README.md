@@ -32,7 +32,7 @@ Choose a swatch, enter a hex color or adjust hue, saturation and lightness. Each
 | [Press Down](https://numenatelier.it/components#press-down?resistance=78&depth=11&bounce=82&accent=9478ff) | An iris base with a deeper press and springier return.           | [HTML](skills/numen-components/assets/components/press-down.html)    |
 | [Velocity Tilt](https://numenatelier.it/components#velocity-tilt?tilt=21&accent=ffbd4a)                    | Move the slider quickly, then stop to watch its label settle.    | [HTML](skills/numen-components/assets/components/velocity-tilt.html) |
 | [Toast Stack](https://numenatelier.it/components#toast-stack)                                              | Flick a notice away or use the arrow keys.                       | [HTML](skills/numen-components/assets/components/toast-stack.html)   |
-| [Menu to Close](https://numenatelier.it/components#icon-menu?tempo=590)                                    | Gather three lines before rotating them into a cross.            | [HTML](skills/numen-components/assets/components/icon-menu.html)     |
+| [Menu to Close](https://numenatelier.it/components#icon-menu?tempo=590)                                    | Merge three lines, hold one stroke and open it into an X.       | [HTML](skills/numen-components/assets/components/icon-menu.html)     |
 | [Confetti](https://numenatelier.it/components#confetti?pieces=16&height=42)                                | Start with a small burst. Change its height and particle count.  | [HTML](skills/numen-components/assets/components/confetti.html)      |
 | [Scroll Picker](https://numenatelier.it/components#scroll-picker?inertia=140&accent=5fdeb4)                | Flick, then hold still before releasing to stop sooner.          | [HTML](skills/numen-components/assets/components/scroll-picker.html) |
 | [Case & Unit](https://numenatelier.it/components#case-unit?shift=480&accent=65c6ff)                        | Slide between 24 pieces and two cases. The order stays the same. | [HTML](skills/numen-components/assets/components/case-unit.html)     |
@@ -50,9 +50,11 @@ Choose a swatch, enter a hex color or adjust hue, saturation and lightness. Each
 
 - [Floating Pill](https://numenatelier.it/components#floating-pill) lifts the active link. A second marker trails the movement.
 - [Magnetic Underline](https://numenatelier.it/components#magnetic-underline) stretches a line toward the pointer.
-- [Liquid Navigation](https://numenatelier.it/components#liquid-navigation) pulls a colored bridge between two links. Change its tension and reverse direction mid-flight.
+- [Liquid Navigation](https://numenatelier.it/components#liquid-navigation) tracks the pointer within each link. The leading edge moves first. The trailing edge catches up as you pause.
 - [Expandable Navigation](https://numenatelier.it/components#expandable-navigation) makes room for the label of the icon you approach.
-- [Floating Dock](https://numenatelier.it/components#floating-dock) lifts nearby icons in proportion to their distance from your pointer.
+- [Floating Dock](https://numenatelier.it/components#floating-dock) lifts nearby icons and eases them back into place when you leave. Try changing direction before they settle.
+
+The live gallery fills the empty `.nu-sign` slot with the Numen logo. In your own copy you can insert an SVG or image. Leave it empty to give the links the full width.
 
 On touchscreens, slide across the bar to preview and tap to follow a link. With a keyboard, use the arrows to explore, Escape to return and Enter to follow. Replace the sample destinations with your own [routes or section links](skills/numen-components/references/integration.md#navigation).
 

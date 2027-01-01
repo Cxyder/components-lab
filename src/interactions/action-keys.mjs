@@ -9,6 +9,83 @@ function toggle(root) {
     root.dispatchEvent(new CustomEvent('numen:toggle', { bubbles: true, detail: { value } }));
   });
 }
+// The menu rests on a single horizontal stroke before unfolding in either direction.
+function foldMenu(root) {
+  const button = root.querySelector('button');
+  const svg = button.querySelector('svg');
+  const ink = Array.from(svg.querySelectorAll('path'));
+  const pulse = svg.querySelector('circle');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = () => parseFloat(getComputedStyle(root).getPropertyValue('--nu-tempo'));
+  let strokes = [],
+    echo;
+  function stop() {
+    for (const animation of strokes) animation.cancel();
+    echo?.cancel();
+  }
+  button.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0 || calm.matches || !pulse.animate) return;
+    const rect = svg.getBoundingClientRect();
+    pulse.setAttribute('cx', (24 * (event.clientX - rect.x)) / rect.width);
+    pulse.setAttribute('cy', (24 * (event.clientY - rect.y)) / rect.height);
+    echo?.cancel();
+    echo = pulse.animate(
+      [
+        { opacity: 0.55, transform: 'scale(.12)' },
+        { opacity: 0, transform: 'scale(1)' }
+      ],
+      { duration: duration() * 0.72, easing: 'cubic-bezier(.18,.6,.3,1)' }
+    );
+  });
+  root.addEventListener('numen:toggle', (e) => {
+    if (calm.matches || !button.animate) return stop();
+    if (strokes.some((a) => a.playState === 'running')) {
+      for (const a of strokes) a.reverse();
+      return;
+    }
+    // Time, half-gap, angle and centre bar width. A return starts turning
+    // immediately rather than playing the final settling motion backwards.
+    const keys = e.detail.value
+      ? [
+          [0, 6.35, 0, 1],
+          [0.08, 6.35, 0, 1],
+          [0.17, 4.35, 0, 0.7],
+          [0.24, 2.4, 0, 0.32],
+          [0.32, 0, 0, 0],
+          [0.43, 0, 0, 0],
+          [0.5, 0, 6, 0],
+          [0.59, 0, 20, 0],
+          [0.7, 0, 40, 0],
+          [0.79, 0, 48, 0],
+          [0.87, 0, 47, 0],
+          [1, 0, 45, 0]
+        ]
+      : [
+          [0, 0, 45, 0],
+          [0.07, 0, 45, 0],
+          [0.19, 0, 29, 0],
+          [0.31, 0, 12, 0],
+          [0.4, 0, 0, 0],
+          [0.51, 0, 0, 0],
+          [0.61, 2.5, 0, 0.35],
+          [0.74, 5.6, 0, 0.83],
+          [0.83, 6.95, 0, 1],
+          [1, 6.35, 0, 1]
+        ];
+    const length = duration();
+    strokes = ink.map((line, i) => {
+      const side = i - 1;
+      const frames = keys.map(([offset, gap, angle, width]) =>
+        side
+          ? { offset, transform: 'translateY(' + side * gap + 'px) rotate(' + -side * angle + 'deg)' }
+          : { offset, transform: 'scaleX(' + width + ')', opacity: width > 0 ? 1 : 0 }
+      );
+      return line.animate(frames, { duration: length });
+    });
+    calm.addEventListener('change', stop, { once: true });
+    strokes[0].onfinish = strokes[0].oncancel = () => calm.removeEventListener('change', stop);
+  });
+}
 function moment(root) {
   const key = root.querySelector('button');
   const note = root.querySelector('[role=status]');
@@ -92,6 +169,7 @@ function glyph(id, name, label, tip, shape, css, opts = {}) {
       '</button>' +
       notice,
     css: [...keyFace, ...(opts.light ? [light] : []), ...(notice ? [sr] : []), ...css],
+    setup: opts.setup,
     init
   });
 }
@@ -111,15 +189,21 @@ export default [
     'menu',
     'Menu to Close',
     'Menu',
-    'Apri e richiudi. Le tre linee si incontrano al centro prima di formare la croce.',
-    line('M4 12h16', 'top') + line('M4 12h16', 'mid') + line('M4 12h16', 'bottom'),
+    'La linea centrale si accorcia. Le altre si riuniscono, si fermano un istante e si aprono a X. Premi di nuovo per tornare al menu.',
+    line('M3 12h18', 'top') +
+      line('M3 12h18', 'mid') +
+      line('M3 12h18', 'bottom') +
+      '<circle class="nu-ripple" cx="12" cy="12" r="13"/>',
     [
-      '& path{transition:transform calc(var(--nu-tempo)*.56) var(--nu-ease) calc(var(--nu-tempo)*.36),rotate calc(var(--nu-tempo)*.56) var(--nu-snap),opacity calc(var(--nu-tempo)*.32);}',
-      '& .nu-top{transform:translateY(-5.6px);} & .nu-bottom{transform:translateY(5.6px);}',
-      '& [aria-pressed=true] path{transform:translateY(0);transition-delay:0s,calc(var(--nu-tempo)*.32),0s;}',
-      '& [aria-pressed=true] .nu-top{rotate:45deg;}& [aria-pressed=true] .nu-bottom{rotate:-45deg;} & [aria-pressed=true] .nu-mid{transform:scaleX(.1);opacity:0;}'
+      '& button{overflow:hidden;transition:scale .28s var(--nu-snap),transform .3s var(--nu-ease),color calc(var(--nu-tempo)*.235) steps(1,end),box-shadow .3s;}',
+      '& button:before{transition:opacity calc(var(--nu-tempo)*.44) cubic-bezier(.4,.1,.4,1);}',
+      '& button:hover:after{opacity:.22;} & button:active{scale:.93;transition-duration:.065s,.08s,calc(var(--nu-tempo)*.235),.2s;}',
+      '& button svg{width:36px;height:36px;stroke-width:2.28;}',
+      '& .nu-top{transform:translateY(-6.35px);} & .nu-bottom{transform:translateY(6.35px);}',
+      '& [aria-pressed=true] .nu-top{transform:rotate(45deg);}& [aria-pressed=true] .nu-bottom{transform:rotate(-45deg);} & [aria-pressed=true] .nu-mid{transform:scaleX(0);opacity:0;}',
+      '& .nu-ripple{transform-box:fill-box;transform-origin:center;opacity:0;vector-effect:non-scaling-stroke;stroke-width:1.15;}'
     ],
-    { light: true }
+    { light: true, setup: foldMenu }
   ),
   glyph(
     'play',

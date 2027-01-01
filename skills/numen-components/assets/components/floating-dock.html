@@ -12,7 +12,6 @@
   --nu-settle: 310ms;
   --nu-accent: #ff6037;
   --nu-on-dark: #ff6037;
-  --nu-on-light: #b84528;
 }
 [data-numen='floating-dock'] {
   --nu-light: #f5f4ee;
@@ -78,13 +77,13 @@
   width: min(100%, 560px);
   min-width: 0;
   container-type: inline-size;
-  color: #171923;
+  color: #f5f4ee;
   font:
-    620 15px/1.2 system-ui,
+    600 15px/1.2 system-ui,
     sans-serif;
-  letter-spacing: -0.02em;
-  --nu-text: #171923;
-  --nu-shadow: #2b324b2b;
+  letter-spacing: -0.018em;
+  --nu-text: #efefeb;
+  --nu-shadow: #0009;
 }
 [data-numen='floating-dock'] nav {
   --nu-pad: clamp(4px, 1.15cqi, 7px);
@@ -131,7 +130,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 [data-numen='floating-dock'] a:focus-visible {
-  outline: 2px solid #222735;
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: -2px;
   z-index: 3;
 }
@@ -158,11 +157,11 @@
 }
 [data-numen='floating-dock'] nav {
   border-radius: 999px;
-  background: linear-gradient(180deg, #e1e5ef, #edf0f7);
+  background: linear-gradient(180deg, #0d0d0e, #171718);
   box-shadow:
-    inset 1px 3px 6px #32385226,
-    inset 0 -2px 2px #fff,
-    0 1px 1px #fff;
+    inset 0 0 0 1px #ffffff16,
+    inset 0 3px 7px #0009,
+    0 1px 1px #ffffff0c;
 }
 [data-numen='floating-dock'] nav {
   border-radius: clamp(12px, 4cqi, 24px);
@@ -183,17 +182,17 @@
   width: clamp(31px, 10.4cqi, 57px);
   aspect-ratio: 1;
   border-radius: clamp(8px, 2.8cqi, 15px);
-  background: linear-gradient(155deg, #fff, #e9ebf2 87%);
+  background: linear-gradient(150deg, #303032 0%, #1e1e20 88%);
+  color: var(--nu-text);
   box-shadow:
-    -3px -3px 8px #ffffffb3,
-    2px 3px 6px var(--nu-shadow),
-    inset 1px 1px 1px #fff;
+    inset 0 0 0 1px #ffffff14,
+    inset 0 1px 1px #ffffff17,
+    0 2px 4px #0007;
   transform: translateY(calc(-1 * var(--nu-lift) * var(--nu-s)))
     scale(calc(1 + 0.01 * var(--nu-zoom) * var(--nu-s)));
   transition:
-    transform var(--nu-settle) cubic-bezier(0.19, 0.81, 0.21, 1.09),
-    color 0.2s,
-    box-shadow 0.32s;
+    color calc(var(--nu-settle) * 0.74),
+    box-shadow var(--nu-settle);
   pointer-events: none;
 }
 [data-numen='floating-dock'] .nu-tile svg {
@@ -202,30 +201,28 @@
   transition: transform 0.19s var(--nu-ease);
 }
 [data-numen='floating-dock'] a {
-  --nu-tile-ink: var(--nu-on-light);
+  --nu-tile-ink: var(--nu-on-dark);
 }
 [data-numen='floating-dock'] a:nth-of-type(even) {
-  --nu-tile-ink: #4756bc;
+  --nu-tile-ink: #a2abff;
 }
 @supports (color: oklch(from red l c h)) {
   [data-numen='floating-dock'] a:nth-of-type(even) {
-    --nu-tile-ink: oklch(from var(--nu-on-light) min(l, 0.52) min(c, 0.16) calc(h - 119));
+    --nu-tile-ink: oklch(from var(--nu-on-dark) max(l, 0.77) min(c, 0.13) calc(h - 119));
   }
 }
-[data-numen='floating-dock'] .nu-links:not([data-preview]) a[aria-current] svg {
+[data-numen='floating-dock'] .nu-links:not([data-preview]) a[aria-current] .nu-tile,
+[data-numen='floating-dock'] [data-preview] a[data-lit] .nu-tile {
   color: var(--nu-tile-ink);
 }
 [data-numen='floating-dock'] a[data-lit] {
   z-index: 2;
 }
 [data-numen='floating-dock'] [data-preview] a[data-lit] .nu-tile {
-  --nu-s: var(--nu-near, 1);
-  color: var(--nu-tile-ink);
   box-shadow:
-    0 7px 12px -4px var(--nu-shadow),
-    1px 3px 4px #232b4817,
-    inset 0 0 0 1px #fff;
-  transition-duration: calc(var(--nu-settle) * 0.75);
+    inset 0 0 0 1px #ffffff26,
+    inset 0 1px 1px #ffffff21,
+    0 7px 12px -2px #000b;
 }
 [data-numen='floating-dock'] a:active {
   scale: 1;
@@ -247,19 +244,21 @@
   font-size: clamp(10px, 2.5cqi, 12px);
   border-radius: 20px;
   letter-spacing: 0;
-  background: #1a1b24;
-  color: white;
-  box-shadow: 0 2px 4px #16192625;
+  background: #252527;
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 1px #ffffff1a,
+    0 3px 8px #0005;
   transition:
-    transform 0.18s,
-    opacity 0.14s;
+    transform calc(var(--nu-settle) * 0.75) var(--nu-ease),
+    opacity calc(var(--nu-settle) * 0.55);
 }
 [data-numen='floating-dock'] [data-preview] a[data-lit] .nu-hint {
   opacity: 1;
   transform: translate(-50%, 0) scale(1);
   transition:
-    transform 0.27s var(--nu-ease) 0.04s,
-    opacity 0.16s 0.04s;
+    transform var(--nu-settle) var(--nu-ease) 0.04s,
+    opacity calc(var(--nu-settle) * 0.55) 0.04s;
 }
 @media (prefers-reduced-motion: reduce) {
   [data-numen='floating-dock'] .nu-tile {
@@ -598,43 +597,90 @@ document.querySelectorAll('[data-numen="floating-dock"]').forEach(function attac
     const track = root.querySelector('.nu-links');
     const links = Array.from(track.querySelectorAll('a'));
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const heights = links.map(() => 0);
+    const speeds = links.map(() => 0);
     let frame = 0,
-      x;
-    function reset() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      for (const link of links) link.style.removeProperty('--nu-near');
+      last = 0,
+      inputX = null,
+      center = -1,
+      settle = 310;
+    function clear() {
+      center = -1;
+      inputX = null;
+      for (const [i, link] of links.entries()) {
+        heights[i] = speeds[i] = 0;
+        link.style.removeProperty('--nu-near');
+      }
     }
-    function draw() {
+    function step(now) {
       frame = 0;
-      if (!root.isConnected || calm.matches) return reset();
-      const bounds = track.getBoundingClientRect();
-      const rtl = getComputedStyle(track).direction === 'rtl';
-      const center =
-        ((rtl ? bounds.right - x : x - bounds.left) / Math.max(1, bounds.width)) *
-        links.length;
-      links.forEach((link, i) => {
-        const distance = Math.min(1, Math.abs(i + 0.5 - center) / 1.62);
-        const near = (0.5 + 0.5 * Math.cos(Math.PI * distance)).toFixed(3);
-        if (link.style.getPropertyValue('--nu-near') !== near)
+      if (!root.isConnected || calm.matches) return clear();
+      if (inputX !== null) {
+        const bounds = track.getBoundingClientRect();
+        const rtl = getComputedStyle(track).direction === 'rtl';
+        const p =
+          (rtl ? bounds.right - inputX : inputX - bounds.left) / Math.max(1, bounds.width);
+        center = Math.max(0, Math.min(links.length - 1, p * links.length - 0.5));
+        inputX = null;
+      }
+      const dt = Math.max(0, now - last);
+      last = now;
+      let moving = false;
+      for (const [i, link] of links.entries()) {
+        const distance = center < 0 ? 1 : Math.min(1, Math.abs(i - center) / 1.62);
+        const target = 0.5 + 0.5 * Math.cos(Math.PI * distance);
+        if (heights[i] === target && speeds[i] === 0) continue;
+        // Preserve position and velocity even when the pointer leaves mid-lift.
+        const rate = (target > heights[i] ? 9.4 : 6.7) / settle;
+        const delta = heights[i] - target;
+        const impulse = speeds[i] + rate * delta;
+        const decay = Math.exp(-rate * dt);
+        heights[i] = target + (delta + impulse * dt) * decay;
+        speeds[i] = (speeds[i] - rate * impulse * dt) * decay;
+        if (Math.abs(heights[i] - target) < 0.001 && Math.abs(speeds[i]) < 0.00005) {
+          heights[i] = target;
+          speeds[i] = 0;
+        } else moving = true;
+        const near = Math.max(0, Math.min(1, heights[i])).toFixed(3);
+        if (target === 0 && heights[i] === 0) link.style.removeProperty('--nu-near');
+        else if (link.style.getPropertyValue('--nu-near') !== near)
           link.style.setProperty('--nu-near', near);
-      });
+      }
+      if (moving) frame = requestAnimationFrame(step);
+    }
+    function start() {
+      if (calm.matches) return clear();
+      if (frame) return;
+      settle = parseFloat(getComputedStyle(root).getPropertyValue('--nu-settle')) || 310;
+      last = performance.now();
+      frame = requestAnimationFrame(step);
+    }
+    function select() {
+      inputX = null;
+      center = track.hasAttribute('data-preview')
+        ? links.findIndex((a) => a.hasAttribute('data-lit'))
+        : -1;
+      start();
     }
     track.addEventListener(
       'pointermove',
       (e) => {
         if (
-          (e.pointerType === 'touch' && !track.hasAttribute('data-skimming')) ||
-          calm.matches
+          calm.matches ||
+          (e.pointerType === 'touch' && !track.hasAttribute('data-skimming'))
         )
           return;
-        x = e.clientX;
-        if (!frame) frame = requestAnimationFrame(draw);
+        inputX = e.clientX;
+        start();
       },
       { passive: true }
     );
-    track.addEventListener('nu:rest', reset);
-    track.addEventListener('focusin', reset);
+    track.addEventListener('nu:rest', select);
+    track.addEventListener('nu:point', select);
+    track.addEventListener('focusin', select);
+    new MutationObserver(() => {
+      if (inputX === null) select();
+    }).observe(track, { attributes: true, attributeFilter: ['data-preview'] });
   })(root);
 });
 </script>

@@ -64,24 +64,18 @@
 [data-numen='magnetic-underline'] [hidden] {
   display: none !important;
 }
-[data-numen='magnetic-underline'] .nu-icon {
-  display: block;
-  flex: none;
-  width: 1.2em;
-  height: 1.2em;
-}
 [data-numen='magnetic-underline'] {
   display: block;
   width: min(100%, 560px);
   min-width: 0;
   container-type: inline-size;
-  color: #171923;
+  color: #f5f4ee;
   font:
-    620 15px/1.2 system-ui,
+    600 15px/1.2 system-ui,
     sans-serif;
-  letter-spacing: -0.02em;
-  --nu-text: #171923;
-  --nu-shadow: #2b324b2b;
+  letter-spacing: -0.018em;
+  --nu-text: #efefeb;
+  --nu-shadow: #0009;
 }
 [data-numen='magnetic-underline'] nav {
   --nu-pad: clamp(4px, 1.15cqi, 7px);
@@ -128,7 +122,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 [data-numen='magnetic-underline'] a:focus-visible {
-  outline: 2px solid #222735;
+  outline: 2px solid var(--nu-on-dark);
   outline-offset: -2px;
   z-index: 3;
 }
@@ -157,18 +151,25 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 15%;
-  border-inline-end: 1px solid #27283d40;
-  block-size: 1.6em;
+  width: 14%;
+  min-width: 30px;
+  border-inline-end: 1px solid #ffffff24;
+  block-size: clamp(23px, 6.6cqi, 37px);
   margin-inline-end: var(--nu-pad);
   pointer-events: none;
 }
-[data-numen='magnetic-underline'] .nu-sign svg {
-  width: clamp(22px, 6.35cqi, 35px);
-  height: auto;
+[data-numen='magnetic-underline'] .nu-sign:empty {
+  display: var(--nu-sign-display, none);
 }
-@container (max-width:278px) {
-  [data-numen='magnetic-underline'] .nu-sign {
+[data-numen='magnetic-underline'] .nu-sign :is(svg, img) {
+  width: auto;
+  height: 100%;
+  max-width: 90%;
+  object-fit: contain;
+}
+@container (max-width:244px) {
+  [data-numen='magnetic-underline'] nav .nu-sign:empty,
+  [data-numen='magnetic-underline'] nav .nu-sign {
     display: none;
   }
 }
@@ -190,8 +191,8 @@
 }
 [data-numen='magnetic-underline'] nav {
   border-radius: 0;
-  background: #e9ecf3;
-  box-shadow: inset 0 -1px #cdd1dc;
+  background: transparent;
+  box-shadow: inset 0 -1px #ffffff32;
 }
 [data-numen='magnetic-underline'] .nu-sign {
   border-color: transparent;
@@ -244,12 +245,7 @@
 <body>
 <div data-numen="magnetic-underline" data-pull="48">
   <nav aria-label="Magnetic Underline">
-    <span class="nu-sign" aria-hidden="true">
-      <svg width="32" height="22" viewBox="0 0 32 22" fill="currentColor">
-        <path d="M1 20 6 2h5l7.2 10.2L21 2h5l-5 18h-4.8L9 9.6 6.1 20Z" />
-        <path fill="var(--nu-accent)" d="m23 20 1.45-5.3H30L28.55 20Z" />
-      </svg>
-    </span>
+    <span class="nu-sign" aria-hidden="true"></span>
     <div class="nu-links">
       <span class="nu-runner" aria-hidden="true">
         <i><span class="nu-stroke"></span></i>

@@ -117,7 +117,7 @@ For example, `#press-down?depth=9&bounce=65&accent=9478ff` sets `--nu-depth: 9px
 
 | Component | Use for | Adjustable values |
 | --- | --- | --- |
-| [Menu to Close](../assets/components/icon-menu.html) | Gather three lines at the center to form a close icon | `--nu-tempo` 180–1400ms, step 10, default 460ms |
+| [Menu to Close](../assets/components/icon-menu.html) | Fold three lines into one stroke, then unfold it into a reversible close icon | `--nu-tempo` 180–1400ms, step 10, default 560ms |
 | [Play to Pause](../assets/components/icon-play.html) | Split a play triangle into pause bars | `--nu-tempo` 180–1400ms, step 10, default 380ms |
 | [Add to List](../assets/components/icon-list.html) | Turn an add icon into a check | `--nu-tempo` 180–1400ms, step 10, default 360ms |
 | [Copy Icon](../assets/components/icon-copy.html) | Copy plain text and merge two sheets into a check | `--nu-tempo` 180–1400ms, step 10, default 450ms |
@@ -136,6 +136,6 @@ For example, `#press-down?depth=9&bounce=65&accent=9478ff` sets `--nu-depth: 9px
 | --- | --- | --- |
 | [Floating Pill](../assets/components/floating-pill.html) | Slide a softly raised pill under a link with a trailing accent mark | `--nu-glide` 180–850ms, step 10, default 430ms<br>`--nu-mark` 8–34px, default 16px |
 | [Magnetic Underline](../assets/components/magnetic-underline.html) | Follow a pointer inside the active link and settle back on the current section | `data-pull` (%) 0–85, default 48<br>`--nu-follow` 140–740ms, step 10, default 340ms |
-| [Liquid Navigation](../assets/components/liquid-navigation.html) | Stretch a fluid indicator across text with a matching contrast layer | `data-glide` (ms) 200–980, step 10, default 520<br>`data-tension` (%) 0–100, default 62 |
+| [Liquid Navigation](../assets/components/liquid-navigation.html) | Follow the pointer inside each link with two fluid edges and a contrasting text layer | `data-glide` (ms) 200–980, step 10, default 520<br>`data-tension` (%) 0–100, default 62 |
 | [Expandable Navigation](../assets/components/expandable-navigation.html) | Reveal one label at a time in a compact navigation bar | `--nu-expand` 150–880ms, step 10, default 420ms<br>`--nu-delay` 0–180ms, step 10, default 60ms |
-| [Floating Dock](../assets/components/floating-dock.html) | Lift six icon links according to pointer proximity with tooltips on focus and touch | `--nu-zoom` (%) 8–42, default 28<br>`--nu-lift` 3–15px, default 9px<br>`--nu-settle` 140–710ms, step 10, default 310ms |
+| [Floating Dock](../assets/components/floating-dock.html) | Raise and settle six icons continuously by proximity, with tooltips on focus and touch | `--nu-zoom` (%) 8–42, default 28<br>`--nu-lift` 3–15px, default 9px<br>`--nu-settle` 140–710ms, step 10, default 310ms |
