@@ -40,7 +40,14 @@ function foldMenu(root) {
   root.addEventListener('numen:toggle', (e) => {
     if (calm.matches || !button.animate) return stop();
     if (strokes.some((a) => a.playState === 'running')) {
-      for (const a of strokes) a.reverse();
+      // Reverse all three strokes at one shared instant. An asynchronous
+      // reverse can otherwise advance an extra frame on a busy display.
+      const time = strokes[0].currentTime;
+      const rate = -strokes[0].playbackRate;
+      for (const stroke of strokes) {
+        stroke.playbackRate = rate;
+        stroke.currentTime = time;
+      }
       return;
     }
     // Time, half-gap, angle and centre bar width. A return starts turning

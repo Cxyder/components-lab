@@ -56,9 +56,20 @@ module.exports = async function checkMotion(page, id, root, touch = false) {
         const folded = sample(0.45),
           spreading = sample(0.74);
         finish();
+        start();
+        const turns = lines.map((path) => path.getAnimations()[0]);
+        for (const animation of turns)
+          animation.currentTime = animation.effect.getTiming().duration * 0.6;
+        const before = turns[0].currentTime;
+        start();
+        const reversed = turns.every(
+          (a) => a.playbackRate < 0 && Math.abs(a.currentTime - before) < 0.2
+        );
+        finish();
         window.recorded.length = 0;
-        return { closing, held, cross, folded, spreading };
+        return { closing, held, cross, folded, spreading, reversed };
       });
+      assert.ok(trace.reversed, 'a second press reverses every stroke immediately');
       assert.ok(trace.closing[0][0] < -2 && trace.closing[1][2] < 1, 'middle shrinks');
       for (const flat of [trace.held, trace.folded]) {
         assert.ok(
